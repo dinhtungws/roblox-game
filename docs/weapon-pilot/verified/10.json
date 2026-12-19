@@ -1,0 +1,46 @@
+{
+  "name": "Rift Reaver",
+  "id": "void_rift_katana",
+  "code": "10",
+  "sig": "RiftSplit",
+  "style": "Sweep",
+  "aura": "Void",
+  "triangles": 7620,
+  "checks": {
+    "train": 1,
+    "off": true,
+    "kill": 1,
+    "hit": 1,
+    "done": 1,
+    "spin": false,
+    "trails": 2
+  },
+  "parts": [
+    {
+      "side": "Right",
+      "color": "rbxassetid://80865591247818",
+      "cf": [
+        0.004536539316177368,
+        1.9113844633102417,
+        0,
+        -1,
+        0,
+        -8.742277657347586e-08,
+        0,
+        1,
+        0,
+        8.742277657347586e-08,
+        0,
+        -1
+      ],
+      "name": "10_rift_reaver",
+      "variant": "10",
+      "size": [
+        1.4251327514648438,
+        6.017230987548828,
+        0.2982610762119293
+      ],
+      "mesh": "rbxassetid://104713242546354"
+    }
+  ]
+}
