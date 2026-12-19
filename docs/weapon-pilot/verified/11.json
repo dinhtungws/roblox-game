@@ -1,0 +1,46 @@
+{
+  "name": "Dragon Cleaver",
+  "id": "dragon_halberd",
+  "code": "11",
+  "sig": "DragonEye",
+  "style": "Sweep",
+  "aura": "Dragon",
+  "triangles": 7820,
+  "checks": {
+    "train": 1,
+    "off": true,
+    "kill": 1,
+    "hit": 1,
+    "done": 1,
+    "spin": false,
+    "trails": 2
+  },
+  "parts": [
+    {
+      "side": "Right",
+      "color": "rbxassetid://101507124844871",
+      "cf": [
+        0.06312021613121033,
+        1.7790148258209229,
+        0,
+        -1,
+        0,
+        -8.742277657347586e-08,
+        0,
+        1,
+        0,
+        8.742277657347586e-08,
+        0,
+        -1
+      ],
+      "name": "11_dragon_cleaver",
+      "variant": "11",
+      "size": [
+        1.4168510437011719,
+        5.690451622009277,
+        0.3968036472797394
+      ],
+      "mesh": "rbxassetid://100513219728440"
+    }
+  ]
+}
