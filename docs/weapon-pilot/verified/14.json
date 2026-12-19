@@ -1,0 +1,46 @@
+{
+  "name": "Emerald Seraph",
+  "id": "celestial_rail_blade",
+  "code": "14",
+  "sig": "SeraphHalo",
+  "style": "Slice",
+  "aura": "Seraph",
+  "triangles": 8440,
+  "checks": {
+    "train": 1,
+    "off": true,
+    "kill": 1,
+    "hit": 1,
+    "done": 1,
+    "spin": false,
+    "trails": 2
+  },
+  "parts": [
+    {
+      "side": "Right",
+      "color": "rbxassetid://97883834237876",
+      "cf": [
+        -0.0033469200134277344,
+        2.229949712753296,
+        0,
+        -1,
+        0,
+        -8.742277657347586e-08,
+        0,
+        1,
+        0,
+        8.742277657347586e-08,
+        0,
+        -1
+      ],
+      "name": "14_emerald_seraph",
+      "variant": "14",
+      "size": [
+        4.156806945800781,
+        6.620100498199463,
+        0.3303719162940979
+      ],
+      "mesh": "rbxassetid://75103461575256"
+    }
+  ]
+}
