@@ -1,0 +1,46 @@
+{
+  "name": "Moonfang Dagger",
+  "id": "iron_kunai_blade",
+  "code": "02",
+  "sig": "MoonOrbit",
+  "style": "Thrust",
+  "aura": "Steel",
+  "triangles": 7580,
+  "checks": {
+    "train": 1,
+    "off": true,
+    "kill": 1,
+    "hit": 1,
+    "done": 1,
+    "spin": false,
+    "trails": 2
+  },
+  "parts": [
+    {
+      "side": "Right",
+      "color": "rbxassetid://85504981742208",
+      "cf": [
+        -0.002121955156326294,
+        1.3235068321228027,
+        0,
+        -1,
+        0,
+        -8.742277657347586e-08,
+        0,
+        1,
+        0,
+        8.742277657347586e-08,
+        0,
+        -1
+      ],
+      "name": "02_moonfang_dagger",
+      "variant": "02",
+      "size": [
+        1.2349786758422852,
+        4.192986488342285,
+        0.2294425666332245
+      ],
+      "mesh": "rbxassetid://73667490107328"
+    }
+  ]
+}

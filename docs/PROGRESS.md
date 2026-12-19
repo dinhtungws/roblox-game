@@ -1,16 +1,16 @@
 # Weapon redesign
 
-Done — 01B, 08A, 13B textured, grips, screenshots, motion and trails checked
+Done in server equip tests - 02
 
-Current weapon — 02 Moonfang Dagger
+Current weapon - 03
 
-Current step — Build remaining meshes with tools/blender_scripts
+Current step - Studio verification
 
-Known issues — Studio 81409222206955, ServerStorage.WeaponPilotImports holds originals. ReplicatedStorage.WeaponPilot holds normalized parts. ForgeGUI free plan lacks free 3D, Blender fallback. Existing sound and DataStore warnings. Pilot screenshots already saved, do not repeat.
+Known issues - Free ForgeGUI has no zero-credit 3D mode. Used Blender and native Studio imports. Studio DataStore and audio warnings. No publishing. Pilot screenshots already saved.
 
-## Next three steps
-1. Finish remaining Blender solids and native imports
-2. Integrate and test via existing renderer and controllers
-3. Finalize Studio and repository checks and report
+Next three steps
+1. Finish pending checks in Slash an Animal (Alpha) 81409222206955.
+2. Stop Play and remove temporary PilotLocalCheck and ArmoryStudioCheck from Edit.
+3. Finish Index verification, run tests and write report.
 
-Place 81409222206955, Slash an Animal (Alpha). Preserve IDs, names, stats and prices. No publishing. Zero ForgeGUI credits. Keep old models in ServerStorage/_Legacy. Use Studio native importer. Resume from this file and last commit only.
+Resume only from this file and last commit. Preserve stats, IDs and prices. Imported templates in ReplicatedStorage.WeaponPilot and assets/models/weapon_redesign/WeaponPilot.rbxmx. Old models in ServerStorage._Legacy. No ForgeGUI credits.
