@@ -1,0 +1,46 @@
+{
+  "name": "Tidal Cutlass",
+  "id": "coral_fan",
+  "code": "06",
+  "sig": "PearlWake",
+  "style": "Flick",
+  "aura": "Tide",
+  "triangles": 7592,
+  "checks": {
+    "train": 1,
+    "off": true,
+    "kill": 1,
+    "hit": 1,
+    "done": 1,
+    "spin": false,
+    "trails": 2
+  },
+  "parts": [
+    {
+      "side": "Right",
+      "color": "rbxassetid://121028787450788",
+      "cf": [
+        -0.08270919322967529,
+        1.7046434879302979,
+        0,
+        -1,
+        0,
+        -8.742277657347586e-08,
+        0,
+        1,
+        0,
+        8.742277657347586e-08,
+        0,
+        -1
+      ],
+      "name": "06_tidal_cutlass",
+      "variant": "06",
+      "size": [
+        1.3683147430419922,
+        5.030712604522705,
+        0.2819617986679077
+      ],
+      "mesh": "rbxassetid://108204404270246"
+    }
+  ]
+}
