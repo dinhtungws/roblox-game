@@ -1,0 +1,46 @@
+{
+  "name": "Storm Maul",
+  "id": "stormbreaker_odachi",
+  "code": "09",
+  "sig": "StormCore",
+  "style": "Crush",
+  "aura": "Bolt",
+  "triangles": 7808,
+  "checks": {
+    "train": 1,
+    "off": true,
+    "kill": 1,
+    "hit": 1,
+    "done": 1,
+    "spin": false,
+    "trails": 2
+  },
+  "parts": [
+    {
+      "side": "Right",
+      "color": "rbxassetid://89380789057382",
+      "cf": [
+        -0.002402186393737793,
+        0.998831033706665,
+        0,
+        -1,
+        0,
+        -8.742277657347586e-08,
+        0,
+        1,
+        0,
+        8.742277657347586e-08,
+        0,
+        -1
+      ],
+      "name": "09_storm_maul",
+      "variant": "09",
+      "size": [
+        2.81536865234375,
+        4.746729373931885,
+        1.2974636554718018
+      ],
+      "mesh": "rbxassetid://115958657763117"
+    }
+  ]
+}
