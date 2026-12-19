@@ -1,0 +1,46 @@
+{
+  "name": "Sunfire Axe",
+  "id": "sunstone_cleaver",
+  "code": "05",
+  "sig": "SolarWheel",
+  "style": "Chop",
+  "aura": "Flame",
+  "triangles": 7816,
+  "checks": {
+    "train": 1,
+    "off": true,
+    "kill": 1,
+    "hit": 1,
+    "done": 1,
+    "spin": false,
+    "trails": 2
+  },
+  "parts": [
+    {
+      "side": "Right",
+      "color": "rbxassetid://80513552416485",
+      "cf": [
+        -0.0025954842567443848,
+        1.3130590915679932,
+        0,
+        -1,
+        0,
+        -8.742277657347586e-08,
+        0,
+        1,
+        0,
+        8.742277657347586e-08,
+        0,
+        -1
+      ],
+      "name": "05_sunfire_axe",
+      "variant": "05",
+      "size": [
+        2.559154510498047,
+        5.133881568908691,
+        0.6538388729095459
+      ],
+      "mesh": "rbxassetid://135070951528322"
+    }
+  ]
+}
