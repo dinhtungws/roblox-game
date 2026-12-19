@@ -1,0 +1,46 @@
+{
+  "name": "Dusk Claymore",
+  "id": "dusk_mace",
+  "code": "04",
+  "sig": "DuskPulse",
+  "style": "Chop",
+  "aura": "Dusk",
+  "triangles": 7460,
+  "checks": {
+    "train": 1,
+    "off": true,
+    "kill": 1,
+    "hit": 1,
+    "done": 1,
+    "spin": false,
+    "trails": 2
+  },
+  "parts": [
+    {
+      "side": "Right",
+      "color": "rbxassetid://95214772672732",
+      "cf": [
+        -0.003273487091064453,
+        2.0125327110290527,
+        0,
+        -1,
+        0,
+        -8.742277657347586e-08,
+        0,
+        1,
+        0,
+        8.742277657347586e-08,
+        0,
+        -1
+      ],
+      "name": "04_dusk_claymore",
+      "variant": "04",
+      "size": [
+        2.134305953979492,
+        6.4749345779418945,
+        0.31021571159362793
+      ],
+      "mesh": "rbxassetid://94692496745298"
+    }
+  ]
+}
