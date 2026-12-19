@@ -1,0 +1,46 @@
+{
+  "name": "Phoenix Flamberge",
+  "id": "crimson_demon_blade",
+  "code": "12",
+  "sig": "PhoenixWings",
+  "style": "Rise",
+  "aura": "Phoenix",
+  "triangles": 8304,
+  "checks": {
+    "train": 1,
+    "off": true,
+    "kill": 1,
+    "hit": 1,
+    "done": 1,
+    "spin": false,
+    "trails": 2
+  },
+  "parts": [
+    {
+      "side": "Right",
+      "color": "rbxassetid://117517565356055",
+      "cf": [
+        -0.43859991431236267,
+        1.8209898471832275,
+        0,
+        -1,
+        0,
+        -8.742277657347586e-08,
+        0,
+        1,
+        0,
+        8.742277657347586e-08,
+        0,
+        -1
+      ],
+      "name": "12_phoenix_flamberge",
+      "variant": "12",
+      "size": [
+        2.350109100341797,
+        6.198020935058594,
+        0.23604217171669006
+      ],
+      "mesh": "rbxassetid://137418749316075"
+    }
+  ]
+}
