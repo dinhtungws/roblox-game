@@ -94,6 +94,18 @@ local variants: { [string]: string } = {
 	wooden_katana = "01B",
 	twin_fang_blades = "08A",
 	astral_chakram = "13B",
+	iron_kunai_blade = "02",
+	gale_wind_katana = "03",
+	dusk_mace = "04",
+	sunstone_cleaver = "05",
+	coral_fan = "06",
+	frostbite_greatsword = "07",
+	stormbreaker_odachi = "09",
+	void_rift_katana = "10",
+	dragon_halberd = "11",
+	crimson_demon_blade = "12",
+	celestial_rail_blade = "14",
+	glacial_sovereign = "15",
 }
 local function mountPilot(
 	id: string,
@@ -118,7 +130,7 @@ local function mountPilot(
 	end
 	for _, side in hands do
 		local group = template:FindFirstChild(side)
-		if not group or #group:GetChildren() ~= 4 then
+		if not group or #group:GetChildren() ~= (if #variant == 2 then 1 else 4) then
 			return false
 		end
 		for _, piece in group:GetChildren() do

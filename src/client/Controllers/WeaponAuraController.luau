@@ -132,6 +132,21 @@ local function attachSlashTrail(handle: BasePart, hilt: Attachment, tip: Attachm
 	return trail
 end
 
+-- Center and radii in palm space, followed by signed cycles per second.
+local signatures: { [string]: { Name: string, Center: Vector3, Radii: Vector2, Speed: number } } = {
+	["02"] = { Name = "MoonOrbit", Center = Vector3.new(-0.35, 1.1, 0), Radii = Vector2.new(0.19, 0.19), Speed = 1.4 },
+	["03"] = { Name = "WindSpiral", Center = Vector3.new(0, 2.5, 0), Radii = Vector2.new(0.19, 1.85), Speed = 1.15 },
+	["04"] = { Name = "DuskPulse", Center = Vector3.new(0, 1.05, 0), Radii = Vector2.new(0.58, 0.07), Speed = 0.73 },
+	["05"] = { Name = "SolarWheel", Center = Vector3.new(0, 2.97, 0), Radii = Vector2.new(0.77, 0.77), Speed = 0.67 },
+	["06"] = { Name = "PearlWake", Center = Vector3.new(-0.12, 1.03, 0), Radii = Vector2.new(0.25, 0.4), Speed = -0.63 },
+	["07"] = { Name = "Icefall", Center = Vector3.new(0, 3.6, 0), Radii = Vector2.new(0.21, 1.48), Speed = -0.45 },
+	["09"] = { Name = "StormCore", Center = Vector3.new(0, 2.86, 0), Radii = Vector2.new(0.7, 0.12), Speed = 2.2 },
+	["10"] = { Name = "RiftSplit", Center = Vector3.new(-0.03, 3.41, 0), Radii = Vector2.new(0.38, 0.95), Speed = -0.8 },
+	["11"] = { Name = "DragonEye", Center = Vector3.new(0.04, 0.85, 0), Radii = Vector2.new(0.32, 0.13), Speed = 1.3 },
+	["12"] = { Name = "PhoenixWings", Center = Vector3.new(0, 0.82, 0), Radii = Vector2.new(0.62, 0.29), Speed = 0.51 },
+	["14"] = { Name = "SeraphHalo", Center = Vector3.new(0, 1.67, 0), Radii = Vector2.new(1.37, 0.33), Speed = 0.38 },
+	["15"] = { Name = "BlizzardCrown", Center = Vector3.new(0, 2.2, 0), Radii = Vector2.new(0.52, 1.13), Speed = -1.1 },
+}
 local function attachAuraToModel(character: Model, model: Model, isOwner: boolean)
 	if activeAuras[model] then
 		if activeAuras[model].Handle.Parent then
@@ -525,8 +540,22 @@ local function attachAuraToModel(character: Model, model: Model, isOwner: boolea
 			flare.Speed = NumberRange.new(0.1, 0.48)
 			flare.ZOffset = 0.36
 		end
+		local sig = variant and signatures[variant]
+		local runner: Attachment? = nil
+		if sig then
+			runner = anchor(sig.Name, sig.Center)
+			local glitter = particles(runner, "Motes", tints[3], 10, 0.19)
+			glitter.Lifetime = NumberRange.new(0.12, 0.24)
+			glitter.Speed = NumberRange.new(0.1, 0.34)
+			glitter.ZOffset = 0.39
+		end
 		local lastFlash = -1
 		animate = function(now: number, s: number)
+			if runner and sig then
+				local q = now * sig.Speed * math.pi * 2
+				runner.Position = sig.Center
+					+ Vector3.new(sig.Radii.X * math.cos(q), sig.Radii.Y * math.sin(q), 0.13 * math.cos(2 * q)) * (1 + s * 0.2)
+			end
 			local cycle = now * profile.Speed + phase
 			local t = cycle % 1
 			local angle = cycle * 2 * math.pi

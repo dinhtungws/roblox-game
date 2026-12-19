@@ -1,0 +1,52 @@
+{
+  "name": "FrostbladeWilds",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "WeaponPilot": {
+        "$path": "assets/models/weapon_redesign/WeaponPilot.rbxmx"
+      },
+      "Remotes": {
+        "$path": "src/replicated/Remotes"
+      },
+      "Config": {
+        "$path": "src/replicated/Config"
+      },
+      "Shared": {
+        "$path": "src/replicated/Shared"
+      }
+    },
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "Main": {
+        "$path": "src/server/Main.server.luau"
+      },
+      "Services": {
+        "$path": "src/server/Services"
+      }
+    },
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "$properties": {
+        "UserEmotesEnabled": false
+      },
+      "StarterCharacterScripts": {
+        "$className": "StarterCharacterScripts",
+        "$path": "src/character"
+      },
+      "StarterPlayerScripts": {
+        "$className": "StarterPlayerScripts",
+        "Main": {
+          "$path": "src/client/Main.client.luau"
+        },
+        "Controllers": {
+          "$path": "src/client/Controllers"
+        },
+        "Modules": {
+          "$path": "src/client/Modules"
+        }
+      }
+    }
+  }
+}
