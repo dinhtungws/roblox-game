@@ -1,0 +1,46 @@
+{
+  "name": "Glacial Sovereign",
+  "id": "glacial_sovereign",
+  "code": "15",
+  "sig": "BlizzardCrown",
+  "style": "Chop",
+  "aura": "Blizzard",
+  "triangles": 7324,
+  "checks": {
+    "train": 1,
+    "off": true,
+    "kill": 1,
+    "hit": 1,
+    "done": 1,
+    "spin": false,
+    "trails": 2
+  },
+  "parts": [
+    {
+      "side": "Right",
+      "color": "rbxassetid://107803403605899",
+      "cf": [
+        -0.0035513341426849365,
+        2.2641849517822266,
+        0,
+        -1,
+        0,
+        -8.742277657347586e-08,
+        0,
+        1,
+        0,
+        8.742277657347586e-08,
+        0,
+        -1
+      ],
+      "name": "15_glacial_sovereign",
+      "variant": "15",
+      "size": [
+        1.8111801147460938,
+        7.017424583435059,
+        0.32447633147239685
+      ],
+      "mesh": "rbxassetid://80058711209466"
+    }
+  ]
+}
