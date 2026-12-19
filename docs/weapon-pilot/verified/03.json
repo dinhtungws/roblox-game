@@ -1,0 +1,46 @@
+{
+  "name": "Gale Rapier",
+  "id": "gale_wind_katana",
+  "code": "03",
+  "sig": "WindSpiral",
+  "style": "Thrust",
+  "aura": "Gust",
+  "triangles": 7596,
+  "checks": {
+    "train": 1,
+    "off": true,
+    "kill": 1,
+    "hit": 1,
+    "done": 1,
+    "spin": false,
+    "trails": 2
+  },
+  "parts": [
+    {
+      "side": "Right",
+      "color": "rbxassetid://129583024950904",
+      "cf": [
+        -0.0029466450214385986,
+        1.9487264156341553,
+        0,
+        -1,
+        0,
+        -8.742277657347586e-08,
+        0,
+        1,
+        0,
+        8.742277657347586e-08,
+        0,
+        -1
+      ],
+      "name": "03_gale_rapier",
+      "variant": "03",
+      "size": [
+        1.5970754623413086,
+        5.82254695892334,
+        0.22540530562400818
+      ],
+      "mesh": "rbxassetid://131558846357604"
+    }
+  ]
+}

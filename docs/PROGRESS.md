@@ -1,8 +1,8 @@
 # Weapon redesign
 
-Done in server equip tests - 02
+Done in server equip tests - 02, 03
 
-Current weapon - 03
+Current weapon - 04
 
 Current step - Studio verification
 
