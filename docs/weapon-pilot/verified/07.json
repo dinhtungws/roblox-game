@@ -1,0 +1,46 @@
+{
+  "name": "Frostfang",
+  "id": "frostbite_greatsword",
+  "code": "07",
+  "sig": "Icefall",
+  "style": "Chop",
+  "aura": "Frost",
+  "triangles": 7608,
+  "checks": {
+    "train": 1,
+    "off": true,
+    "kill": 1,
+    "hit": 1,
+    "done": 1,
+    "spin": false,
+    "trails": 2
+  },
+  "parts": [
+    {
+      "side": "Right",
+      "color": "rbxassetid://124308682397548",
+      "cf": [
+        0.007921099662780762,
+        2.066896915435791,
+        0,
+        -1,
+        0,
+        -8.742277657347586e-08,
+        0,
+        1,
+        0,
+        8.742277657347586e-08,
+        0,
+        -1
+      ],
+      "name": "07_frostfang",
+      "variant": "07",
+      "size": [
+        1.5183601379394531,
+        6.586206436157227,
+        0.33892208337783813
+      ],
+      "mesh": "rbxassetid://110716251369270"
+    }
+  ]
+}
