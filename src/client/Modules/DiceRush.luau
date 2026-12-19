@@ -2,7 +2,7 @@
 local Run = game:GetService("RunService")
 local Tween = game:GetService("TweenService")
 local Stage = {}
-local timing = { intro = 0.62, roll = 4.95, travel = 2, repeatScale = 0.42, impact = 0.53 }
+local timing = { intro = 0.62, beat = 0.46, travel = 2, repeatScale = 0.42, impact = 0.53 }
 local counts = { Low = 12, Med = 24, High = 40 }
 local quality = if game:GetService("UserInputService").TouchEnabled then "Low" else "High"
 local auto = false
@@ -34,19 +34,84 @@ local function label(parent: Instance, z: number): TextLabel
 	f.Parent = parent
 	return f
 end
-local function gradient(parent: Instance, gold: boolean): UIGradient
+local function gradient(parent: Instance): UIGradient
 	local g = Instance.new("UIGradient")
 	local keys = {}
 	for j = 0, 6 do
-		local color = if gold
-			then Color3.fromHSV(0.085 + 0.078 * math.sin(j * math.pi / 6), if j == 3 then 0.23 else 0.98, 1)
-			else Color3.fromHSV((0.52 + j / 6) % 1, 0.76, 1)
-		table.insert(keys, ColorSequenceKeypoint.new(j / 6, color))
+		table.insert(keys, ColorSequenceKeypoint.new(j / 6, Color3.fromHSV((0.52 + j / 6) % 1, 0.76, 1)))
 	end
 	g.Color = ColorSequence.new(keys)
-	g.Rotation = 42
 	g.Parent = parent
 	return g
+end
+
+local faces = { { 5 }, { 1, 9 }, { 1, 5, 9 }, { 1, 3, 7, 9 }, { 1, 3, 5, 7, 9 }, { 1, 3, 4, 6, 7, 9 } }
+local rotations = {
+	CFrame.identity,
+	CFrame.Angles(0, math.pi / 2, 0),
+	CFrame.Angles(-math.pi / 2, 0, 0),
+	CFrame.Angles(math.pi / 2, 0, 0),
+	CFrame.Angles(0, -math.pi / 2, 0),
+	CFrame.Angles(0, math.pi, 0),
+}
+local function enamel(tier: string, t: number): Color3
+	if tier == "Rainbow" then
+		return Color3.fromHSV((0.87 - t * 0.83) % 1, 0.62, 1)
+	end
+	if tier == "Gold" then
+		return Color3.fromRGB(255, 145, 8):Lerp(Color3.fromRGB(255, 248, 116), t)
+	end
+	return Color3.fromRGB(191, 211, 240):Lerp(white, math.min(1, t * 1.6))
+end
+
+-- A fixed six-sided die. Orbit its camera so no geometry changes during a roll.
+local function die(parent: Instance, tier: string, face: number)
+	local view = Instance.new("ViewportFrame")
+	view.Name = tier .. "Die"
+	view.BackgroundTransparency = 1
+	view.AnchorPoint = Vector2.new(0.5, 0.5)
+	view.ZIndex = 11
+	view.Ambient = Color3.fromRGB(196, 200, 222)
+	view.LightColor = Color3.fromRGB(255, 249, 235)
+	view.LightDirection = Vector3.new(0.55, -1, -0.72)
+	view.Parent = parent
+	local camera = Instance.new("Camera")
+	camera.FieldOfView = 24
+	camera.Parent = view
+	view.CurrentCamera = camera
+	local function part(size: Vector3, cf: CFrame, color: Color3): Part
+		local p = Instance.new("Part")
+		p.Anchored = true
+		p.CanCollide = false
+		p.CastShadow = false
+		p.Material = Enum.Material.SmoothPlastic
+		p.Size = size
+		p.CFrame = cf
+		p.Color = color
+		p.Parent = view
+		return p
+	end
+	local bands = if quality == "Low" then 12 else 28
+	for j = 1, bands do
+		local t = (j - 0.5) / bands
+		local w = 2 - 0.12 * math.max(0, 1 - math.min(t, 1 - t) * 12)
+		part(Vector3.new(w, 2 / bands + 0.001, w), CFrame.new(0, 2 * t - 1, 0), enamel(tier, t))
+	end
+	-- Rotate the pip layout so the rolled face always displays the full enamel gradient.
+	local orient = rotations[face]:Inverse()
+	for index, rotation in rotations do
+		for _, k in faces[index] do
+			local offset = CFrame.new(((k - 1) % 3 - 1) * 0.52, (1 - math.floor((k - 1) / 3)) * 0.52, 1)
+			local pip = part(Vector3.new(0.325, 0.325, 0.09), orient * rotation * offset, Color3.fromRGB(18, 17, 36))
+			pip.Shape = Enum.PartType.Ball
+		end
+	end
+	local tag = label(parent, 16)
+	local shadow = box(parent, 10)
+	shadow.BackgroundColor3 = ink
+	shadow.BackgroundTransparency = 0.66
+	Instance.new("UICorner", shadow).CornerRadius = UDim.new(0.5, 0)
+	return { body = view, camera = camera, tag = tag, shadow = shadow }
 end
 local pool: { Frame } = {}
 local function particle(parent: Instance, i: number): Frame
@@ -132,7 +197,7 @@ function Stage.begin(gui: ScreenGui, result: any, maid: any)
 	end
 	maid:GiveTask(close)
 	local luck = label(root, 18)
-	local spectrum = gradient(luck, false)
+	local spectrum = gradient(luck)
 	local halo = label(root, 17)
 	local glow = halo:FindFirstChildOfClass("UIStroke") :: UIStroke
 	glow.Color = Color3.fromRGB(109, 242, 255)
@@ -143,28 +208,18 @@ function Stage.begin(gui: ScreenGui, result: any, maid: any)
 	zone.Position = xy(0.5, 0.25)
 	zone.Text = ""
 	local dice = {}
-	local pips = { { 5 }, { 1, 9 }, { 1, 5, 9 }, { 1, 3, 7, 9 }, { 1, 3, 5, 7, 9 }, { 1, 3, 4, 6, 7, 9 } }
-	for i = 1, 8 do
-		local d = box(root, 11)
-		local g = gradient(d, i > 5)
-		Instance.new("UICorner", d).CornerRadius = UDim.new(0.18, 0)
-		local edge = Instance.new("UIStroke")
-		edge.Parent = d
-		edge.Thickness = 3
-		edge.Color = ink
-		local tag = label(root, 16)
-		tag.Text = "x" .. tostring(result.DiceRolls[i] or 1)
-		tag.TextColor3 = if result.DiceRolls[i] then Color3.fromHSV(i / 10, 0.48, 1) else white
-		local dots = {}
-		for k = 1, 9 do
-			local dot = box(d, 13)
-			dot.BackgroundColor3 = ink
-			dot.Size = xy(0.165, 0.165)
-			dot.Position = xy(0.24 + ((k - 1) % 3) * 0.26, 0.24 + math.floor((k - 1) / 3) * 0.26)
-			Instance.new("UICorner", dot).CornerRadius = UDim.new(0.5, 0)
-			dots[k] = dot
-		end
-		dice[i] = { body = d, tag = tag, dots = dots, g = g }
+	local count = #result.DiceTiers
+	local beat = timing.beat + math.max(0, 4 - count) * 0.082
+	for i, tier in result.DiceTiers do
+		local d = die(root, tier, result.DiceFaces[i])
+		local mult = result.DiceRolls[i]
+		d.tag.Text = "x"
+			.. (if mult >= 1000 then tostring(math.round(mult)) else tostring(math.round(mult * 100) / 100))
+		d.tag.TextColor3 = if tier == "Normal"
+			then white
+			elseif tier == "Gold" then Color3.fromRGB(255, 227, 71)
+			else Color3.fromHSV(i * 0.16, 0.54, 1)
+		dice[i] = d
 	end
 	for i = 1, n do
 		particle(root, i)
@@ -174,7 +229,7 @@ function Stage.begin(gui: ScreenGui, result: any, maid: any)
 		local dest = Vector3.new(target.X * 0.58, target.Y + 13, math.min(target.Z + 22, origin.Z - 4))
 		local last = -1
 		local elapsed = 0
-		local rollEnd = timing.intro + timing.roll
+		local rollEnd = timing.intro + (if count == 0 then 0.45 else 1.27 + beat * count)
 		local lastZone = ""
 		local previousZone = ""
 		local zoneTime = 0
@@ -203,8 +258,8 @@ function Stage.begin(gui: ScreenGui, result: any, maid: any)
 				zone.TextTransparency = 1 - math.clamp(math.min((elapsed - zoneTime) * 14, (1 - travel) * 10), 0, 1);
 				(zone:FindFirstChildOfClass("UIStroke") :: UIStroke).Transparency = zone.TextTransparency
 			end
-			local step = math.clamp(math.floor((t - 0.47) / 0.46), 0, 8)
-			local final = step == 8
+			local step = math.clamp(math.floor((t - 0.47) / beat), 0, count)
+			local final = step == count
 			if step ~= last then
 				last = step
 				local total = 1
@@ -217,52 +272,58 @@ function Stage.begin(gui: ScreenGui, result: any, maid: any)
 						then format.Commas(result.TotalLuck)
 						else tostring(math.floor(total * 100 + 0.5) / 100))
 				halo.Text = luck.Text
-				audio:Play2D("DiceRoll", 0.78 + step * 0.15, 0.65)
+				audio:Play2D("DiceRoll", 0.78 + step * 1.2 / math.max(count, 1), 0.65)
 				if final then
 					audio:Play2D("RewardFanfare", 1.22, 0.38)
 				end
 			end
-			local punch = math.max(0, 1 - math.abs(t - 0.47 - step * 0.46) * 3.5)
+			local punch = math.max(0, 1 - math.abs(t - 0.47 - step * beat) * 3.5)
 			local pop = Tween:GetValue(math.min(1, elapsed / 0.36), Enum.EasingStyle.Back, Enum.EasingDirection.Out)
 			local size = pop * (0.127 + punch * (if final then 0.09 else 0.039) + math.max(0, -t) * 0.09)
 			luck.Size = xy(0.86, size)
 			luck.Position = xy(0.5, 0.135 + 0.32 * math.clamp(-t * 3, 0, 1))
-			luck.TextColor3 = if step < 2
-				then Color3.fromRGB(140, 255, 77)
+			luck.TextColor3 = if final
+				then white
+				elseif step < 2 then Color3.fromRGB(140, 255, 77)
 				elseif step < 5 then Color3.fromRGB(255, 108, 214)
 				else white
-			spectrum.Enabled = step >= 5
+			spectrum.Enabled = final or step >= 5
 			spectrum.Rotation = elapsed * 55
 			halo.Visible = final
 			halo.Position = luck.Position
 			halo.Size = luck.Size
 			local viewport = root.AbsoluteSize
 			for i, d in dice do
-				local a = math.clamp((t - i * 0.048) / 0.43, 0, 1)
-				local b = math.clamp((t - 0.47 - (i - 1) * 0.46) / 0.46, 0, 1)
+				local a = math.clamp((t - (i - 1) * 0.044) / 0.41, 0, 1)
+				local b = math.clamp((t - 0.47 - (i - 1) * beat) / beat, 0, 1)
 				local jump = math.sin(math.pi * b)
-				local x = 0.5 + (i - 4.5) * 0.109
-				local y = 0.56 - (1 - a) ^ 2 * 0.83 - 0.186 * jump + 0.04 * math.sin(a * math.pi * 2)
-				local side = math.min(viewport.X * 0.087, viewport.Y * 0.158) * (1 + 0.32 * jump)
+				local bounce = math.sin(math.pi * math.clamp((t - 0.47 - i * beat) / 0.19, 0, 1))
+				local spacing = math.min(viewport.X * 0.88 / count, viewport.Y * (if count == 1 then 0.315 else 0.245))
+				local x = 0.5 + (i - (count + 1) * 0.5) * spacing / viewport.X
+				local y = 0.59 - (1 - a) ^ 2 * 0.92 - (if count == 1 then 0.135 else 0.205) * jump - 0.032 * bounce
+				local side = spacing * (1.26 + 0.38 * jump + 0.09 * bounce)
 				d.body.Visible = a > 0 and not flying
 				d.body.Position = xy(x, y)
-				d.body.Size = UDim2.fromOffset(side * (1 - 0.57 * math.abs(math.sin(b * math.pi * 3))), side)
-				d.body.Rotation = (a - 1) * 130 + b * 360
-				d.g.Rotation = 45 + jump * 120
-				local face = if b == 1
-					then (result.DiceFaces and result.DiceFaces[i]) or 1
-					else 1 + (math.floor(t * 16) + i) % 6
-				for k, dot in d.dots do
-					dot.Visible = table.find(pips[face], k) ~= nil
-				end
-				d.tag.Visible = b == 1 and not flying
-				d.tag.Position = xy(x, 0.395 - math.max(0, 1 - (t - 0.47 - i * 0.46) * 6) * 0.05)
-				d.tag.Size = xy(0.106, 0.082)
+				d.body.Size = UDim2.fromOffset(side, side)
+				d.shadow.Visible = d.body.Visible
+				d.shadow.Position = UDim2.new(x, 0, 0.59, spacing * 0.45)
+				d.shadow.Size = UDim2.fromOffset(spacing * (0.78 - 0.24 * jump), spacing * 0.105)
+				d.shadow.BackgroundTransparency = 0.68 + 0.29 * jump
+				local spin = 1 - (1 - b) ^ 1.45
+				d.camera.CFrame = CFrame.Angles(
+					-0.21 + math.pi * 2 * spin,
+					0.24 + math.pi * 2 * spin,
+					(1 - a) * 1.6 + jump * 0.57
+				) * CFrame.new(0, 0, 8.55)
+				d.tag.Visible = b >= 1 and not flying
+				d.tag.Position = UDim2.new(x, 0, 0.59, -spacing * 0.55 - viewport.Y * (0.047 + 0.04 * bounce))
+				d.tag.Size =
+					UDim2.fromOffset(spacing * 0.96, math.min(viewport.Y * 0.089, spacing * 0.44) * (1 + 0.3 * bounce))
 			end
 			for i = 1, n do
 				local f = pool[i]
 				local phase = (elapsed * (if flying then 2.6 else 0.54) + i * 0.618) % 1
-				local angle = i * 2.4 + (if flying then 0 else elapsed * 3 + phase * 2)
+				local angle = if flying then i * 2.4 else elapsed * 3 + phase * 3.8 + (i % 3) * math.pi * 2 / 3
 				local radius = (if flying then 0.26 + phase * 0.53 else 0.08 + phase * 0.48) * viewport.Magnitude
 				f.Position = UDim2.new(0.5, math.cos(angle) * radius, 0.52, math.sin(angle) * radius * 0.57)
 				f.Size = UDim2.fromOffset(radius * (if flying then 0.65 else 0.48), 2 + phase * 6)

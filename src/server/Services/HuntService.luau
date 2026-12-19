@@ -68,20 +68,19 @@ local function rollDiceForProfile(
 	profile: DataService.PlayerData,
 	useLucky: boolean,
 	luckMult: number
-): ({ Types.DiceTier }, { number }, { number }, number)
+): ({ number }, { number }, number)
 	-- Lucky Hunt rolls both top-three pools independently, bypassing dice.
 	if useLucky then
-		return {}, {}, {}, 0
+		return {}, {}, 0
 	end
 
 	local lineup = DiceConfig.GetPlayerDiceLineup(profile)
-	local tiers: { Types.DiceTier } = {}
+
 	local faces: { number } = {}
 	local rolls: { number } = {}
 	local total = 1.0
 
 	for _, tier in lineup do
-		table.insert(tiers, tier)
 		local face, mult = DiceConfig.RollSingleDie(tier, rng)
 		table.insert(faces, face)
 		table.insert(rolls, mult)
@@ -89,7 +88,68 @@ local function rollDiceForProfile(
 	end
 
 	total = math.max(1, math.floor(total * luckMult + 0.5))
-	return tiers, faces, rolls, total
+	return faces, rolls, total
+end
+
+-- Presentation follows weapon Lucky, including the event weapon between Phoenix and Astral.
+-- Columns are minimum Lucky, number of dice, rainbow dice, gold dice.
+local weaponRows = {
+	{ 1, 1, 0, 0 },
+	{ 5, 2, 0, 0 },
+	{ 22, 2, 0, 1 },
+	{ 34, 3, 0, 1 },
+	{ 50, 3, 0, 2 },
+	{ 105, 4, 0, 2 },
+	{ 220, 4, 0, 4 },
+	{ 500, 5, 0, 5 },
+	{ 5500, 5, 1, 4 },
+	{ 22000, 6, 1, 5 },
+	{ 36500, 6, 2, 4 },
+	{ 60000, 7, 2, 5 },
+	{ 120000, 7, 3, 4 },
+	{ 195000, 8, 4, 4 },
+	{ 650000, 8, 5, 3 },
+}
+local presentationRng = Random.new()
+local function weaponRow(lucky: number, faces: { number }, rolls: { number }, total: number): { Types.DiceTier }
+	local tiers: { Types.DiceTier } = {}
+	if #faces == 0 then
+		return tiers
+	end
+	local row = weaponRows[1]
+	for _, candidate in weaponRows do
+		if lucky >= candidate[1] then
+			row = candidate
+		end
+	end
+	local count = row[2]
+	-- Fold overflow bonuses into the last visible die. Never discard paid bonuses.
+	while #rolls > count do
+		local extra = table.remove(rolls) :: number
+		table.remove(faces)
+		rolls[count] *= extra
+	end
+	-- Reveal factors of existing weapon luck, never add a second luck bonus.
+	local remaining = lucky
+	while #rolls < count do
+		local choices = {}
+		for face = 2, 6 do
+			if remaining % face == 0 then
+				table.insert(choices, face)
+			end
+		end
+		local face = if #choices > 0 then choices[presentationRng:NextInteger(1, #choices)] else 1
+		remaining /= face
+		table.insert(faces, face)
+		table.insert(rolls, face)
+	end
+	if count == 1 then
+		rolls[1] = total
+	end
+	for i = 1, count do
+		tiers[i] = if i <= row[3] then "Rainbow" elseif i <= row[3] + row[4] then "Gold" else "Normal"
+	end
+	return tiers
 end
 
 local function rollSizeTier(totalLuck: number, useLucky: boolean): (Types.SizeTierId, { Types.SizeStepEntry }, string)
@@ -338,8 +398,8 @@ local function onSelectAnimal(player: Player, payload: any)
 	local blizzardLuckBonus = 1 + (profile.BlizzardDiceUpgrades or 0) * 0.15
 
 	-- 100% Server-Authoritative Dice, Size, and Mutation rolls
-	local diceTiers, diceFaces, diceRolls, totalLuck =
-		rollDiceForProfile(profile, useLucky, mults.Luck * blizzardLuckBonus)
+	local diceFaces, diceRolls, totalLuck = rollDiceForProfile(profile, useLucky, mults.Luck * blizzardLuckBonus)
+	local diceTiers = weaponRow(weapon.Lucky, diceFaces, diceRolls, totalLuck)
 	local sizeId, sizeSteps, oddsDisplay = rollSizeTier(totalLuck, useLucky)
 	local mutationId = rollMutation(totalLuck, useLucky)
 	local incomePerSec, sellValue =
