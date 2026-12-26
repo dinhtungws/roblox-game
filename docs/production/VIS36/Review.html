@@ -1,0 +1,19 @@
+<!doctype html><html lang="vi"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Root Colossus • V5</title>
+<style>body{background:#101c19;color:#fff4de;font:17px/1.5 system-ui;margin:4% auto;width:min(1240px,92%)}img,video{width:100%;display:block;border-radius:14px}h1{font-size:clamp(38px,7vw,78px);line-height:1;margin:20px 0}small,a{color:#c6ea80}h2{margin:2em 0 .5em}video{max-height:78vh}a{margin-right:18px}button{padding:12px 22px;background:#253d30;color:white;border:none;border-radius:30px;margin:6px 8px 14px 0;cursor:pointer}button[aria-pressed=true]{color:#13261b;background:#c6ea80}article{display:grid;grid-template-columns:1fr 1fr;gap:14px}section{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;align-items:center}@media(max-width:740px){article,section{display:block}}p{color:#cfdece}</style>
+<small>BLADE HUNT　 /　 STARTER MEADOW　 /　 V5</small>
+<h1>Root Colossus</h1>
+<p>7.970 tam giác　 ·　 9 xương　 ·　 2 texture 1024 × 1024 từ V4</p>
+<section><div>Tranh ý tưởng<img src="Concept.png"></div><div>Model V5 trong Blender<img src="Proof.png"></div></section>
+<h2>So sánh khuôn mặt và giáp ngực</h2>
+<p>V4 bên trái, V5 bên phải. Hai bản ở cùng tỷ lệ hiển thị.</p>
+<img src="Compare.png">
+<h2>Ba góc nhìn</h2>
+<button aria-pressed=false onclick="show(this,'V4.png')">V4</button><button aria-pressed=true onclick="show(this,'Views.png')">V5</button>
+<img id="views" alt="Trước, nghiêng và sau" src="Views.png">
+<script>function show(btn,url){document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===btn));document.getElementById('views').src=url}</script>
+<p>Ảnh gốc　<a href="Angle0.png">Trước</a><a href="Angle1.png">Nghiêng</a><a href="Angle2.png">Sau</a></p>
+<h2>Chi tiết V5</h2><article><div><img src="Detail0.png"><p>Mắt thu hẹp dưới gờ mày, má gỗ kéo xuống hai bên mặt nạ.</p></div><div><img src="Detail1.png"><p>Sừng phân nhánh, hai phiến giáp vát cạnh và lõi sáng hình thoi.</p></div></article>
+<h2>Vòng xoay 360°</h2><video controls loop muted playsinline src="RootColossus-V5.mp4"></video>
+<p>Video Workbench dùng ánh sáng khác ảnh tĩnh Cycles. Mẫu duyệt chưa thay thế model trong game.</p>
+<a href="RootColossus.blend">Blender</a><a href="RootColossus.glb">GLB</a><a href="RootColossus.fbx">FBX</a>
+</html>

@@ -1,0 +1,19 @@
+ if j=='Body' or j.startswith('Arm'):
+  plates=[v for v in bm.verts if len(v.link_faces)<=2 and len(v.link_edges)<=3 and v.co.y<-.086 and v.co.z>.45 and me.materials[v.link_faces[0].material_index].name!='Canopy']
+  bmesh.ops.remove_doubles(bm,verts=plates,dist=.00001)
+  for f in bm.faces:
+   if all(v.co.y<-.094 and v.co.z>.45 for v in f.verts):f.smooth=True
+ if j.startswith('Arm'):
+  # rounded upper arm follows shoulder-to-elbow line, UV along bark
+  layer=bm.loops.layers.uv.active
+  index=next(i for i,m in enumerate(me.materials) if m.name=='Bark')
+  rings=[]
+  from math import sin,cos,tau
+  for cx,cy,cz,r in [(.361,-.005,.569,.082),(.401,-.031,.512,.111),(.429,-.06,.464,.103),(.448,-.091,.427,.071)]:
+   rings.append([bm.verts.new((sign*(cx+r*cos(k*tau/7)),cy+r*sin(k*tau/7),cz+r*(.43*cos(k*tau/7)-.26*sin(k*tau/7)))) for k in range(7)])
+  for i in range(3):
+   for k in range(7):
+    for tri in [[(i,k),(i+1,k),(i+1,k+1)],[(i,k),(i+1,k+1),(i,k+1)]]:
+     if sign<0:tri=tri[::-1]
+     f=bm.faces.new([rings[h][a%7] for h,a in tri]);f.smooth=True;f.material_index=index
+     for loop,(h,a) in zip(f.loops,tri):loop[layer].uv=(a/7,.64-.145*h)

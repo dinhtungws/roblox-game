@@ -1,0 +1,5 @@
+VIS35 • Root Colossus V4 • Windows, Blender 5.3.1
+Mẫu duyệt độc lập từ VIS34/RootColossus.blend. Tranh Concept.png của VIS32. Giữ nguyên hai bản đồ màu có alpha, 1024 px. Không đổi game, không thêm nguồn ngoài. Quay về V3 bằng VIS34.
+Thân ngực nở rộng dần từ eo đến vai. Nâng khớp vai, thêm 84 tam giác ở hai bắp tay, làm dày cẳng tay và bàn tay. Làm mềm bề mặt và nối mép giáp. Giữ hướng trước -Y và gốc chân Z=0. Giữ 26 lá mỗi vai và bốn rễ mỗi chân.
+Tái tạo từ thư mục VIS35 bằng blender -b ../VIS34/RootColossus.blend -P build.py, sau đó blender -b RootColossus.blend -P shoot.py hoặc spin.py. Kiểm tra với blender -b RootColossus.blend -P verify.py -P test.py. GLB và Blender nhúng texture. Giữ Bark.png, Canopy.png cùng FBX.
+PASS 7966 tam giác, 9 xương, 180 khung hình 30 fps khi nhập lại cả hai file. Đã sửa vertex group ở bắp tay. Tất cả đỉnh có trọng số 1, không giao cắt giữa tay và chân cùng bên qua 180 khung hình trong Blender. Chưa thử Studio, mobile hoặc hoạt ảnh khác. Video Workbench và ảnh Cycles có ánh sáng khác nhau. So sánh trực diện đã căn tỷ lệ khung hình.

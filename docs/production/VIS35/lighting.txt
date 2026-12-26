@@ -1,0 +1,10 @@
+s.render.engine='CYCLES';s.cycles.samples=5;s.cycles.use_denoising=True
+s.world.color=(.07,.12,.15)
+for pos,power,color in [((-2,-3,4),210,(1,.86,.64)),((1,1,2),135,(1,.9,.54)),((3,-2,1),95,(.62,.82,1))]:
+ light=b.data.lights.new('Sunlight','AREA');light.energy=power;light.color=color;light.shape='DISK';light.size=2
+ lamp=b.data.objects.new('Sunlight',light);s.collection.objects.link(lamp)
+ lamp.location=pos;lamp.rotation_euler=(V((0,0,.45))-lamp.location).to_track_quat('-Z','Y').to_euler()
+s.view_settings.view_transform='AgX';s.view_settings.look='AgX - Medium High Contrast'
+b.ops.mesh.primitive_plane_add(size=200,location=(0,0,-.001))
+ground=b.context.object
+mat=b.data.materials.new('Slate');mat.diffuse_color=(.016,.045,.044,1);mat.use_nodes=True;mat.node_tree.nodes.get("Principled BSDF").inputs["Base Color"].default_value=mat.diffuse_color;ground.data.materials.append(mat)
