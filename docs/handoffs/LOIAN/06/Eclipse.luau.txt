@@ -1,0 +1,726 @@
+--!strict
+-- SecretCinematic: các lớp hình ảnh của cảnh "Nhật thực trên mặt nước".
+-- Mọi lớp được lấy mẫu từ cùng một playhead `t`, nên tua tới bất kỳ frame nào cũng được.
+-- Không dùng asset ngoài: trăng, quầng, khói được tô bằng các hàng Frame + UIGradient.
+
+local Cinematic = {}
+
+local TAU = math.pi * 2
+local UP = Vector3.yAxis
+local KEYS = 20
+local DEG20 = math.tan(math.rad(20))
+
+local C_BG = Color3.fromRGB(7, 5, 27)
+local C_PURPLE = Color3.fromRGB(97, 41, 190)
+local C_RIM = Color3.fromRGB(172, 116, 249)
+local C_CLOUD = Color3.fromRGB(208, 67, 232)
+local C_GOLD = Color3.fromRGB(242, 189, 128)
+local C_CORE = Color3.fromRGB(255, 243, 226)
+
+export type View = {
+	cam: CFrame,
+	tanHalf: number,
+	aspect: number,
+	horizon: number, -- vị trí đường chân trời theo chiều cao khung tham chiếu 16:9
+	origin: Vector3,
+	forward: Vector3,
+	right: Vector3,
+}
+
+local function clamp01(x: number): number
+	return math.clamp(x, 0, 1)
+end
+
+local function seg(t: number, a: number, b: number): number
+	local x = clamp01((t - a) / (b - a))
+	return x * x * (3 - 2 * x)
+end
+Cinematic.seg = seg
+
+-- Nội suy khóa { {t, v}, ... }
+function Cinematic.track(keys: { { number } }, t: number): number
+	if t <= keys[1][1] then
+		return keys[1][2]
+	end
+	for i = 2, #keys do
+		if t <= keys[i][1] then
+			local a, b = keys[i - 1], keys[i]
+			return a[2] + (b[2] - a[2]) * seg(t, a[1], b[1])
+		end
+	end
+	return keys[#keys][2]
+end
+local track = Cinematic.track
+
+local function pulse(t: number, at: number, rise: number, fall: number): number
+	if t < at then
+		return clamp01(1 - (at - t) / rise)
+	end
+	return clamp01(1 - (t - at) / fall) ^ 2
+end
+
+-- Khung tham chiếu 16:9 đặt ở độ sâu `depth` trước camera.
+local function refSize(_view: View, depth: number): (number, number)
+	local h = 2 * depth * DEG20
+	return h * 16 / 9, h
+end
+
+local function screenCF(view: View, nx: number, ny: number, depth: number): CFrame
+	local w, h = refSize(view, depth)
+	return view.cam * CFrame.new((nx - 0.5) * w, (0.5 - ny) * h, -depth) * CFrame.Angles(0, math.pi, 0)
+end
+Cinematic.screenCF = screenCF
+
+local function newPart(parent: Instance, size: Vector3, color: Color3): Part
+	local p = Instance.new("Part")
+	p.Transparency = 1
+	p.Anchored = true
+	p.CanCollide = false
+	p.CanQuery = false
+	p.CanTouch = false
+	p.CastShadow = false
+	p.Material = Enum.Material.Neon
+	p.Color = color
+	p.Size = size
+	p.Parent = parent
+	return p
+end
+
+local function newFrame(parent: Instance, color: Color3): Frame
+	local f = Instance.new("Frame")
+	f.BorderSizePixel = 0
+	f.BackgroundColor3 = color
+	f.AnchorPoint = Vector2.new(0.5, 0.5)
+	f.Parent = parent
+	return f
+end
+
+type Board = { part: Part, gui: SurfaceGui }
+
+local function newBoard(parent: Instance, pixels: number, face: Enum.NormalId?): Board
+	local part = newPart(parent, Vector3.new(1, 1, 0.05), Color3.new())
+	part.Transparency = 1
+	local gui = Instance.new("SurfaceGui")
+	gui.Face = face or Enum.NormalId.Front
+	gui.Enabled = false
+	gui.LightInfluence = 0
+	gui.SizingMode = Enum.SurfaceGuiSizingMode.FixedSize
+	gui.CanvasSize = Vector2.new(pixels, pixels)
+	gui.MaxDistance = 100000
+	gui.Parent = part
+	return { part = part, gui = gui }
+end
+
+-- Canvas: shader(x, y) với x, y trong [-1, 1] (y hướng xuống) trả màu và độ đục.
+type Canvas = { board: Board, rows: { Frame }, grads: { UIGradient }, disc: boolean, stamp: number }
+type Shader = (number, number) -> (Color3, number)
+
+local function newCanvas(parent: Instance, rows: number, disc: boolean, face: Enum.NormalId?): Canvas
+	local board = newBoard(parent, 1024, face)
+	local canvas: Canvas = { board = board, rows = {}, grads = {}, disc = disc, stamp = -1 }
+	for i = 1, rows do
+		local y = (i - 0.5) / rows * 2 - 1
+		local chord = if disc then math.sqrt(math.max(0, 1 - y * y)) else 1
+		local row = newFrame(board.gui, Color3.new(1, 1, 1))
+		row.Position = UDim2.fromScale(0.5, (i - 0.5) / rows)
+		row.Size = UDim2.new(chord, 0, 1 / rows, 1)
+		local grad = Instance.new("UIGradient")
+		grad.Parent = row
+		canvas.rows[i] = row
+		canvas.grads[i] = grad
+	end
+	return canvas
+end
+
+local function paint(canvas: Canvas, stamp: number, shader: Shader)
+	if canvas.stamp == stamp then
+		return
+	end
+	canvas.stamp = stamp
+	local rows = #canvas.rows
+	for i = 1, rows do
+		local y = (i - 0.5) / rows * 2 - 1
+		local chord = if canvas.disc then math.sqrt(math.max(0, 1 - y * y)) else 1
+		local colors: { ColorSequenceKeypoint } = {}
+		local alphas: { NumberSequenceKeypoint } = {}
+		local any = false
+		for k = 1, KEYS do
+			local u = (k - 1) / (KEYS - 1)
+			local color, alpha = shader((u * 2 - 1) * chord, y)
+			colors[k] = ColorSequenceKeypoint.new(u, color)
+			alphas[k] = NumberSequenceKeypoint.new(u, 1 - clamp01(alpha))
+			any = any or alpha > 0.01
+		end
+		canvas.rows[i].Visible = any
+		if any then
+			canvas.grads[i].Color = ColorSequence.new(colors)
+			canvas.grads[i].Transparency = NumberSequence.new(alphas)
+		end
+	end
+end
+
+local function place(board: Board, view: View, nx: number, ny: number, depth: number, fw: number, fh: number?)
+	local w = refSize(view, depth)
+	board.part.Size = Vector3.new(math.max(0.05, fw * w), math.max(0.05, (fh or fw) * w), 0.05)
+	board.part.CFrame = screenCF(view, nx, ny, depth)
+end
+
+local function flat(board: Board, position: Vector3, diameter: number)
+	board.part.Size = Vector3.new(diameter, 0.05, diameter)
+	board.part.CFrame = CFrame.new(position)
+end
+
+local function circle(parent: Instance, color: Color3, thickness: number): (Frame, UIStroke)
+	local f = newFrame(parent, color)
+	f.BackgroundTransparency = 1
+	f.Position = UDim2.fromScale(0.5, 0.5)
+	f.Size = UDim2.fromScale(0.94, 0.94)
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0.5, 0)
+	corner.Parent = f
+	local stroke = Instance.new("UIStroke")
+	stroke.Color = color
+	stroke.Thickness = thickness
+	stroke.Parent = f
+	return f, stroke
+end
+
+local function fbm(x: number, y: number, z: number): number
+	return math.noise(x, y, z) + 0.5 * math.noise(x * 2.1, y * 2.1, z) + 0.25 * math.noise(x * 4.3, y * 4.3, z)
+end
+
+-- Broad folded veins fit within the twenty horizontal gradient samples.
+local DEEP = Color3.fromRGB(29, 12, 90)
+local VEIN = Color3.fromRGB(132, 75, 219)
+local PEARL = Color3.fromRGB(252, 200, 221)
+local function moonColor(x: number, y: number, t: number): Color3
+	local r2 = x * x + y * y
+	local z = math.sqrt(math.max(0, 1 - r2))
+	local theta = 3.9 / (1 + 3.6 * r2) - 0.72 + t * 0.021
+	local co, si = math.cos(theta), math.sin(theta)
+	local u, v = x * co - y * si, x * si + y * co
+	local curl = math.noise(u * 1.35 + 0.31, v * 1.4, t * 0.028)
+	local detail = math.noise(u * 2.6, v * 2.6 + 0.35, t * 0.035)
+	local fold = math.sin(5.6 * u + 2.4 * v + curl * 2.8 + 0.55)
+	local vein = clamp01(0.43 + fold * 0.39 + 0.23 * detail + 0.24 * (x - y))
+	local color = DEEP:Lerp(VEIN, seg(vein, 0.03, 0.53)):Lerp(PEARL, seg(vein, 0.52, 1))
+	local rim = (1 - z) ^ 3 * clamp01(0.67 + (x - y) * 0.35)
+	return color:Lerp(C_CORE, rim)
+end
+
+-- Vòng cung vàng: đoạn thẳng nhỏ, vạch chia và ký hiệu nguyên bản.
+type Mark = { frame: GuiObject, angle: number, radius: number, kind: number }
+type Ring = { board: Board, marks: { Mark }, delay: number, speed: number, diameter: number, depth: number }
+
+local function glyph(parent: Instance, variant: number, color: Color3): Frame
+	local holder = newFrame(parent, color)
+	holder.BackgroundTransparency = 1
+	holder.Size = UDim2.fromOffset(34, 34)
+	local strokes = {
+		{ { 0.5, 0.5, 0.12, 0.9, 0 }, { 0.5, 0.28, 0.55, 0.12, 0 } },
+		{ { 0.5, 0.5, 0.5, 0.5, 45 }, { 0.5, 0.5, 0.95, 0.08, 0 } },
+		{ { 0.34, 0.5, 0.1, 0.8, 20 }, { 0.66, 0.5, 0.1, 0.8, -20 }, { 0.5, 0.82, 0.7, 0.1, 0 } },
+	}
+	for _, s in strokes[variant % 3 + 1] do
+		local f = newFrame(holder, color)
+		f.Position = UDim2.fromScale(s[1], s[2])
+		f.Size = UDim2.fromScale(s[3], s[4])
+		f.Rotation = s[5]
+	end
+	return holder
+end
+
+local function newRing(
+	folder: Instance,
+	diameter: number,
+	depth: number,
+	delay: number,
+	speed: number,
+	style: number
+): Ring
+	local ring: Ring = {
+		board = newBoard(folder, 1024),
+		marks = {},
+		delay = delay,
+		speed = speed,
+		diameter = diameter,
+		depth = depth,
+	}
+	local count = if style == 2 then 60 elseif style == 3 then 12 else 96
+	for i = 1, count do
+		local angle = i / count * TAU
+		local radius = if style == 2 then 0.455 elseif style == 3 then 0.43 else 0.485
+		local item: GuiObject
+		if style == 3 then
+			item = glyph(ring.board.gui, i, C_GOLD)
+		else
+			local f = newFrame(ring.board.gui, C_GOLD)
+			f.Size = if style == 2
+				then UDim2.fromOffset(4, if i % 5 == 0 then 34 else 16)
+				else UDim2.fromOffset(math.ceil(TAU * radius * 1024 / count) + 2, if style == 4 then 3 else 8)
+			item = f
+		end
+		local mark: Mark = { frame = item, angle = angle, radius = radius, kind = style }
+		table.insert(ring.marks, mark)
+	end
+	return ring
+end
+
+type Ray = { core: Frame, glow: Frame, angle: number, length: number }
+
+local function newRays(gui: SurfaceGui, count: number, random: Random): { Ray }
+	local rays: { Ray } = {}
+	for i = 1, count do
+		local function make(color: Color3, width: number): Frame
+			local f = newFrame(gui, color)
+			f.AnchorPoint = Vector2.new(0.5, 0.5)
+			f:SetAttribute("Width", width)
+			local g = Instance.new("UIGradient")
+			g.Transparency = NumberSequence.new({
+				NumberSequenceKeypoint.new(0, 0),
+				NumberSequenceKeypoint.new(0.35, 0.25),
+				NumberSequenceKeypoint.new(1, 1),
+			})
+			g.Parent = f
+			local corner = Instance.new("UICorner")
+			corner.CornerRadius = UDim.new(1, 0)
+			corner.Parent = f
+			return f
+		end
+		local width = random:NextNumber(3, 11)
+		rays[i] = {
+			glow = make(C_RIM, width * 3.5),
+			core = make(C_CORE, width),
+			angle = (i + random:NextNumber(-0.45, 0.45)) / count * TAU,
+			length = random:NextNumber(0.18, 0.5),
+		}
+	end
+	return rays
+end
+
+local function setRays(rays: { Ray }, inner: number, scale: number, alpha: number, t: number)
+	for i, ray in rays do
+		for layer, f in { ray.core, ray.glow } do
+			f.Visible = alpha > 0.01
+			if f.Visible then
+				local length = ray.length * scale * (1 + 0.12 * math.sin(t * 13 + i))
+				local mid = inner + length / 2
+				f.Position = UDim2.fromScale(0.5 + math.cos(ray.angle) * mid, 0.5 + math.sin(ray.angle) * mid)
+				f.Size = UDim2.new(length, 0, 0, f:GetAttribute("Width") :: number)
+				f.Rotation = math.deg(ray.angle)
+				f.BackgroundTransparency = 1 - alpha * (if layer == 1 then 1 else 0.28)
+			end
+		end
+	end
+end
+
+export type Scene = {
+	update: (self: Scene, t: number, view: View, reduced: boolean) -> (),
+}
+
+function Cinematic.new(folder: Folder, isTouch: boolean): Scene
+	local random = Random.new(589)
+	local q = if isTouch then 0.65 else 1
+	local function rows(n: number): number
+		return math.floor(n * q)
+	end
+
+	-- Vòm trời: 6 mặt hộp, mờ dần vào khi mặt nước lan.
+	local dome: { Part } = {}
+	for _, normal in Enum.NormalId:GetEnumItems() do
+		local d = Vector3.FromNormalId(normal)
+		local size = Vector3.one * 1300 - Vector3.new(math.abs(d.X), math.abs(d.Y), math.abs(d.Z)) * 1298
+		local p = newPart(folder, size, C_BG)
+		p:SetAttribute("Offset", d * 649)
+		table.insert(dome, p)
+	end
+
+	local sky = newCanvas(folder, rows(56), false)
+	local halo = newCanvas(folder, rows(64), false)
+	local moon = newCanvas(folder, rows(96), true)
+	local mirror = newCanvas(folder, rows(52), true)
+	local cloud = newCanvas(folder, rows(64), false)
+	local cloudMirror = newCanvas(folder, rows(32), false)
+	local core = newCanvas(folder, rows(56), false)
+	local pillar = newCanvas(folder, rows(32), false)
+
+	local rimBoard = newBoard(folder, 1024)
+	local rim, rimStroke = circle(rimBoard.gui, C_CORE, 7)
+	local rimSoft, rimSoftStroke = circle(rimBoard.gui, C_RIM, 24)
+	rimSoftStroke.Transparency = 0.7
+
+	local rayBoard = newBoard(folder, 1024)
+	local rays = newRays(rayBoard.gui, if isTouch then 30 else 52, random)
+
+	local rings = {
+		newRing(folder, 0.62, 390, 13.0, 0.05, 1),
+		newRing(folder, 0.62, 386, 13.5, 0.09, 2),
+		newRing(folder, 0.62, 382, 14.0, -0.07, 3),
+		newRing(folder, 0.51, 372, 14.6, -0.12, 1),
+		newRing(folder, 0.46, 366, 15.1, 0.2, 4),
+	}
+
+	-- Vành gợn của đĩa nước, phản chiếu trong đĩa (mở đầu) và vòng sóng.
+	local pool = newPart(folder, Vector3.new(0.08, 1, 1), Color3.fromRGB(54, 21, 115))
+	pool.Shape = Enum.PartType.Cylinder
+	local poolRim = newBoard(folder, 1024, Enum.NormalId.Top)
+	local _, poolStroke = circle(poolRim.gui, C_RIM, 5)
+	local poolMoon = newCanvas(folder, rows(48), true, Enum.NormalId.Top)
+
+	local function floorRing(color: Color3, thickness: number): (Board, UIStroke)
+		local board = newBoard(folder, 1024, Enum.NormalId.Top)
+		local _, stroke = circle(board.gui, color, thickness)
+		return board, stroke
+	end
+	local wave1, wave1Stroke = floorRing(C_CORE, 9)
+	local wave2, wave2Stroke = floorRing(C_RIM, 14)
+	local gold, goldStroke = floorRing(C_GOLD, 5)
+
+	local domeBoard = newBoard(folder, 1024)
+	local _, domeStroke = circle(domeBoard.gui, C_RIM, 10)
+
+	-- Gợn nước, tro sáng.
+	local ripples: { Part } = {}
+	for i = 1, if isTouch then 22 else 40 do
+		local p = newPart(folder, Vector3.new(random:NextNumber(5, 26), 0.03, 0.09), C_PURPLE)
+		p:SetAttribute("X", random:NextNumber(-55, 55))
+		p:SetAttribute("Z", random:NextNumber(-12, 110))
+		ripples[i] = p
+	end
+	local embers: { Part } = {}
+	for i = 1, if isTouch then 45 else 110 do
+		local s = random:NextNumber(0.07, 0.22)
+		local p = newPart(folder, Vector3.new(s, s, s), if i % 3 == 0 then C_CORE else C_RIM)
+		p:SetAttribute(
+			"Seed",
+			Vector3.new(random:NextNumber(-45, 45), random:NextNumber(0, 34), random:NextNumber(4, 75))
+		)
+		embers[i] = p
+	end
+
+	local scene = {} :: Scene
+
+	function scene.update(_: Scene, t: number, view: View, reduced: boolean)
+		local horizon = view.horizon
+		local stamp = math.floor(t * 20)
+		local flashStamp = math.floor(t * 30) * 2 + (if reduced then 1 else 0)
+		local flashScale = if reduced then 0.35 else 1
+		local origin, forward, right = view.origin, view.forward, view.right
+		local function world(x: number, y: number, z: number): Vector3
+			return origin + right * x + UP * y + forward * z
+		end
+		local inStage = t >= 4.5 and t < 23.2
+
+		local domeAlpha = seg(t, 2.6, 4.4) * (1 - seg(t, 23.2, 24.3))
+		for _, p in dome do
+			p.Transparency = 1 - domeAlpha
+			p.CFrame = CFrame.new(origin + (p:GetAttribute("Offset") :: Vector3))
+		end
+
+		-- ===== Trăng =====
+		local diameter = track({ { 4.5, 0.37 }, { 16, 0.35 }, { 18.8, 0.35 }, { 19.1, 0.06 }, { 19.5, 0.05 } }, t)
+		local cy = track({
+			{ 4.5, 0.92 },
+			{ 5.6, horizon + 0.27 },
+			{ 7, horizon + 0.14 },
+			{ 11, 0.45 },
+			{ 16, 0.41 },
+			{ 18.8, 0.41 },
+			{ 19.15, 0.52 },
+			{ 19.5, 0.56 },
+		}, t)
+		local radiusX = diameter / 2
+		local radiusY = radiusX * 16 / 9
+		local moonOn = inStage and t < 19.5
+		local eclipse = seg(t, 16, 17.95)
+		local shadowX, shadowY = -2.1 * (1 - eclipse), 1.7 * (1 - eclipse)
+
+		moon.board.gui.Enabled = moonOn
+		mirror.board.gui.Enabled = moonOn
+		if moonOn then
+			place(moon.board, view, 0.5, cy, 400, diameter)
+			paint(moon, stamp, function(x: number, y: number): (Color3, number)
+				local alpha = clamp01((horizon - (cy + y * radiusY)) / 0.012 + 0.5)
+				alpha *= clamp01((1 - math.sqrt(x * x + y * y)) * 18 + 0.35)
+				if alpha <= 0 then
+					return C_BG, 0
+				end
+				local color = moonColor(x, y, t)
+				if eclipse > 0 then
+					local d = math.sqrt((x - shadowX) ^ 2 + (y - shadowY) ^ 2)
+					color = color:Lerp(Color3.new(), clamp01((1.14 - d) * 5) * (if eclipse > 0.99 then 1 else 0.96))
+				end
+				return color, alpha
+			end)
+			local mirrorY = (2 * horizon - cy) + (cy - horizon + 0.47) * (1 - seg(t, 6, 10.5))
+			place(mirror.board, view, 0.5, mirrorY, 401, diameter * 1.02)
+			paint(mirror, stamp, function(x: number, y: number): (Color3, number)
+				local ny = mirrorY + y * radiusY
+				if ny <= horizon then
+					return C_BG, 0
+				end
+				local color = moonColor(x, -y, t):Lerp(C_BG, 0.3)
+				if eclipse > 0 then
+					local d = math.sqrt((x - shadowX) ^ 2 + (-y - shadowY) ^ 2)
+					color = color:Lerp(Color3.new(), clamp01((1.14 - d) * 4))
+				end
+				local stripes = 0.91 + 0.09 * math.sin(ny * 90 - t * 3)
+				return color, 0.83 * stripes * clamp01((1 - math.sqrt(x * x + y * y)) * 6 + 0.2)
+			end)
+			for i, row in mirror.rows do
+				local depth = i / #mirror.rows
+				row.Position = UDim2.fromScale(
+					0.5 + math.sin(i * 0.9 + t * 2.4) * (0.007 + 0.017 * depth),
+					(i - 0.5) / #mirror.rows
+				)
+			end
+		end
+
+		-- Vành nhật thực sắc nét.
+		local rimAlpha = seg(t, 16.3, 18.2)
+		rimBoard.gui.Enabled = moonOn and rimAlpha > 0
+		place(rimBoard, view, 0.5, cy, 398, diameter * 1.07)
+		rim.Size = UDim2.fromScale(0.935, 0.935)
+		rimSoft.Size = UDim2.fromScale(0.95, 0.95)
+		rimStroke.Transparency = 1 - rimAlpha
+		rimStroke.Thickness = 6 + 3 * seg(t, 18, 18.8) + math.sin(t * 17)
+		rimSoftStroke.Transparency = 1 - 0.4 * rimAlpha
+
+		-- Quầng mềm và tia vành (nằm sau trăng).
+		local haloOn = moonOn and t > 4.8
+		halo.board.gui.Enabled = haloOn
+		if haloOn then
+			place(halo.board, view, 0.5, cy, 430, diameter * 2.3)
+			paint(halo, stamp, function(x: number, y: number): (Color3, number)
+				if cy + y * radiusY * 2.3 > horizon then
+					return C_BG, 0
+				end
+				local r = math.sqrt(x * x + y * y) * 2.3 -- 1 = mép trăng
+				if r >= 2.25 then
+					return C_BG, 0
+				end
+				local fade = clamp01((2.25 - r) / 1.25)
+				local a = math.atan2(y, x)
+				local streak = 0.5 + fbm(math.cos(a) * 5, math.sin(a) * 5, r * 0.35 - t * 0.25)
+				local alpha = math.exp(-math.max(0, r - 1) * 3.6) * 0.75
+				alpha += eclipse * fade * clamp01(streak - 0.35) * 0.8
+				local color = C_PURPLE:Lerp(C_CORE, eclipse * math.exp(-math.max(0, r - 1) * 2.2))
+				return color, alpha * fade * seg(t, 4.8, 7)
+			end)
+		end
+
+		-- ===== Chân trời, sương =====
+		local skyOn = domeAlpha > 0.02
+		sky.board.gui.Enabled = skyOn
+		if skyOn then
+			place(sky.board, view, 0.5, horizon, 520, 1.65, 0.56)
+			local nova = seg(t, 19.7, 20.4) * (1 - seg(t, 22.5, 24))
+			paint(sky, math.floor(t * 10), function(x: number, y: number): (Color3, number)
+				local wisp = math.noise(x * 3.2 + t * 0.035, y * 2.4, 2.4)
+				local band = math.exp(-((y + wisp * 0.25) * 3.2) ^ 2)
+				local line = math.exp(-((y + wisp * 0.024) * 16) ^ 2) * seg(t, 4.3, 5.2)
+				local center = math.exp(-x * x * 13)
+				local color = C_PURPLE:Lerp(C_CLOUD, nova * 0.45):Lerp(C_RIM, line * center * 0.7)
+				local alpha = (band * (0.37 + wisp * 0.28) + line * 0.44 * center) * math.exp(-x * x * 3.5)
+				return color, alpha * domeAlpha * (1 - 0.65 * seg(t, 18.9, 19.3) * (1 - nova))
+			end)
+		end
+
+		-- ===== Vòng vàng =====
+		local ringPull = seg(t, 18.8, 19.12)
+		for index, ring in rings do
+			local reveal = seg(t, ring.delay, ring.delay + 1.3)
+			local visible = inStage and reveal > 0 and t < 19.12
+			ring.board.gui.Enabled = visible
+			if visible then
+				local size = ring.diameter * (1 - 0.9 * ringPull)
+				place(ring.board, view, 0.5, cy, ring.depth, size)
+				-- Integrate the smooth slowdown so the ring never reverses, even after a seek.
+				local u = clamp01((t - 17.6) / 0.4)
+				local slowTime = 0.4 * u ^ 3 * (1 - 0.5 * u) + math.max(0, t - 18)
+				local spin = ring.speed * (t - 0.7 * slowTime)
+				for i, mark in ring.marks do
+					local angle = mark.angle + (if mark.kind == 1 then 0 else spin)
+					local ny = cy + math.sin(angle) * mark.radius * size * 16 / 9
+					local fromTop = math.abs((angle + math.pi / 2 + math.pi) % TAU - math.pi)
+					local f = mark.frame
+					f.Visible = ny < horizon + 0.02 and fromTop >= (1 - reveal) * math.pi
+					if f.Visible then
+						f.Position =
+							UDim2.fromScale(0.5 + math.cos(angle) * mark.radius, 0.5 + math.sin(angle) * mark.radius)
+						f.Rotation = math.deg(angle) + 90
+						if index == 1 and mark.kind == 1 and f:IsA("Frame") then
+							f.BackgroundColor3 =
+								C_GOLD:Lerp(C_CORE, seg(t, 18, 18.8) * (0.6 + 0.4 * math.sin(i + t * 20)))
+						end
+					end
+				end
+			end
+		end
+
+		-- ===== Nổ: hai đỉnh trong cùng một vụ =====
+		local blast = t >= 19.5 and t < 23
+		local peak = math.max(pulse(t, 19.68, 0.02, 0.45), pulse(t, 20.17, 0.12, 0.6)) * flashScale
+		local burstY = horizon - 0.035
+
+		core.board.gui.Enabled = blast and t < 22
+		if blast and t < 22 then
+			local size = 0.25 + 0.75 * seg(t, 19.66, 20.6)
+			place(core.board, view, 0.5, burstY, 330, size)
+			paint(core, flashStamp, function(x: number, y: number): (Color3, number)
+				local r = math.sqrt(x * x + y * y)
+				if r >= 1 then
+					return C_BG, 0
+				end
+				local ragged = 1 + 0.5 * fbm(x * 3.5, y * 3.5, t * 1.7)
+				local alpha = (1 - r) ^ 1.5 * ragged * (0.3 + peak) * (1 - seg(t, 20.8, 22))
+				return C_CORE:Lerp(C_CLOUD, clamp01(r * 1.8 - peak * 0.5)), alpha
+			end)
+		end
+
+		local pillarAlpha = if t >= 19.66 then flashScale * (1 - seg(t, 20.25, 20.9)) else 0
+		pillar.board.gui.Enabled = pillarAlpha > 0
+		if pillarAlpha > 0 then
+			place(pillar.board, view, 0.5, burstY - 0.33, 335, 0.12, 0.4)
+			paint(pillar, flashStamp, function(x: number, y: number): (Color3, number)
+				local n = fbm(x * 2.5, y * 2 - t * 6, 1.2)
+				local width = 0.32 + 0.14 * n
+				local alpha = math.exp(-(x / width) ^ 2) + 0.35 * math.exp(-(x / 0.8) ^ 2)
+				return C_CORE:Lerp(C_CLOUD, clamp01(math.abs(x) * 2)), alpha * pillarAlpha * clamp01((1 - y) * 3)
+			end)
+		end
+
+		-- Tia: vành nhật thực (hút vào) rồi vụ nổ (bung ra).
+		local inward = t >= 18.8 and t < 19.5
+		local rayAlpha = 0
+		if inStage and t >= 16.8 and t < 19.5 then
+			rayAlpha = seg(t, 16.8, 18) * 0.65
+			local size = diameter * 2.3
+			place(rayBoard, view, 0.5, cy, 415, size)
+			local scale = 0.55 + 0.25 * seg(t, 18, 18.8)
+			if inward then
+				scale *= 1 - 0.3 * ((t * 5) % 1)
+			end
+			setRays(rays, 0.215, scale, rayAlpha, t)
+		else
+			if t >= 19.66 and t < 21.4 then
+				rayAlpha = (1 - seg(t, 20.5, 21.4)) * (0.55 + 0.45 * peak)
+			end
+			place(rayBoard, view, 0.5, burstY, 300, 1.3)
+			setRays(rays, 0.02, 0.45 + 0.55 * seg(t, 19.66, 20.4), rayAlpha, t)
+		end
+		rayBoard.gui.Enabled = rayAlpha > 0.01
+
+		local domeGrow = seg(t, 19.7, 20.6)
+		domeBoard.gui.Enabled = t >= 19.7 and t < 20.7
+		place(domeBoard, view, 0.5, burstY, 290, 0.12 + 1.35 * domeGrow)
+		domeStroke.Transparency = 1 - 0.7 * flashScale * (1 - domeGrow)
+
+		local function wave(board: Board, stroke: UIStroke, start: number)
+			local p = clamp01((t - start) / 1.6)
+			board.gui.Enabled = p > 0 and p < 1
+			flat(board, world(0, 0.12, 0), 4 + 150 * (1 - (1 - p) ^ 2))
+			stroke.Transparency = 1 - flashScale * (1 - p)
+		end
+		wave(wave1, wave1Stroke, 19.67)
+		wave(wave2, wave2Stroke, 20.17)
+
+		-- ===== Khói nấm =====
+		local smoke = seg(t, 19.75, 20.8) * (1 - seg(t, 22.7, 23.9))
+		cloud.board.gui.Enabled = smoke > 0
+		local smokeLate = seg(t, 19.85, 20.9) * (1 - seg(t, 23, 24.2))
+		cloudMirror.board.gui.Enabled = smokeLate > 0
+		local grow = 0.45 + 0.55 * seg(t, 19.75, 22)
+		local function billow(x: number, y: number): (Color3, number)
+			-- y: -1 trên đỉnh, 1 tại mặt nước
+			local roll = t * 0.32
+			local curl = math.noise(x * 2.3 + 0.3, y * 1.45 + roll, 3.78)
+			local wx = x + 0.13 * curl
+			local wy = y + 0.2 * math.noise(x * 2.7 - roll * 0.2, y * 1.55, 8.3)
+			local cap = 1 - math.sqrt((wx / (0.92 * grow)) ^ 2 + ((wy - 0.35 + 0.44 * grow) / (0.78 * grow)) ^ 2)
+			local stem = 1 - math.sqrt((wx / (0.53 * grow)) ^ 2 + ((wy - 0.8) / 0.86) ^ 2)
+			local body = math.max(cap, stem)
+			local detail = math.noise(wx * 3.7 + 0.5, wy * 2 + roll, t * 0.12)
+			local density = body + 0.24 * detail + curl * 0.23
+			local alpha = seg(density, -0.18, 0.24) * seg(1 - math.abs(x), 0, 0.21) * seg(y, -1, -0.79)
+			local light = clamp01(0.44 + detail * 0.58 + curl * 0.41 - 0.15 * wy + 0.15 * body)
+			local color = Color3.fromRGB(37, 9, 76):Lerp(C_CLOUD, light)
+			local slit = math.exp(-(wx * 7) ^ 2) * clamp01(wy + 0.3) * peak
+			return color:Lerp(C_CORE, clamp01(slit + (light - 0.75) * 1.6 * (1 - seg(t, 21, 22.5)))), alpha
+		end
+		if smoke > 0 then
+			place(cloud.board, view, 0.5, horizon - 0.36, 480, 1.25, 0.41)
+			paint(cloud, stamp, function(x: number, y: number): (Color3, number)
+				local color, alpha = billow(x, y)
+				return color, alpha * smoke
+			end)
+		end
+		if smokeLate > 0 then
+			place(cloudMirror.board, view, 0.5, horizon + 0.3, 481, 1.25, 0.34)
+			paint(cloudMirror, math.floor(t * 12), function(x: number, y: number): (Color3, number)
+				local color, alpha = billow(x + 0.015 * math.sin(y * 21 + t * 3), -y)
+				return color:Lerp(C_BG, 0.35), alpha * smokeLate * 0.55
+			end)
+		end
+
+		-- ===== Đĩa nước mở dưới chân =====
+		local open = seg(t, 1, 2) * 14 + seg(t, 2, 4.4) ^ 2 * 760
+		if t >= 23.2 then
+			open = 900 * (1 - seg(t, 23.6, 24.8))
+		end
+		local poolOn = not inStage and open > 0.2
+
+		pool.Size = Vector3.new(0.08, math.min(open, 2048), math.min(open, 2048))
+		pool.CFrame = CFrame.new(world(0, 0.12, 0)) * CFrame.Angles(0, 0, math.pi / 2)
+		pool.Transparency = if not poolOn then 1 elseif t >= 23.2 then seg(t, 23.2, 24.6) else 0
+		poolRim.gui.Enabled = t >= 1 and t < 3.3
+		flat(poolRim, world(0, 0.21, 0), math.clamp(open * (1.06 + 0.012 * math.sin(t * 14)), 0.1, 2000))
+		poolStroke.Transparency = seg(t, 2.6, 3.3)
+
+		local early = seg(t, 1.12, 1.91)
+		poolMoon.board.gui.Enabled = poolOn and t >= 1.35 and t < 4.5
+		if t >= 1.35 and t < 4.5 then
+			local d = math.min(open * 0.86, 21)
+			flat(poolMoon.board, world(0, 0.23, math.min(open * 0.05, 3)), d)
+			paint(poolMoon, stamp, function(x: number, y: number): (Color3, number)
+				local wobble = 0.035 * math.sin(y * 17 + t * 4)
+				local r = math.sqrt((x + wobble) ^ 2 + y * y)
+				return moonColor(math.clamp(x + wobble, -1, 1), -y, t), early * 0.92 * clamp01((1 - r) * 7)
+			end)
+		end
+
+		-- ===== Vòng vàng dưới chân khi hồi cảnh =====
+		local back = seg(t, 22.8, 24.6)
+		gold.gui.Enabled = t >= 22.8
+		flat(gold, world(0, 0.16, 0), 6 + 95 * back)
+		goldStroke.Transparency = seg(t, 24.3, 24.8)
+
+		for i, p in ripples do
+			if not inStage then
+				p.Transparency = 1
+				continue
+			end
+			local x, z = p:GetAttribute("X") :: number, p:GetAttribute("Z") :: number
+			p.CFrame = CFrame.lookAt(
+				world(x + math.sin(t * 0.6 + i) * 1.5, 0.02, z),
+				world(x + math.sin(t * 0.6 + i) * 1.5, 0.02, z + 1)
+			)
+			p.Transparency = 0.72 + 0.2 * math.sin(t * 2.2 + i * 1.7)
+		end
+		local emberAlpha = seg(t, 20.6, 21.6) * (1 - seg(t, 24.2, 24.8))
+		for i, p in embers do
+			if emberAlpha <= 0 then
+				p.Transparency = 1
+				continue
+			end
+			local s = p:GetAttribute("Seed") :: Vector3
+			local y = (s.Y - (t - 20) * (0.7 + i % 5 * 0.25)) % 34
+			p.CFrame = CFrame.new(world(s.X + math.sin(t + i) * 0.8, y, s.Z))
+			p.Transparency = 1 - emberAlpha * (0.5 + 0.5 * math.sin(t * 5 + i))
+		end
+	end
+
+	return scene
+end
+
+return Cinematic

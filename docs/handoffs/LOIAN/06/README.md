@@ -1,0 +1,5 @@
+# LOIAN · 06
+Nguồn src/client/Modules/VFX/SecretCinematic.luau. Gọi SecretCinematic.new(folder,ground,axis,side) rồi cập nhật (seconds,heroPos,foePos,reduced) với trục máy +side. Không còn API Eclipse. Chỉ triển khai cùng SecretDuel mới của 08.
+Sân được dựng thủ tục cho dự án, không nhập asset ngoài. Mây dùng texture Roblox có sẵn rbxasset://textures/particles/smoke_main.dds theo MonsterSmokeAura, hiển thị ImageLabel trong Roblox. Không phát hạt hay nối sự kiện. Folder sở hữu toàn bộ cụm, bên gọi hủy sau khi kết thúc hoặc hủy. 08 phụ trách Lighting, bóng phản chiếu nhân vật dưới ground.Y và camera.
+Kiểm tra tĩnh Windows, StyLua --check và Selene đạt. Kiểm thử Studio và ảnh do 08 tổng hợp. Xem F000, F054, F124, F258, F396, F443, F510 để rà phản chiếu, ánh đỏ, gợn và chuyển cảnh. Kiểm tra ReducedFlash, dọn folder, FPS, độ mịn nước ở góc sát mặt nước. Hạ chất lượng SurfaceGui hoặc sương nếu thiết bị không đạt.
+Hoàn tác cùng 08 bằng Eclipse.luau.txt và bản SecretDuel tương ứng trước thay đổi.

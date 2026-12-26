@@ -1,0 +1,3 @@
+# FROST-GRID 02
+src/replicated/Config/Blizzard.luau thay RollCost 25 bằng RollCosts {1000, 2000, 5000} Blizzard Gems. RollPercent(rarity,size,cost) nhân tỷ lệ đã làm tròn với vị trí gói, tối đa 100%. GDD chỉ ghi nguồn Gems. Không đổi phần thưởng. Gói 5K có thể bằng 2K do trần.
+PASS Windows StyLua check, Selene. Studio Edit chạy riêng đoạn RollCosts đến RollPercent, 7 rarity × 8 size × 3 gói khớp kỳ vọng, 8 mức sai trả 0. Random.new(456), 1000 lượt mỗi tổ hợp, số thành công theo gói 19122, 35973, 45292 trên 56000. Chưa thử giao dịch Play. Hoàn tác đồng bộ UI/server, khôi phục RollCost 25 và hàm 2 tham số.

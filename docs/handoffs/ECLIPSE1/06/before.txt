@@ -1,0 +1,2283 @@
+--!strict
+-- SecretCinematic: Living 3D Animated Purple Moonlit Sanctuary for the 10-second Secret Duel.
+-- Replaces the old static PNG billboard with a full 360-degree animated 3D pocket world:
+--   * Seamless 360-degree UIGradient cosmic sky dome (zero Neon bloom blowout, zero seams)
+--   * Giant sculpted purple moon with rotating 3D lunar maria/craters, Tycho ray burst,
+--     pulsing ForceField aura, behind-moon corona glow, counter-rotating arcane halo rings,
+--     and smooth transition to a rising Golden Dawn Sun with rotating volumetric sunbeams
+--   * Twinkling 3D starfield, animated shooting stars, cel-shaded drifting purple nebula clouds,
+--     drifting valley mist curtains & sky-level crimson storm lightning during Black Flash blasts
+--   * Ancient gold-trimmed temple ruins, curved lunar colonnade, pulsing inlaid gold runes
+--     & wind/shockwave-swaying hanging diamond rune pendulums
+--   * 4 multi-tiered animated waterfalls with camera-facing scrolling water flow Beams,
+--     pulsing plunge foam pools, waterfall lake reflections & budgeted mist emitters
+--   * 6 levitating obsidian-gold runestone monoliths that bob, rotate, pulse & surge on blasts
+--   * 6 stylized violet moon-blossom trees with cel-shaded + moonlit-rim swaying canopies
+--     and ambient drifting glowing petals & moonlight fireflies
+--   * 8 pulsing luminous cyan crystal clusters on gold-trimmed obsidian shoreline outcrops
+--   * Reflective 3D mirror lake with animated undulating moon & waterfall reflection paths,
+--     12 pooled expanding concentric combat/dawn water ripples & 3D water splash arcs
+--   * Smooth Lighting & PostEffect choreography (Midnight Violet -> Iaido -> Crimson Storm -> Dawn)
+--     with 100% atomic restoration on natural finish, Skip, or Abort.
+
+local Lighting = game:GetService("Lighting")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local UserInputService = game:GetService("UserInputService")
+
+local AssetsConfig = require(ReplicatedStorage:WaitForChild("Config"):WaitForChild("Assets"))
+
+local Cinematic = {}
+
+local UP = Vector3.yAxis
+local TAU = math.pi * 2
+
+-- =============================================================================
+-- PALETTE & TIMING CONFIG
+-- =============================================================================
+
+local CFG = {
+	SANCTUARY_YAW_RAD = math.rad(24), -- Aligns focal Moon & mountain gap across Act 1, Iaido, Blasts & Dawn shots
+	SKY_RADIUS = 162,
+	LAKE_RADIUS = 132,
+	MOON_RADIUS = 27.5,
+	MOON_POS = Vector3.new(0, 48, 118), -- (right, up, fwd) in Sanctuary local space
+	DAWN_START = 8.74,
+	DAWN_DUR = 1.18,
+	IAIDO_START = 5.65,
+	IAIDO_END = 6.65,
+	STORM_START = 6.92,
+	STORM_END = 8.74,
+}
+
+local COL_SKY_ZENITH_NIGHT = Color3.fromRGB(9, 4, 24)
+local COL_SKY_UPPER_NIGHT = Color3.fromRGB(24, 10, 58)
+local COL_SKY_MID_NIGHT = Color3.fromRGB(54, 22, 118)
+local COL_SKY_HORIZON_NIGHT = Color3.fromRGB(112, 62, 186)
+
+local COL_SKY_ZENITH_STORM = Color3.fromRGB(18, 2, 10)
+local COL_SKY_UPPER_STORM = Color3.fromRGB(64, 6, 24)
+local COL_SKY_MID_STORM = Color3.fromRGB(128, 14, 40)
+local COL_SKY_HORIZON_STORM = Color3.fromRGB(196, 28, 58)
+
+local COL_SKY_ZENITH_DAWN = Color3.fromRGB(72, 58, 112)
+local COL_SKY_UPPER_DAWN = Color3.fromRGB(154, 96, 126)
+local COL_SKY_MID_DAWN = Color3.fromRGB(228, 148, 118)
+local COL_SKY_HORIZON_DAWN = Color3.fromRGB(255, 220, 154)
+
+local COL_MOON_CORE = Color3.fromRGB(240, 212, 255)
+local COL_MOON_HALO = Color3.fromRGB(178, 94, 255)
+local COL_MOON_STORM = Color3.fromRGB(255, 76, 102)
+local COL_MOON_DAWN = Color3.fromRGB(255, 234, 190)
+local COL_MARE_DEEP = Color3.fromRGB(78, 30, 144)
+local COL_MARE_MID = Color3.fromRGB(124, 62, 202)
+local COL_MARE_BRIGHT = Color3.fromRGB(248, 232, 255)
+
+local COL_DAWN_SUN = Color3.fromRGB(255, 244, 204)
+local COL_DAWN_RAY = Color3.fromRGB(255, 208, 132)
+
+local COL_OBSIDIAN = Color3.fromRGB(24, 16, 44)
+local COL_STONE_RUIN = Color3.fromRGB(38, 28, 66)
+local COL_STONE_FAR = Color3.fromRGB(34, 20, 68)
+local COL_MTN_NEAR = Color3.fromRGB(28, 16, 58)
+local COL_MTN_FAR = Color3.fromRGB(54, 32, 102)
+local COL_GOLD = Color3.fromRGB(244, 196, 92)
+local COL_GOLD_GLOW = Color3.fromRGB(255, 214, 118)
+
+local COL_WATER_DEEP = Color3.fromRGB(12, 8, 30)
+local COL_WATER_GLASS = Color3.fromRGB(44, 24, 96)
+local COL_WATER_FALL = Color3.fromRGB(122, 214, 255)
+local COL_WATER_FOAM = Color3.fromRGB(226, 248, 255)
+local COL_CRYSTAL_CORE = Color3.fromRGB(118, 236, 255)
+local COL_CRYSTAL_RIM = Color3.fromRGB(198, 250, 255)
+
+local COL_BLOSSOM_DARK = Color3.fromRGB(118, 48, 192)
+local COL_BLOSSOM_MID = Color3.fromRGB(178, 92, 242)
+local COL_BLOSSOM_LIGHT = Color3.fromRGB(238, 178, 255)
+local COL_BARK = Color3.fromRGB(26, 14, 42)
+
+local COL_NEBULA_SHADOW = Color3.fromRGB(64, 26, 124)
+local COL_NEBULA_A = Color3.fromRGB(122, 48, 204)
+local COL_NEBULA_B = Color3.fromRGB(186, 104, 255)
+local COL_NEBULA_STORM = Color3.fromRGB(228, 34, 66)
+local COL_NEBULA_DAWN = Color3.fromRGB(255, 178, 132)
+
+local COL_CRIMSON_BOLT = Color3.fromRGB(255, 42, 74)
+local COL_WHITE = Color3.new(1, 1, 1)
+
+-- =============================================================================
+-- MATH & INSTANCE HELPERS
+-- =============================================================================
+
+local function clamp01(x: number): number
+	return math.clamp(x, 0, 1)
+end
+
+local function smoothstep(x: number): number
+	local u = clamp01(x)
+	return u * u * (3 - 2 * u)
+end
+
+local function easeOutCubic(x: number): number
+	local u = 1 - clamp01(x)
+	return 1 - u * u * u
+end
+
+local function lerpn(a: number, b: number, u: number): number
+	return a + (b - a) * u
+end
+
+local function makePart(
+	parent: Instance,
+	name: string,
+	size: Vector3,
+	color: Color3,
+	material: Enum.Material,
+	transparency: number?
+): Part
+	local p = Instance.new("Part")
+	p.Name = name
+	p.Size = size
+	p.Color = color
+	p.Material = material
+	p.Transparency = transparency or 0
+	p.Anchored = true
+	p.CanCollide = false
+	p.CanTouch = false
+	p.CanQuery = false
+	p.CastShadow = false
+	p.TopSurface = Enum.SurfaceType.Smooth
+	p.BottomSurface = Enum.SurfaceType.Smooth
+	p.Parent = parent
+	return p
+end
+
+local function makeWedge(
+	parent: Instance,
+	name: string,
+	size: Vector3,
+	color: Color3,
+	material: Enum.Material,
+	transparency: number?
+): WedgePart
+	local w = Instance.new("WedgePart")
+	w.Name = name
+	w.Size = size
+	w.Color = color
+	w.Material = material
+	w.Transparency = transparency or 0
+	w.Anchored = true
+	w.CanCollide = false
+	w.CanTouch = false
+	w.CanQuery = false
+	w.CastShadow = false
+	w.Parent = parent
+	return w
+end
+
+-- =============================================================================
+-- RING BEAM HELPER (FOR MOON HALOS & EXPANDING WATER RIPPLES)
+-- =============================================================================
+
+type RingBeam = {
+	hub: Part,
+	nodes: { Attachment },
+	arcs: { Beam },
+}
+
+local function createRingBeam(
+	parent: Instance,
+	name: string,
+	color: Color3,
+	lightEmission: number,
+	segments: number
+): RingBeam
+	local hub = makePart(parent, name, Vector3.new(0.2, 0.2, 0.2), color, Enum.Material.Neon, 1)
+	local nodes: { Attachment } = {}
+	local arcs: { Beam } = {}
+	for i = 1, 4 do
+		local att = Instance.new("Attachment")
+		att.Parent = hub
+		nodes[i] = att
+	end
+	for i = 1, 4 do
+		local b = Instance.new("Beam")
+		b.Attachment0 = nodes[i]
+		b.Attachment1 = nodes[(i % 4) + 1]
+		b.FaceCamera = true
+		b.Segments = segments
+		b.LightEmission = lightEmission
+		b.Color = ColorSequence.new(color)
+		b.Enabled = false
+		b.Parent = hub
+		arcs[i] = b
+	end
+	return { hub = hub, nodes = nodes, arcs = arcs }
+end
+
+local function updateRingBeam(
+	ring: RingBeam,
+	cf: CFrame,
+	radius: number,
+	width: number,
+	transparency: number,
+	color: Color3?
+)
+	local active = transparency < 0.99 and width > 0.01 and radius > 0.05
+	if active then
+		ring.hub.CFrame = cf
+	end
+	local colorSeq = if color then ColorSequence.new(color) else nil
+	local transSeq = if active then NumberSequence.new(math.clamp(transparency, 0, 1)) else nil
+	local curve = radius * 0.552285
+	for i, arc in ring.arcs do
+		arc.Enabled = active
+		if active then
+			local a = TAU * (i - 1) / 4
+			ring.nodes[i].CFrame = CFrame.Angles(0, -a, 0)
+				* CFrame.new(radius, 0, 0)
+				* CFrame.Angles(0, -math.pi * 0.5, 0)
+			arc.CurveSize0 = curve
+			arc.CurveSize1 = curve
+			arc.Width0 = width
+			arc.Width1 = width
+			if transSeq then
+				arc.Transparency = transSeq
+			end
+			if colorSeq then
+				arc.Color = colorSeq
+			end
+		end
+	end
+end
+
+-- =============================================================================
+-- TYPES FOR ANIMATED SANCTUARY DETAILS
+-- =============================================================================
+
+type StarItem = {
+	part: Part,
+	baseSize: number,
+	phase: number,
+	freq: number,
+	baseColor: Color3,
+}
+
+type ShootStar = {
+	part: Part,
+	startPos: Vector3,
+	endPos: Vector3,
+	startT: number,
+	dur: number,
+}
+
+type CloudWisp = {
+	mainPart: BasePart,
+	rimPart: BasePart,
+	baseLocal: Vector3,
+	baseYaw: number,
+	driftSpeed: number,
+	driftSpan: number,
+	bobAmp: number,
+	phase: number,
+	baseTrans: number,
+	isBright: boolean,
+}
+
+type CraterItem = {
+	part: Part,
+	relCF: CFrame,
+	baseTrans: number,
+	baseColor: Color3,
+}
+
+type MonolithItem = {
+	rootCF: CFrame,
+	parts: { { part: Part, offset: CFrame } },
+	runes: { Part },
+	bobAmp: number,
+	bobSpeed: number,
+	spinSpeed: number,
+	phase: number,
+	blastDir: Vector3,
+}
+
+type PendulumItem = {
+	pivotCF: CFrame,
+	parts: { { part: Part, offset: CFrame } },
+	glowPart: Part,
+	swayAmp: number,
+	swaySpeed: number,
+	phase: number,
+}
+
+type FoliageItem = {
+	pivotCF: CFrame,
+	part: Part,
+	localOffset: Vector3,
+	swayAmp: number,
+	swaySpeed: number,
+	phase: number,
+	baseColor: Color3,
+}
+
+type CrystalCluster = {
+	shards: { { part: Part, baseColor: Color3 } },
+	light: PointLight?,
+	phase: number,
+	freq: number,
+}
+
+type WaterfallUnit = {
+	streams: { Beam },
+	foamPart: Part,
+	foamBaseSize: Vector3,
+	mistEmitter: ParticleEmitter?,
+	phase: number,
+}
+
+type WaterRipple = {
+	ring: RingBeam,
+	pos: Vector3,
+	startT: number,
+	dur: number,
+	maxR: number,
+	maxW: number,
+	active: boolean,
+	golden: boolean,
+}
+
+type ReflectionStrip = {
+	part: Part,
+	baseR: number,
+	dist: number,
+	baseW: number,
+	baseLen: number,
+	phase: number,
+	freq: number,
+	kind: "moon" | "waterfall",
+}
+
+type SplashArc = {
+	part: Part,
+	angle: number,
+	speed: number,
+	height: number,
+}
+
+type SkyBolt = {
+	parts: { Part },
+	startPos: Vector3,
+	endPos: Vector3,
+	phase: number,
+}
+
+type MistRibbon = {
+	part: Part,
+	baseLocal: Vector3,
+	baseYaw: number,
+	driftSpeed: number,
+	driftSpan: number,
+	phase: number,
+	baseTrans: number,
+}
+
+-- =============================================================================
+-- MAIN SANCTUARY BUILDER & PER-FRAME ANIMATION DRIVER
+-- =============================================================================
+
+function Cinematic.new(gui: ScreenGui, folder: Folder, origin: Vector3, _axis: Vector3, side: Vector3)
+	local isMobile = UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
+	local rateMult = if isMobile then 0.48 else 1.0
+
+	-- 1. Hide Tutorial FirstHuntGuide if active during cutscene
+	local guide = if gui.Parent then gui.Parent:FindFirstChild("FirstHuntGuide") else nil
+	local card = if guide then guide:FindFirstChild("Frame") else nil
+	local hiddenCard = if card and card:IsA("Frame") and card.Visible then card else nil
+	if hiddenCard then
+		hiddenCard.Visible = false
+	end
+
+	-- 2. Subtle dimensional transition veil UI (entry domain-shift + dawn exit glow)
+	local veilFrame = Instance.new("Frame")
+	veilFrame.Name = "SecretDomainVeil"
+	veilFrame.Size = UDim2.fromScale(1, 1)
+	veilFrame.BackgroundColor3 = Color3.fromRGB(16, 6, 36)
+	veilFrame.BackgroundTransparency = 1
+	veilFrame.BorderSizePixel = 0
+	veilFrame.ZIndex = 16
+	veilFrame.Parent = gui
+
+	-- 3. Save & Temporarily Override Lighting & PostEffects (100% restored on Destroying!)
+	local savedLighting = {
+		ClockTime = Lighting.ClockTime,
+		Brightness = Lighting.Brightness,
+		Ambient = Lighting.Ambient,
+		OutdoorAmbient = Lighting.OutdoorAmbient,
+		ColorShift_Top = Lighting.ColorShift_Top,
+		ColorShift_Bottom = Lighting.ColorShift_Bottom,
+		EnvironmentDiffuseScale = Lighting.EnvironmentDiffuseScale,
+		EnvironmentSpecularScale = Lighting.EnvironmentSpecularScale,
+		FogColor = Lighting.FogColor,
+		FogStart = Lighting.FogStart,
+		FogEnd = Lighting.FogEnd,
+	}
+	local savedEffects: { { effect: PostEffect, enabled: boolean } } = {}
+	for _, child in Lighting:GetChildren() do
+		if child:IsA("PostEffect") then
+			table.insert(savedEffects, { effect = child, enabled = child.Enabled })
+			child.Enabled = false
+		end
+	end
+	local existingAtmo = Lighting:FindFirstChildOfClass("Atmosphere")
+	local savedAtmo = if existingAtmo
+		then {
+			Density = existingAtmo.Density,
+			Offset = existingAtmo.Offset,
+			Color = existingAtmo.Color,
+			Decay = existingAtmo.Decay,
+			Glare = existingAtmo.Glare,
+			Haze = existingAtmo.Haze,
+		}
+		else nil
+
+	local moonBloom = Instance.new("BloomEffect")
+	moonBloom.Name = "SecretMoonBloom"
+	moonBloom.Intensity = if isMobile then 0.24 else 0.36
+	moonBloom.Size = 22
+	moonBloom.Threshold = 1.35 -- Strictly blooms Moon, Crystals, Runes & Lightning without washing out sky!
+	moonBloom.Parent = Lighting
+
+	-- 4. Establish Sanctuary Local Coordinate Basis
+	local rawFwd = -Vector3.new(side.X, 0, side.Z)
+	if rawFwd.Magnitude < 0.01 then
+		rawFwd = Vector3.new(1, 0, 0)
+	else
+		rawFwd = rawFwd.Unit
+	end
+	local rawRight = rawFwd:Cross(UP)
+	if rawRight.Magnitude < 0.01 then
+		rawRight = Vector3.new(0, 0, 1)
+	else
+		rawRight = rawRight.Unit
+	end
+	local cosYaw = math.cos(CFG.SANCTUARY_YAW_RAD)
+	local sinYaw = math.sin(CFG.SANCTUARY_YAW_RAD)
+	local sFwd = (rawFwd * cosYaw + rawRight * sinYaw).Unit
+	local sRight = sFwd:Cross(UP).Unit
+	local basis = CFrame.fromMatrix(origin, sRight, UP, -sFwd)
+
+	local function localPos(r: number, y: number, f: number): Vector3
+		return origin + sRight * r + UP * y + sFwd * f
+	end
+	local function localCF(r: number, y: number, f: number, yaw: number?, pitch: number?, roll: number?): CFrame
+		return basis * CFrame.new(r, y, -f) * CFrame.Angles(pitch or 0, yaw or 0, roll or 0)
+	end
+
+	local world = Instance.new("Folder")
+	world.Name = "MoonlitSanctuary"
+	world.Parent = folder
+
+	local emitters: { ParticleEmitter } = {}
+	local function regEmitter(e: ParticleEmitter): ParticleEmitter
+		table.insert(emitters, e)
+		return e
+	end
+
+	-- =========================================================================
+	-- SUBSYSTEM A: SEAMLESS 360-DEGREE UIGRADIENT COSMIC SKY DOME (UNLIT, ZERO BLOOM BLOWOUT)
+	-- =========================================================================
+	local skyGradients: { UIGradient } = {}
+	local skyZenithFrame: Frame
+	do
+		local skyFolder = Instance.new("Folder")
+		skyFolder.Name = "SkyDome"
+		skyFolder.Parent = world
+		local segs = 12
+		local R = CFG.SKY_RADIUS
+		local wallH = 220
+		local panelW = (TAU * R / segs) * 1.12
+		for i = 1, segs do
+			local a = TAU * (i - 1) / segs
+			local pos = localPos(math.sin(a) * R, wallH * 0.42 - 14, math.cos(a) * R)
+			local p = makePart(
+				skyFolder,
+				`SkyWall_{i}`,
+				Vector3.new(panelW, wallH, 1.0),
+				COL_SKY_ZENITH_NIGHT,
+				Enum.Material.SmoothPlastic,
+				1
+			)
+			-- Front face (-Z) faces inward toward center
+			p.CFrame = CFrame.lookAt(pos, localPos(0, wallH * 0.42 - 14, 0))
+			local sg = Instance.new("SurfaceGui")
+			sg.Face = Enum.NormalId.Front
+			sg.LightInfluence = 0
+			sg.SizingMode = Enum.SurfaceGuiSizingMode.FixedSize
+			sg.CanvasSize = Vector2.new(64, 256)
+			sg.Parent = p
+			local fr = Instance.new("Frame")
+			fr.Size = UDim2.fromScale(1, 1)
+			fr.BorderSizePixel = 0
+			fr.BackgroundColor3 = COL_WHITE
+			fr.Parent = sg
+			local grad = Instance.new("UIGradient")
+			grad.Rotation = 90
+			grad.Color = ColorSequence.new({
+				ColorSequenceKeypoint.new(0, COL_SKY_ZENITH_NIGHT),
+				ColorSequenceKeypoint.new(0.42, COL_SKY_UPPER_NIGHT),
+				ColorSequenceKeypoint.new(0.74, COL_SKY_MID_NIGHT),
+				ColorSequenceKeypoint.new(1, COL_SKY_HORIZON_NIGHT),
+			})
+			grad.Parent = fr
+			table.insert(skyGradients, grad)
+		end
+
+		-- Unlit zenith sky cap covering straight-up angles seamlessly
+		local cap = makePart(
+			skyFolder,
+			"SkyZenithCap",
+			Vector3.new(R * 2.15, 1.0, R * 2.15),
+			COL_SKY_ZENITH_NIGHT,
+			Enum.Material.SmoothPlastic,
+			1
+		)
+		cap.CFrame = localCF(0, wallH * 0.88 - 14, 0)
+		local capGui = Instance.new("SurfaceGui")
+		capGui.Face = Enum.NormalId.Bottom
+		capGui.LightInfluence = 0
+		capGui.SizingMode = Enum.SurfaceGuiSizingMode.FixedSize
+		capGui.CanvasSize = Vector2.new(32, 32)
+		capGui.Parent = cap
+		skyZenithFrame = Instance.new("Frame")
+		skyZenithFrame.Size = UDim2.fromScale(1, 1)
+		skyZenithFrame.BorderSizePixel = 0
+		skyZenithFrame.BackgroundColor3 = COL_SKY_ZENITH_NIGHT
+		skyZenithFrame.Parent = capGui
+	end
+
+	-- =========================================================================
+	-- SUBSYSTEM B: GIANT ANIMATED 3D PURPLE MOON + CRATERS + TYCHO RAYS + HALOS + DAWN SUN
+	-- =========================================================================
+	local moonCenter = localPos(CFG.MOON_POS.X, CFG.MOON_POS.Y, CFG.MOON_POS.Z)
+	local moonFolder = Instance.new("Folder")
+	moonFolder.Name = "CelestialMoon"
+	moonFolder.Parent = world
+
+	local moonCore = makePart(
+		moonFolder,
+		"PurpleMoonCore",
+		Vector3.new(CFG.MOON_RADIUS * 2, CFG.MOON_RADIUS * 2, CFG.MOON_RADIUS * 2),
+		COL_MOON_CORE,
+		Enum.Material.Neon,
+		0
+	)
+	moonCore.Shape = Enum.PartType.Ball
+	moonCore.CFrame = CFrame.lookAt(moonCenter, origin + UP * 10)
+
+	local moonAuraShell = makePart(
+		moonFolder,
+		"PurpleMoonAuraShell",
+		Vector3.new(CFG.MOON_RADIUS * 2.16, CFG.MOON_RADIUS * 2.16, CFG.MOON_RADIUS * 2.16),
+		COL_MOON_HALO,
+		Enum.Material.ForceField,
+		0.36
+	)
+	moonAuraShell.Shape = Enum.PartType.Ball
+	moonAuraShell.CFrame = moonCore.CFrame
+
+	-- Radiant outer lunar corona billboard strictly BEHIND the moon so craters on front stay razor-crisp!
+	local moonGlowAnchor =
+		makePart(moonFolder, "MoonGlowAnchor", Vector3.new(1, 1, 1), COL_MOON_HALO, Enum.Material.Neon, 1)
+	moonGlowAnchor.CFrame = CFrame.new(moonCenter + sFwd * 14)
+	local moonGlowGui = Instance.new("BillboardGui")
+	moonGlowGui.Name = "MoonCorona"
+	moonGlowGui.Size = UDim2.fromScale(116, 116)
+	moonGlowGui.AlwaysOnTop = false
+	moonGlowGui.LightInfluence = 0
+	moonGlowGui.Parent = moonGlowAnchor
+	local moonGlowImg = Instance.new("ImageLabel")
+	moonGlowImg.Size = UDim2.fromScale(1, 1)
+	moonGlowImg.BackgroundTransparency = 1
+	moonGlowImg.Image = AssetsConfig.VFX.SoftGlow
+	moonGlowImg.ImageColor3 = COL_MOON_HALO
+	moonGlowImg.ImageTransparency = 0.28
+	moonGlowImg.Parent = moonGlowGui
+
+	-- Sculpted 3D lunar maria, craters & southern Tycho ray streaks hugging the Moon's front hemisphere
+	local moonCraters: { CraterItem } = {}
+	do
+		local craterSpecs: { { number | Color3 } } = {
+			{ -22, 16, 0.36, COL_MARE_DEEP, 0.24 },
+			{ 18, 22, 0.32, COL_MARE_DEEP, 0.28 },
+			{ -8, -4, 0.28, COL_MARE_MID, 0.24 },
+			{ 26, -6, 0.26, COL_MARE_DEEP, 0.26 },
+			{ -34, -14, 0.22, COL_MARE_MID, 0.30 },
+			{ 6, 32, 0.20, COL_MARE_MID, 0.32 },
+			{ -18, 30, 0.17, COL_MARE_DEEP, 0.34 },
+			{ 36, 12, 0.18, COL_MARE_MID, 0.32 },
+			{ -40, 6, 0.16, COL_MARE_DEEP, 0.36 },
+			{ 10, -28, 0.22, COL_MARE_BRIGHT, 0.12 }, -- Iconic southern Tycho ray crater
+			{ 10, -28, 0.11, COL_WHITE, 0.04 },
+			{ -16, -24, 0.15, COL_MARE_MID, 0.32 },
+			{ 28, -22, 0.14, COL_MARE_DEEP, 0.34 },
+			{ -4, 10, 0.19, COL_MARE_MID, 0.34 },
+			{ 14, 6, 0.14, COL_MARE_BRIGHT, 0.28 },
+			{ -26, -2, 0.13, COL_MARE_BRIGHT, 0.30 },
+		}
+		local moonBasis = CFrame.lookAt(moonCenter, origin + UP * 10)
+		local surfaceR = CFG.MOON_RADIUS + 0.12
+		for i, spec in craterSpecs do
+			local yaw = math.rad(spec[1] :: number)
+			local pitch = math.rad(spec[2] :: number)
+			local radFrac = spec[3] :: number
+			local col = spec[4] :: Color3
+			local tr = spec[5] :: number
+			local dirLocal =
+				Vector3.new(math.sin(yaw) * math.cos(pitch), math.sin(pitch), -math.cos(yaw) * math.cos(pitch))
+			local d = CFG.MOON_RADIUS * 2 * radFrac
+			local cPart = makePart(
+				moonFolder,
+				`MoonCrater_{i}`,
+				Vector3.new(0.42, d, d * (0.86 + (i % 3) * 0.08)),
+				col,
+				if col == COL_WHITE or col == COL_MARE_BRIGHT then Enum.Material.Neon else Enum.Material.SmoothPlastic,
+				tr
+			)
+			cPart.Shape = Enum.PartType.Cylinder
+			local posLocal = dirLocal * (surfaceR + (i * 0.015))
+			local lookLocal = CFrame.lookAt(posLocal, Vector3.zero) * CFrame.Angles(0, math.pi * 0.5, 0)
+			cPart.CFrame = moonBasis * lookLocal
+			table.insert(moonCraters, {
+				part = cPart,
+				relCF = lookLocal,
+				baseTrans = tr,
+				baseColor = col,
+			})
+		end
+
+		-- 6 delicate bright lunar ray streaks fanning out from the southern Tycho crater!
+		local tychoYaw, tychoPitch = math.rad(10), math.rad(-28)
+		local tychoDir = Vector3.new(
+			math.sin(tychoYaw) * math.cos(tychoPitch),
+			math.sin(tychoPitch),
+			-math.cos(tychoYaw) * math.cos(tychoPitch)
+		)
+		local tychoPos = tychoDir * (surfaceR + 0.35)
+		local tychoTan = CFrame.lookAt(tychoPos, Vector3.zero)
+		for r = 1, 6 do
+			local ang = math.rad(-75 + (r - 1) * 30)
+			local rayLen = CFG.MOON_RADIUS * (0.58 + (r % 2) * 0.24)
+			local rayPart = makePart(
+				moonFolder,
+				`MoonRay_{r}`,
+				Vector3.new(0.85, rayLen, 0.2),
+				COL_MARE_BRIGHT,
+				Enum.Material.Neon,
+				0.38
+			)
+			local relCF = tychoTan * CFrame.Angles(0, 0, ang) * CFrame.new(0, rayLen * 0.45, 0)
+			rayPart.CFrame = moonBasis * relCF
+			table.insert(moonCraters, {
+				part = rayPart,
+				relCF = relCF,
+				baseTrans = 0.38,
+				baseColor = COL_MARE_BRIGHT,
+			})
+		end
+	end
+
+	-- Two counter-rotating celestial arcane halo rings orbiting the Purple Moon
+	local moonRingOuter = createRingBeam(moonFolder, "MoonArcaneRingOuter", COL_GOLD_GLOW, 0.9, 18)
+	local moonRingInner = createRingBeam(moonFolder, "MoonArcaneRingInner", COL_MOON_HALO, 0.95, 16)
+
+	-- Golden Dawn Sun + Animated Rotating Volumetric Sunbeam Shafts (emerge smoothly at t >= 8.74s)
+	local dawnSunCore =
+		makePart(moonFolder, "DawnSunCore", Vector3.new(22, 22, 22), COL_DAWN_SUN, Enum.Material.Neon, 1)
+	dawnSunCore.Shape = Enum.PartType.Ball
+	local dawnGlowGui = Instance.new("BillboardGui")
+	dawnGlowGui.Name = "DawnCorona"
+	dawnGlowGui.Size = UDim2.fromScale(96, 96)
+	dawnGlowGui.LightInfluence = 0
+	dawnGlowGui.Parent = dawnSunCore
+	local dawnGlowImg = Instance.new("ImageLabel")
+	dawnGlowImg.Size = UDim2.fromScale(1, 1)
+	dawnGlowImg.BackgroundTransparency = 1
+	dawnGlowImg.Image = AssetsConfig.VFX.SoftGlow
+	dawnGlowImg.ImageColor3 = COL_DAWN_RAY
+	dawnGlowImg.ImageTransparency = 1
+	dawnGlowImg.Parent = dawnGlowGui
+
+	local dawnRays: { { beam: Beam, a0: Attachment, a1: Attachment, angle: number, length: number } } = {}
+	do
+		local rayCount = if isMobile then 5 else 7
+		for i = 1, rayCount do
+			local a0 = Instance.new("Attachment")
+			a0.Parent = dawnSunCore
+			local a1 = Instance.new("Attachment")
+			a1.Parent = dawnSunCore
+			local b = Instance.new("Beam")
+			b.Attachment0 = a0
+			b.Attachment1 = a1
+			b.FaceCamera = true
+			b.LightEmission = 1
+			b.Texture = AssetsConfig.VFX.SoftGlow
+			b.Color = ColorSequence.new(COL_DAWN_SUN, COL_DAWN_RAY)
+			b.Width0 = 3.5
+			b.Width1 = 18
+			b.Transparency = NumberSequence.new(1)
+			b.Enabled = false
+			b.Parent = dawnSunCore
+			table.insert(dawnRays, {
+				beam = b,
+				a0 = a0,
+				a1 = a1,
+				angle = -math.rad(68) + math.rad(136) * ((i - 1) / math.max(1, rayCount - 1)),
+				length = 85 + (i % 3) * 22,
+			})
+		end
+	end
+
+	-- =========================================================================
+	-- SUBSYSTEM C: TWINKLING 3D STARFIELD, SHOOTING STARS & CEL-SHADED DRIFTING NEBULA CLOUDS
+	-- =========================================================================
+	local stars: { StarItem } = {}
+	do
+		local starFolder = Instance.new("Folder")
+		starFolder.Name = "Starfield"
+		starFolder.Parent = world
+		local count = if isMobile then 24 else 46
+		local palette = {
+			Color3.fromRGB(255, 248, 255),
+			Color3.fromRGB(214, 182, 255),
+			Color3.fromRGB(168, 234, 255),
+			Color3.fromRGB(255, 224, 168),
+		}
+		for i = 1, count do
+			local az = (i * 2.399963) % TAU
+			local elev = math.rad(14 + ((i * 37) % 62))
+			local rDist = 142 + (i % 4) * 3
+			local pos = localPos(
+				math.sin(az) * math.cos(elev) * rDist,
+				math.sin(elev) * rDist,
+				math.cos(az) * math.cos(elev) * rDist
+			)
+			local sz = if i % 6 == 0 then 1.35 elseif i % 3 == 0 then 0.92 else 0.62
+			local col = palette[(i % #palette) + 1]
+			local p = makePart(starFolder, `Star_{i}`, Vector3.new(sz, sz, sz), col, Enum.Material.Neon, 0.1)
+			p.Shape = Enum.PartType.Ball
+			p.CFrame = CFrame.new(pos)
+			table.insert(stars, {
+				part = p,
+				baseSize = sz,
+				phase = i * 1.37,
+				freq = 2.4 + (i % 5) * 0.85,
+				baseColor = col,
+			})
+		end
+	end
+
+	local shootStars: { ShootStar } = {}
+	do
+		local specs = {
+			{ s = Vector3.new(-68, 86, 128), e = Vector3.new(-22, 62, 132), t0 = 0.75, dur = 0.58 },
+			{ s = Vector3.new(72, 92, 122), e = Vector3.new(28, 66, 128), t0 = 3.45, dur = 0.52 },
+			{ s = Vector3.new(-42, 96, 126), e = Vector3.new(12, 74, 130), t0 = 5.82, dur = 0.65 },
+		}
+		for i, sp in specs do
+			local p =
+				makePart(world, `ShootingStar_{i}`, Vector3.new(0.45, 0.45, 8), COL_MARE_BRIGHT, Enum.Material.Neon, 1)
+			table.insert(shootStars, {
+				part = p,
+				startPos = localPos(sp.s.X, sp.s.Y, sp.s.Z),
+				endPos = localPos(sp.e.X, sp.e.Y, sp.e.Z),
+				startT = sp.t0,
+				dur = sp.dur,
+			})
+		end
+	end
+
+	-- Stylized low-poly tapered Wedge clouds (SmoothPlastic body + thin glowing lilac moonlit rim!)
+	local clouds: { CloudWisp } = {}
+	do
+		local cloudFolder = Instance.new("Folder")
+		cloudFolder.Name = "NebulaClouds"
+		cloudFolder.Parent = world
+		local cloudSpecs = {
+			{ r = -58, y = 52, f = 112, sx = 44, sy = 8.5, sz = 8, yaw = 0.26, spd = 1.6, bright = true, tr = 0.16 },
+			{ r = -38, y = 40, f = 108, sx = 34, sy = 5.8, sz = 7, yaw = 0.18, spd = 2.1, bright = false, tr = 0.24 },
+			{ r = 56, y = 48, f = 110, sx = 46, sy = 9.0, sz = 8, yaw = -0.24, spd = 1.5, bright = true, tr = 0.16 },
+			{ r = 36, y = 36, f = 104, sx = 32, sy = 6.0, sz = 6, yaw = -0.16, spd = 2.2, bright = false, tr = 0.24 },
+			{ r = -76, y = 66, f = 96, sx = 48, sy = 11, sz = 10, yaw = 0.48, spd = 1.3, bright = false, tr = 0.18 },
+			{ r = 78, y = 64, f = 94, sx = 50, sy = 11.5, sz = 10, yaw = -0.46, spd = 1.4, bright = true, tr = 0.16 },
+			{ r = -22, y = 70, f = 122, sx = 38, sy = 6.5, sz = 7, yaw = 0.12, spd = 1.1, bright = false, tr = 0.28 },
+			{ r = 24, y = 74, f = 124, sx = 40, sy = 6.8, sz = 7, yaw = -0.10, spd = 1.0, bright = true, tr = 0.26 },
+			{ r = -98, y = 44, f = 36, sx = 46, sy = 9.0, sz = 9, yaw = 1.15, spd = 1.8, bright = false, tr = 0.22 },
+			{ r = 100, y = 46, f = 32, sx = 46, sy = 9.0, sz = 9, yaw = -1.12, spd = 1.7, bright = true, tr = 0.20 },
+			{ r = -84, y = 52, f = -56, sx = 48, sy = 9.5, sz = 9, yaw = 2.15, spd = 1.5, bright = false, tr = 0.22 },
+			{ r = 84, y = 54, f = -54, sx = 48, sy = 9.5, sz = 9, yaw = -2.15, spd = 1.6, bright = true, tr = 0.20 },
+			{ r = 0, y = 58, f = -108, sx = 54, sy = 10.0, sz = 9, yaw = 0, spd = 1.4, bright = false, tr = 0.24 },
+			{ r = -44, y = 30, f = 92, sx = 28, sy = 4.6, sz = 6, yaw = 0.22, spd = 2.5, bright = true, tr = 0.28 },
+			{ r = 46, y = 28, f = 90, sx = 30, sy = 4.8, sz = 6, yaw = -0.20, spd = 2.4, bright = true, tr = 0.26 },
+		}
+		local maxClouds = if isMobile then 11 else #cloudSpecs
+		for i = 1, maxClouds do
+			local sp = cloudSpecs[i]
+			local bodyCol = if sp.bright then COL_NEBULA_A else COL_NEBULA_SHADOW
+			local mainW = makeWedge(
+				cloudFolder,
+				`NebulaBody_{i}`,
+				Vector3.new(sp.sz, sp.sy, sp.sx),
+				bodyCol,
+				Enum.Material.SmoothPlastic,
+				sp.tr
+			)
+			local rimW = makeWedge(
+				cloudFolder,
+				`NebulaRim_{i}`,
+				Vector3.new(sp.sz * 0.42, sp.sy * 0.34, sp.sx * 0.86),
+				COL_NEBULA_B,
+				Enum.Material.Neon,
+				math.min(0.68, sp.tr + 0.34)
+			)
+			table.insert(clouds, {
+				mainPart = mainW,
+				rimPart = rimW,
+				baseLocal = Vector3.new(sp.r, sp.y, sp.f),
+				baseYaw = sp.yaw,
+				driftSpeed = sp.spd,
+				driftSpan = 16,
+				bobAmp = 1.1 + (i % 3) * 0.45,
+				phase = i * 1.1,
+				baseTrans = sp.tr,
+				isBright = sp.bright,
+			})
+		end
+	end
+
+	-- Sky-level forked crimson storm lightning (flashes dramatically around moon during Black Flash detonations!)
+	local skyBolts: { SkyBolt } = {}
+	do
+		local boltFolder = Instance.new("Folder")
+		boltFolder.Name = "SkyStormBolts"
+		boltFolder.Parent = world
+		local boltDefs = {
+			{ s = Vector3.new(-36, 76, 102), e = Vector3.new(-8, 18, 86) },
+			{ s = Vector3.new(38, 78, 100), e = Vector3.new(10, 20, 84) },
+			{ s = Vector3.new(0, 84, 106), e = Vector3.new(0, 26, 90) },
+		}
+		for i, def in boltDefs do
+			local segs: { Part } = {}
+			for s = 1, 5 do
+				local seg = makePart(
+					boltFolder,
+					`SkyBolt_{i}_{s}`,
+					Vector3.new(0.9, 0.9, 10),
+					COL_CRIMSON_BOLT,
+					Enum.Material.Neon,
+					1
+				)
+				segs[s] = seg
+			end
+			table.insert(skyBolts, {
+				parts = segs,
+				startPos = localPos(def.s.X, def.s.Y, def.s.Z),
+				endPos = localPos(def.e.X, def.e.Y, def.e.Z),
+				phase = i * 19.7,
+			})
+		end
+	end
+
+	-- =========================================================================
+	-- SUBSYSTEM D: DISTANT MOUNTAIN SILHOUETTES & DRIFTING VALLEY MIST
+	-- =========================================================================
+	local mistRibbons: { MistRibbon } = {}
+	do
+		local mtnFolder = Instance.new("Folder")
+		mtnFolder.Name = "MountainsAndMist"
+		mtnFolder.Parent = world
+		local peaks = {
+			{ r = -98, f = 82, w = 52, h = 44, d = 38, yaw = 0.4, far = false },
+			{ r = -62, f = 106, w = 48, h = 34, d = 34, yaw = 0.25, far = true },
+			{ r = -30, f = 118, w = 38, h = 23, d = 28, yaw = 0.12, far = true },
+			{ r = -12, f = 124, w = 28, h = 13, d = 24, yaw = 0.05, far = true },
+			{ r = 14, f = 124, w = 30, h = 14, d = 24, yaw = -0.05, far = true },
+			{ r = 34, f = 116, w = 40, h = 24, d = 28, yaw = -0.14, far = true },
+			{ r = 68, f = 104, w = 50, h = 36, d = 34, yaw = -0.28, far = true },
+			{ r = 102, f = 76, w = 54, h = 46, d = 38, yaw = -0.45, far = false },
+			{ r = -114, f = 10, w = 54, h = 38, d = 36, yaw = 1.4, far = false },
+			{ r = 114, f = 8, w = 54, h = 40, d = 36, yaw = -1.4, far = false },
+			{ r = -86, f = -82, w = 62, h = 34, d = 38, yaw = 2.3, far = true },
+			{ r = 0, f = -114, w = 78, h = 32, d = 40, yaw = math.pi, far = true },
+			{ r = 86, f = -80, w = 62, h = 36, d = 38, yaw = -2.3, far = true },
+		}
+		for i, pk in peaks do
+			local col = if pk.far then COL_MTN_FAR else COL_MTN_NEAR
+			local w1 = makeWedge(
+				mtnFolder,
+				`PeakA_{i}`,
+				Vector3.new(pk.w * 0.52, pk.h, pk.d),
+				col,
+				Enum.Material.SmoothPlastic
+			)
+			w1.CFrame = localCF(pk.r - pk.w * 0.24, pk.h * 0.5 - 2, pk.f, pk.yaw, 0, 0)
+			local w2 = makeWedge(
+				mtnFolder,
+				`PeakB_{i}`,
+				Vector3.new(pk.w * 0.52, pk.h, pk.d),
+				col,
+				Enum.Material.SmoothPlastic
+			)
+			w2.CFrame = localCF(pk.r + pk.w * 0.24, pk.h * 0.5 - 2, pk.f, pk.yaw + math.pi, 0, 0)
+		end
+
+		local spires = {
+			{ r = -32, y = 21, f = 114, h = 11 },
+			{ r = -18, y = 12, f = 120, h = 7 },
+			{ r = 28, y = 20, f = 112, h = 10 },
+		}
+		for i, sp in spires do
+			local tower = makePart(
+				mtnFolder,
+				`DistantSpire_{i}`,
+				Vector3.new(2.2, sp.h, 2.2),
+				COL_STONE_FAR,
+				Enum.Material.SmoothPlastic
+			)
+			tower.CFrame = localCF(sp.r, sp.y + sp.h * 0.4, sp.f)
+			local cap = makePart(
+				mtnFolder,
+				`DistantSpireGold_{i}`,
+				Vector3.new(2.6, 0.6, 2.6),
+				COL_GOLD,
+				Enum.Material.Neon,
+				0.25
+			)
+			cap.CFrame = localCF(sp.r, sp.y + sp.h * 0.82, sp.f)
+		end
+
+		-- Soft drifting horizon mist curtains across valley & lake edge (SmoothPlastic translucent haze)
+		local mistDefs = {
+			{ r = -38, y = 4.2, f = 92, sx = 58, sy = 7.0, yaw = 0.14, spd = 2.4, tr = 0.64 },
+			{ r = 0, y = 5.0, f = 102, sx = 72, sy = 8.5, yaw = 0, spd = 1.9, tr = 0.58 },
+			{ r = 40, y = 4.2, f = 90, sx = 58, sy = 7.0, yaw = -0.14, spd = 2.2, tr = 0.64 },
+			{ r = -62, y = 3.2, f = 56, sx = 46, sy = 5.5, yaw = 0.55, spd = 2.6, tr = 0.68 },
+			{ r = 64, y = 3.2, f = 54, sx = 46, sy = 5.5, yaw = -0.55, spd = 2.5, tr = 0.68 },
+		}
+		for i, md in mistDefs do
+			local p = makePart(
+				mtnFolder,
+				`ValleyMist_{i}`,
+				Vector3.new(md.sx, md.sy, 1.5),
+				Color3.fromRGB(168, 126, 242),
+				Enum.Material.SmoothPlastic,
+				md.tr
+			)
+			table.insert(mistRibbons, {
+				part = p,
+				baseLocal = Vector3.new(md.r, md.y, md.f),
+				baseYaw = md.yaw,
+				driftSpeed = md.spd,
+				driftSpan = 14,
+				phase = i * 1.4,
+				baseTrans = md.tr,
+			})
+		end
+	end
+
+	-- =========================================================================
+	-- SUBSYSTEM E: ANCIENT GOLD-TRIMMED RUINS, COLONNADE & SWAYING RUNE PENDULUMS
+	-- =========================================================================
+	local pendulums: { PendulumItem } = {}
+	local runeTrims: { Part } = {}
+
+	local function addGoldPillar(parent: Instance, name: string, cf: CFrame, height: number, width: number)
+		local shaft = makePart(parent, name, Vector3.new(width, height, width), COL_STONE_RUIN, Enum.Material.Slate)
+		shaft.CFrame = cf * CFrame.new(0, height * 0.5, 0)
+		local base = makePart(
+			parent,
+			name .. "_Base",
+			Vector3.new(width * 1.38, 1.4, width * 1.38),
+			COL_OBSIDIAN,
+			Enum.Material.Slate
+		)
+		base.CFrame = cf * CFrame.new(0, 0.7, 0)
+		local cap = makePart(
+			parent,
+			name .. "_Cap",
+			Vector3.new(width * 1.35, 1.1, width * 1.35),
+			COL_GOLD,
+			Enum.Material.Metal
+		)
+		cap.CFrame = cf * CFrame.new(0, height - 0.55, 0)
+		local trim = makePart(
+			parent,
+			name .. "_Rune",
+			Vector3.new(width * 0.24, height * 0.72, width * 1.06),
+			COL_GOLD_GLOW,
+			Enum.Material.Neon,
+			0.18
+		)
+		trim.CFrame = cf * CFrame.new(0, height * 0.5, 0)
+		table.insert(runeTrims, trim)
+	end
+
+	local function addHangingPendulum(parent: Instance, name: string, topCF: CFrame, dropLen: number, phase: number)
+		local chain =
+			makePart(parent, name .. "_Chain", Vector3.new(0.22, dropLen, 0.22), COL_GOLD, Enum.Material.Metal)
+		local diamond =
+			makePart(parent, name .. "_Gem", Vector3.new(2.2, 2.2, 0.55), COL_GOLD_GLOW, Enum.Material.Neon, 0.08)
+		local inner =
+			makePart(parent, name .. "_Core", Vector3.new(1.1, 1.1, 0.7), COL_CRYSTAL_CORE, Enum.Material.Neon, 0.05)
+		table.insert(pendulums, {
+			pivotCF = topCF,
+			parts = {
+				{ part = chain, offset = CFrame.new(0, -dropLen * 0.5, 0) },
+				{ part = diamond, offset = CFrame.new(0, -dropLen - 1.1, 0) * CFrame.Angles(0, 0, math.rad(45)) },
+				{ part = inner, offset = CFrame.new(0, -dropLen - 1.1, 0) * CFrame.Angles(0, 0, math.rad(45)) },
+			},
+			glowPart = diamond,
+			swayAmp = math.rad(8.5),
+			swaySpeed = 1.65 + (phase % 1) * 0.4,
+			phase = phase,
+		})
+	end
+
+	do
+		local ruinFolder = Instance.new("Folder")
+		ruinFolder.Name = "AncientRuins"
+		ruinFolder.Parent = world
+
+		local leftCliffs = {
+			{ r = -56, y = 7, f = 54, sx = 34, sy = 16, sz = 36, yaw = 0.22 },
+			{ r = -44, y = 4, f = 66, sx = 24, sy = 10, sz = 24, yaw = 0.18 },
+			{ r = -62, y = 13, f = 46, sx = 28, sy = 12, sz = 28, yaw = 0.28 },
+			{ r = -36, y = 2.5, f = 76, sx = 18, sy = 6, sz = 18, yaw = 0.12 },
+		}
+		for i, cl in leftCliffs do
+			local rock = makePart(
+				ruinFolder,
+				`LeftCliff_{i}`,
+				Vector3.new(cl.sx, cl.sy, cl.sz),
+				COL_OBSIDIAN,
+				Enum.Material.Slate
+			)
+			rock.CFrame = localCF(cl.r, cl.y, cl.f, cl.yaw)
+		end
+
+		local archBaseCF = localCF(-54, 15, 50, 0.36)
+		addGoldPillar(ruinFolder, "LeftArchPillarL", archBaseCF * CFrame.new(-7.5, 0, 0), 21, 3.2)
+		addGoldPillar(ruinFolder, "LeftArchPillarR", archBaseCF * CFrame.new(7.5, 0, 0), 21, 3.2)
+		addGoldPillar(ruinFolder, "LeftArchOuter", archBaseCF * CFrame.new(-15.5, -1, 2.5), 17, 2.8)
+		local lintel =
+			makePart(ruinFolder, "LeftArchLintel", Vector3.new(19.5, 3.0, 4.0), COL_STONE_RUIN, Enum.Material.Slate)
+		lintel.CFrame = archBaseCF * CFrame.new(0, 21.6, 0)
+		local goldCrown = makePart(
+			ruinFolder,
+			"LeftArchGoldTrim",
+			Vector3.new(20.6, 0.9, 4.4),
+			COL_GOLD_GLOW,
+			Enum.Material.Neon,
+			0.15
+		)
+		goldCrown.CFrame = archBaseCF * CFrame.new(0, 23.3, 0)
+		table.insert(runeTrims, goldCrown)
+		local crest = makePart(ruinFolder, "LeftArchCrest", Vector3.new(3.4, 3.4, 1.4), COL_GOLD, Enum.Material.Metal)
+		crest.CFrame = archBaseCF * CFrame.new(0, 25.0, 0) * CFrame.Angles(0, 0, math.rad(45))
+		local crestGem = makePart(
+			ruinFolder,
+			"LeftArchCrestGem",
+			Vector3.new(1.7, 1.7, 1.7),
+			COL_CRYSTAL_CORE,
+			Enum.Material.Neon,
+			0.05
+		)
+		crestGem.CFrame = archBaseCF * CFrame.new(0, 25.0, 0) * CFrame.Angles(0, 0, math.rad(45))
+		addHangingPendulum(ruinFolder, "LeftArchPendulum", archBaseCF * CFrame.new(0, 20.1, 0), 5.6, 0.4)
+
+		local subArchL = localCF(-42, 9, 68, 0.25)
+		addGoldPillar(ruinFolder, "LeftSubPillar1", subArchL * CFrame.new(-4, 0, 0), 11, 1.9)
+		addGoldPillar(ruinFolder, "LeftSubPillar2", subArchL * CFrame.new(4, 0, 0), 11, 1.9)
+		local subTopL =
+			makePart(ruinFolder, "LeftSubLintel", Vector3.new(10.5, 1.6, 2.4), COL_STONE_RUIN, Enum.Material.Slate)
+		subTopL.CFrame = subArchL * CFrame.new(0, 11.4, 0)
+
+		local rightCliffs = {
+			{ r = 58, y = 8, f = 52, sx = 36, sy = 18, sz = 38, yaw = -0.24 },
+			{ r = 46, y = 4.5, f = 64, sx = 26, sy = 11, sz = 26, yaw = -0.18 },
+			{ r = 64, y = 14, f = 44, sx = 28, sy = 12, sz = 28, yaw = -0.32 },
+			{ r = 38, y = 2.8, f = 74, sx = 20, sy = 6.5, sz = 18, yaw = -0.12 },
+		}
+		for i, cl in rightCliffs do
+			local rock = makePart(
+				ruinFolder,
+				`RightCliff_{i}`,
+				Vector3.new(cl.sx, cl.sy, cl.sz),
+				COL_OBSIDIAN,
+				Enum.Material.Slate
+			)
+			rock.CFrame = localCF(cl.r, cl.y, cl.f, cl.yaw)
+		end
+
+		local rotundaCenter = localCF(58, 17, 48, -0.32)
+		local rotundaR = 12.5
+		local colCount = 6
+		for i = 1, colCount do
+			local a = -math.rad(72) + math.rad(144) * ((i - 1) / (colCount - 1))
+			local colCF = rotundaCenter
+				* CFrame.new(math.sin(a) * rotundaR, 0, -math.cos(a) * rotundaR)
+				* CFrame.Angles(0, -a, 0)
+			addGoldPillar(ruinFolder, `RotundaPillar_{i}`, colCF, 16, 2.1)
+			if i < colCount then
+				local aNext = -math.rad(72) + math.rad(144) * (i / (colCount - 1))
+				local p0 = (rotundaCenter * CFrame.new(math.sin(a) * rotundaR, 16.5, -math.cos(a) * rotundaR)).Position
+				local p1 = (rotundaCenter * CFrame.new(math.sin(aNext) * rotundaR, 16.5, -math.cos(aNext) * rotundaR)).Position
+				local span = (p1 - p0).Magnitude
+				local beamStone = makePart(
+					ruinFolder,
+					`RotundaBeam_{i}`,
+					Vector3.new(2.4, 2.0, span + 1.2),
+					COL_STONE_RUIN,
+					Enum.Material.Slate
+				)
+				beamStone.CFrame = CFrame.lookAt((p0 + p1) * 0.5, p1)
+				local beamGold = makePart(
+					ruinFolder,
+					`RotundaGold_{i}`,
+					Vector3.new(2.7, 0.65, span + 1.4),
+					COL_GOLD_GLOW,
+					Enum.Material.Neon,
+					0.16
+				)
+				beamGold.CFrame = CFrame.lookAt((p0 + p1) * 0.5 + UP * 1.15, p1 + UP * 1.15)
+				table.insert(runeTrims, beamGold)
+			end
+		end
+		addHangingPendulum(
+			ruinFolder,
+			"RightRotundaPendulumA",
+			rotundaCenter * CFrame.new(0, 15.8, -rotundaR),
+			5.2,
+			1.9
+		)
+		addHangingPendulum(
+			ruinFolder,
+			"RightRotundaPendulumB",
+			rotundaCenter * CFrame.new(-7.2, 15.8, -rotundaR * 0.8),
+			4.4,
+			3.2
+		)
+
+		local aqBase = localCF(44, 10, 66, -0.22)
+		for i = 0, 2 do
+			addGoldPillar(ruinFolder, `RightAqPillar_{i}`, aqBase * CFrame.new(-6 + i * 6, 0, 0), 10, 1.8)
+		end
+		local aqTop =
+			makePart(ruinFolder, "RightAqLintel", Vector3.new(15, 1.8, 2.4), COL_STONE_RUIN, Enum.Material.Slate)
+		aqTop.CFrame = aqBase * CFrame.new(0, 10.6, 0)
+
+		local lakePillars = {
+			{ r = -34, f = 14, h = 13, w = 2.4 },
+			{ r = 36, f = 12, h = 15, w = 2.5 },
+			{ r = -38, f = -26, h = 12, w = 2.3 },
+			{ r = 38, f = -28, h = 14, w = 2.4 },
+			{ r = -18, f = -46, h = 10, w = 2.2 },
+			{ r = 20, f = -48, h = 11, w = 2.2 },
+		}
+		for i, lp in lakePillars do
+			addGoldPillar(ruinFolder, `LakePerimeterPillar_{i}`, localCF(lp.r, -0.5, lp.f, i * 0.7), lp.h, lp.w)
+		end
+	end
+
+	-- =========================================================================
+	-- SUBSYSTEM F: 6 FLOATING OBSIDIAN-GOLD RUNESTONE MONOLITHS (ANIMATED!)
+	-- =========================================================================
+	local monoliths: { MonolithItem } = {}
+	do
+		local monoFolder = Instance.new("Folder")
+		monoFolder.Name = "FloatingMonoliths"
+		monoFolder.Parent = world
+		local monoSpecs = {
+			{ r = -34, y = 26, f = 76, scale = 1.05, spd = 1.45, spin = 0.28, amp = 1.9 },
+			{ r = 36, y = 40, f = 68, scale = 1.35, spd = 1.18, spin = -0.24, amp = 2.3 },
+			{ r = 24, y = 22, f = 86, scale = 0.85, spd = 1.65, spin = 0.34, amp = 1.6 },
+			{ r = -54, y = 38, f = 36, scale = 1.15, spd = 1.32, spin = -0.26, amp = 2.0 },
+			{ r = 56, y = 32, f = 14, scale = 1.00, spd = 1.52, spin = 0.30, amp = 1.7 },
+			{ r = -22, y = 32, f = -58, scale = 1.10, spd = 1.40, spin = -0.25, amp = 1.8 },
+		}
+		for i, sp in monoSpecs do
+			local sc = sp.scale
+			local rootCF = localCF(sp.r, sp.y, sp.f, i * 0.8)
+			local body = makePart(
+				monoFolder,
+				`MonolithBody_{i}`,
+				Vector3.new(3.2 * sc, 9.2 * sc, 2.2 * sc),
+				COL_OBSIDIAN,
+				Enum.Material.Slate
+			)
+			local topTip = makePart(
+				monoFolder,
+				`MonolithTop_{i}`,
+				Vector3.new(2.3 * sc, 2.3 * sc, 2.0 * sc),
+				COL_OBSIDIAN,
+				Enum.Material.Slate
+			)
+			local botTip = makePart(
+				monoFolder,
+				`MonolithBot_{i}`,
+				Vector3.new(2.3 * sc, 2.3 * sc, 2.0 * sc),
+				COL_OBSIDIAN,
+				Enum.Material.Slate
+			)
+			local runeBandA = makePart(
+				monoFolder,
+				`MonolithRuneA_{i}`,
+				Vector3.new(3.38 * sc, 0.36 * sc, 2.38 * sc),
+				COL_GOLD_GLOW,
+				Enum.Material.Neon,
+				0.08
+			)
+			local runeBandB = makePart(
+				monoFolder,
+				`MonolithRuneB_{i}`,
+				Vector3.new(0.32 * sc, 7.2 * sc, 2.36 * sc),
+				COL_GOLD_GLOW,
+				Enum.Material.Neon,
+				0.12
+			)
+			local coreDiamond = makePart(
+				monoFolder,
+				`MonolithCore_{i}`,
+				Vector3.new(1.25 * sc, 1.25 * sc, 2.42 * sc),
+				COL_MOON_HALO,
+				Enum.Material.Neon,
+				0.05
+			)
+			local posW = rootCF.Position
+			local away = Vector3.new(posW.X - origin.X, 0, posW.Z - origin.Z)
+			local blastDir = if away.Magnitude > 0.1 then away.Unit else sFwd
+			table.insert(monoliths, {
+				rootCF = rootCF,
+				parts = {
+					{ part = body, offset = CFrame.identity },
+					{ part = topTip, offset = CFrame.new(0, 4.6 * sc, 0) * CFrame.Angles(0, 0, math.rad(45)) },
+					{ part = botTip, offset = CFrame.new(0, -4.6 * sc, 0) * CFrame.Angles(0, 0, math.rad(45)) },
+					{ part = runeBandA, offset = CFrame.new(0, 2.3 * sc, 0) },
+					{ part = runeBandB, offset = CFrame.identity },
+					{ part = coreDiamond, offset = CFrame.new(0, -1.2 * sc, 0) * CFrame.Angles(0, 0, math.rad(45)) },
+				},
+				runes = { runeBandA, runeBandB, coreDiamond },
+				bobAmp = sp.amp,
+				bobSpeed = sp.spd,
+				spinSpeed = sp.spin,
+				phase = i * 1.15,
+				blastDir = blastDir,
+			})
+		end
+	end
+
+	-- =========================================================================
+	-- SUBSYSTEM G: 4 ANIMATED MULTI-TIERED CASCADING WATERFALLS
+	-- =========================================================================
+	local waterfalls: { WaterfallUnit } = {}
+	do
+		local fallFolder = Instance.new("Folder")
+		fallFolder.Name = "CascadingWaterfalls"
+		fallFolder.Parent = world
+		local fallSpecs = {
+			{ r = -44, yTop = 14.5, yBot = 6.2, f = 56, w = 6.8, yaw = 0.25 },
+			{ r = -39, yTop = 6.8, yBot = 0.0, f = 60, w = 8.4, yaw = 0.22 },
+			{ r = 48, yTop = 16.5, yBot = 7.4, f = 54, w = 6.6, yaw = -0.26 },
+			{ r = 41, yTop = 8.2, yBot = 0.0, f = 60, w = 9.2, yaw = -0.20 },
+		}
+		for i, fs in fallSpecs do
+			local h = fs.yTop - fs.yBot
+			local midY = (fs.yTop + fs.yBot) * 0.5
+			local cf = localCF(fs.r, midY, fs.f, fs.yaw)
+			local sheet = makePart(
+				fallFolder,
+				`WaterfallSheet_{i}`,
+				Vector3.new(fs.w, h, 0.9),
+				COL_WATER_FALL,
+				Enum.Material.Neon,
+				0.34
+			)
+			sheet.CFrame = cf
+
+			-- Camera-facing scrolling animated waterfall Beams positioned on the camera-facing (+Z) front!
+			local streams: { Beam } = {}
+			local topAtt = Instance.new("Attachment")
+			topAtt.Position = Vector3.new(0, h * 0.52, 0.65)
+			topAtt.Parent = sheet
+			local botAtt = Instance.new("Attachment")
+			botAtt.Position = Vector3.new(0, -h * 0.52, 0.65)
+			botAtt.Parent = sheet
+
+			local mainFlow = Instance.new("Beam")
+			mainFlow.Name = `FlowMain_{i}`
+			mainFlow.Attachment0 = topAtt
+			mainFlow.Attachment1 = botAtt
+			mainFlow.FaceCamera = true
+			mainFlow.Width0 = fs.w * 0.94
+			mainFlow.Width1 = fs.w * 1.14
+			mainFlow.Texture = AssetsConfig.VFX.TrailRibbon
+			mainFlow.TextureMode = Enum.TextureMode.Wrap
+			mainFlow.TextureLength = 7.5
+			mainFlow.TextureSpeed = -2.8 - (i % 2) * 0.6
+			mainFlow.LightEmission = 0.82
+			mainFlow.Color = ColorSequence.new({
+				ColorSequenceKeypoint.new(0, COL_WATER_FOAM),
+				ColorSequenceKeypoint.new(0.45, COL_WATER_FALL),
+				ColorSequenceKeypoint.new(1, COL_WATER_FOAM),
+			})
+			mainFlow.Transparency = NumberSequence.new({
+				NumberSequenceKeypoint.new(0, 0.14),
+				NumberSequenceKeypoint.new(0.5, 0.22),
+				NumberSequenceKeypoint.new(1, 0.06),
+			})
+			mainFlow.Parent = sheet
+			table.insert(streams, mainFlow)
+
+			local shimmerFlow = Instance.new("Beam")
+			shimmerFlow.Name = `FlowShimmer_{i}`
+			shimmerFlow.Attachment0 = topAtt
+			shimmerFlow.Attachment1 = botAtt
+			shimmerFlow.FaceCamera = true
+			shimmerFlow.Width0 = fs.w * 0.52
+			shimmerFlow.Width1 = fs.w * 0.72
+			shimmerFlow.Texture = AssetsConfig.VFX.SoftGlow
+			shimmerFlow.TextureMode = Enum.TextureMode.Wrap
+			shimmerFlow.TextureLength = 5.0
+			shimmerFlow.TextureSpeed = -4.0
+			shimmerFlow.LightEmission = 1
+			shimmerFlow.Color = ColorSequence.new(COL_WATER_FOAM)
+			shimmerFlow.Transparency = NumberSequence.new(0.30)
+			shimmerFlow.Parent = sheet
+			table.insert(streams, shimmerFlow)
+
+			local foamBase = Vector3.new(fs.w * 1.38, 0.9, 4.6)
+			local foam = makePart(fallFolder, `WaterfallFoam_{i}`, foamBase, COL_WATER_FOAM, Enum.Material.Neon, 0.16)
+			foam.CFrame = localCF(fs.r, fs.yBot + 0.3, fs.f - 1.2, fs.yaw)
+
+			local mist: ParticleEmitter? = nil
+			if fs.yBot < 1 then
+				local e = regEmitter(Instance.new("ParticleEmitter"))
+				e.Name = `WaterfallMist_{i}`
+				e.Texture = AssetsConfig.VFX.Smoke
+				e.Color = ColorSequence.new(COL_WATER_FOAM, COL_WATER_FALL)
+				e.Size = NumberSequence.new({
+					NumberSequenceKeypoint.new(0, 2.2),
+					NumberSequenceKeypoint.new(0.6, 5.4),
+					NumberSequenceKeypoint.new(1, 7.2),
+				})
+				e.Transparency = NumberSequence.new({
+					NumberSequenceKeypoint.new(0, 0.86),
+					NumberSequenceKeypoint.new(0.35, 0.62),
+					NumberSequenceKeypoint.new(1, 1),
+				})
+				e.Lifetime = NumberRange.new(1.0, 1.5)
+				e.Rate = math.max(3, math.floor(8 * rateMult + 0.5))
+				e.Speed = NumberRange.new(2.2, 4.8)
+				e.EmissionDirection = Enum.NormalId.Top
+				e.SpreadAngle = Vector2.new(42, 42)
+				e.LightEmission = 0.55
+				e.Parent = foam
+				mist = e
+			end
+
+			table.insert(waterfalls, {
+				streams = streams,
+				foamPart = foam,
+				foamBaseSize = foamBase,
+				mistEmitter = mist,
+				phase = i * 1.6,
+			})
+		end
+	end
+
+	-- =========================================================================
+	-- SUBSYSTEM H: SWAYING VIOLET MOON-BLOSSOM TREES & FLOATING PETALS
+	-- =========================================================================
+	local foliageItems: { FoliageItem } = {}
+	do
+		local treeFolder = Instance.new("Folder")
+		treeFolder.Name = "MoonBlossomTrees"
+		treeFolder.Parent = world
+
+		local treeSpecs = {
+			{ r = -56, y = 9.5, f = 36, sc = 1.25, lean = 0.24 },
+			{ r = -46, y = 8.2, f = 62, sc = 0.95, lean = 0.18 },
+			{ r = -30, y = 4.2, f = 78, sc = 0.72, lean = 0.14 },
+			{ r = 56, y = 10.5, f = 34, sc = 1.20, lean = -0.22 },
+			{ r = 48, y = 8.8, f = 60, sc = 0.90, lean = -0.16 },
+			{ r = 32, y = 4.4, f = 76, sc = 0.72, lean = -0.14 },
+		}
+		-- Mix SmoothPlastic shadow foliage + Neon moonlit rim blossom crests for crisp cel-shaded 3D depth!
+		local canopyOffsets = {
+			{
+				off = Vector3.new(0, 7.6, 0),
+				sz = Vector3.new(9.2, 3.6, 8.2),
+				col = COL_BLOSSOM_MID,
+				mat = Enum.Material.SmoothPlastic,
+			},
+			{
+				off = Vector3.new(-3.8, 6.2, -1.2),
+				sz = Vector3.new(6.8, 3.0, 6.4),
+				col = COL_BLOSSOM_DARK,
+				mat = Enum.Material.SmoothPlastic,
+			},
+			{
+				off = Vector3.new(3.6, 6.8, 1.0),
+				sz = Vector3.new(7.0, 3.2, 6.2),
+				col = COL_BLOSSOM_LIGHT,
+				mat = Enum.Material.Neon,
+			},
+			{
+				off = Vector3.new(0.4, 9.2, -0.8),
+				sz = Vector3.new(5.8, 2.4, 5.4),
+				col = COL_BLOSSOM_LIGHT,
+				mat = Enum.Material.Neon,
+			},
+		}
+		for i, ts in treeSpecs do
+			local sc = ts.sc
+			local baseCF = localCF(ts.r, ts.y, ts.f, i * 0.9)
+			local trunk = makePart(
+				treeFolder,
+				`TreeTrunk_{i}`,
+				Vector3.new(1.5 * sc, 7.5 * sc, 1.5 * sc),
+				COL_BARK,
+				Enum.Material.Wood
+			)
+			trunk.CFrame = baseCF * CFrame.new(0, 3.4 * sc, 0) * CFrame.Angles(0, 0, ts.lean)
+			local branch = makePart(
+				treeFolder,
+				`TreeBranch_{i}`,
+				Vector3.new(0.95 * sc, 5.2 * sc, 0.95 * sc),
+				COL_BARK,
+				Enum.Material.Wood
+			)
+			branch.CFrame = baseCF
+				* CFrame.new(ts.lean * 4.5 * sc, 5.6 * sc, 0)
+				* CFrame.Angles(0.15, 0, -ts.lean * 2.1)
+
+			local pivotCF = baseCF * CFrame.new(ts.lean * 2.2 * sc, 4.8 * sc, 0)
+			for j, cSpec in canopyOffsets do
+				local leaf = makePart(
+					treeFolder,
+					`TreeCanopy_{i}_{j}`,
+					cSpec.sz * sc,
+					cSpec.col,
+					cSpec.mat,
+					if cSpec.mat == Enum.Material.Neon then 0.14 else 0
+				)
+				table.insert(foliageItems, {
+					pivotCF = pivotCF,
+					part = leaf,
+					localOffset = (cSpec.off - Vector3.new(0, 4.8, 0)) * sc,
+					swayAmp = math.rad(4.5 + j * 0.9),
+					swaySpeed = 1.7 + (i % 3) * 0.35 + j * 0.18,
+					phase = i * 1.4 + j * 0.85,
+					baseColor = cSpec.col,
+				})
+			end
+		end
+
+		local petalBox = makePart(
+			treeFolder,
+			"PetalEmitterVolume",
+			Vector3.new(74, 18, 74),
+			COL_BLOSSOM_LIGHT,
+			Enum.Material.Neon,
+			1
+		)
+		petalBox.CFrame = localCF(0, 12, 16)
+
+		local petals = regEmitter(Instance.new("ParticleEmitter"))
+		petals.Name = "MoonBlossomPetals"
+		petals.Texture = AssetsConfig.VFX.SoftGlow
+		petals.Color = ColorSequence.new(COL_BLOSSOM_LIGHT, COL_BLOSSOM_MID)
+		petals.Size = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 0.18),
+			NumberSequenceKeypoint.new(0.25, 0.42),
+			NumberSequenceKeypoint.new(0.8, 0.34),
+			NumberSequenceKeypoint.new(1, 0),
+		})
+		petals.Transparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 0.8),
+			NumberSequenceKeypoint.new(0.2, 0.08),
+			NumberSequenceKeypoint.new(0.8, 0.18),
+			NumberSequenceKeypoint.new(1, 1),
+		})
+		petals.Lifetime = NumberRange.new(2.0, 3.0)
+		petals.Rate = math.max(8, math.floor(24 * rateMult + 0.5))
+		petals.Speed = NumberRange.new(2.4, 5.2)
+		petals.SpreadAngle = Vector2.new(180, 35)
+		petals.Acceleration = Vector3.new(1.4, -0.8, -1.2)
+		petals.RotSpeed = NumberRange.new(-90, 90)
+		petals.LightEmission = 0.85
+		petals.Parent = petalBox
+
+		local fireflies = regEmitter(Instance.new("ParticleEmitter"))
+		fireflies.Name = "MoonlightFireflies"
+		fireflies.Texture = AssetsConfig.VFX.Sparkle
+		fireflies.Color = ColorSequence.new(COL_CRYSTAL_RIM, COL_GOLD_GLOW)
+		fireflies.Size = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 0.15),
+			NumberSequenceKeypoint.new(0.5, 0.48),
+			NumberSequenceKeypoint.new(1, 0),
+		})
+		fireflies.Transparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 1),
+			NumberSequenceKeypoint.new(0.25, 0.05),
+			NumberSequenceKeypoint.new(0.75, 0.15),
+			NumberSequenceKeypoint.new(1, 1),
+		})
+		fireflies.Lifetime = NumberRange.new(1.6, 2.4)
+		fireflies.Rate = math.max(6, math.floor(18 * rateMult + 0.5))
+		fireflies.Speed = NumberRange.new(1.2, 3.2)
+		fireflies.SpreadAngle = Vector2.new(180, 180)
+		fireflies.LightEmission = 1
+		fireflies.Parent = petalBox
+	end
+
+	-- =========================================================================
+	-- SUBSYSTEM I: GLOWING CYAN CRYSTAL CLUSTERS ON GOLD-TRIMMED SHORELINE ROCKS
+	-- =========================================================================
+	local crystals: { CrystalCluster } = {}
+	do
+		local cryFolder = Instance.new("Folder")
+		cryFolder.Name = "ShorelineCrystals"
+		cryFolder.Parent = world
+		local clusterSpecs = {
+			{ r = -32, f = 46, sc = 1.15, light = true },
+			{ r = 34, f = 44, sc = 1.20, light = true },
+			{ r = -46, f = 26, sc = 1.05, light = false },
+			{ r = 48, f = 24, sc = 1.08, light = false },
+			{ r = -24, f = -28, sc = 0.95, light = false },
+			{ r = 26, f = -26, sc = 0.95, light = false },
+			{ r = -38, f = 68, sc = 0.92, light = false },
+			{ r = 38, f = 68, sc = 0.92, light = false },
+		}
+		for i, cs in clusterSpecs do
+			local sc = cs.sc
+			local baseCF = localCF(cs.r, 0, cs.f, i * 1.1)
+			local rock = makePart(
+				cryFolder,
+				`ShoreRock_{i}`,
+				Vector3.new(9.5 * sc, 2.8 * sc, 7.6 * sc),
+				COL_OBSIDIAN,
+				Enum.Material.Slate
+			)
+			rock.CFrame = baseCF * CFrame.new(0, 0.6 * sc, 0) * CFrame.Angles(0.08, 0, -0.06)
+			local goldEdge = makePart(
+				cryFolder,
+				`ShoreGold_{i}`,
+				Vector3.new(9.8 * sc, 0.35 * sc, 0.55 * sc),
+				COL_GOLD,
+				Enum.Material.Metal
+			)
+			goldEdge.CFrame = baseCF * CFrame.new(0, 1.9 * sc, -3.5 * sc)
+
+			local shards: { { part: Part, baseColor: Color3 } } = {}
+			local shardDefs = {
+				{
+					off = Vector3.new(0, 3.2, 0),
+					sz = Vector3.new(1.5, 5.2, 1.5),
+					rx = 0.12,
+					rz = -0.10,
+					col = COL_CRYSTAL_CORE,
+				},
+				{
+					off = Vector3.new(-1.5, 2.3, 0.6),
+					sz = Vector3.new(1.1, 3.6, 1.1),
+					rx = -0.22,
+					rz = 0.32,
+					col = COL_CRYSTAL_RIM,
+				},
+				{
+					off = Vector3.new(1.4, 2.1, -0.5),
+					sz = Vector3.new(1.0, 3.2, 1.0),
+					rx = 0.24,
+					rz = -0.34,
+					col = COL_CRYSTAL_CORE,
+				},
+			}
+			local pl: PointLight? = nil
+			for j, sd in shardDefs do
+				local sh = makePart(cryFolder, `Crystal_{i}_{j}`, sd.sz * sc, sd.col, Enum.Material.Neon, 0.08)
+				sh.CFrame = baseCF * CFrame.new(sd.off * sc) * CFrame.Angles(sd.rx, j * 0.7, sd.rz)
+				table.insert(shards, { part = sh, baseColor = sd.col })
+				if j == 1 and cs.light then
+					local l = Instance.new("PointLight")
+					l.Color = COL_CRYSTAL_CORE
+					l.Range = 28
+					l.Brightness = 1.8
+					l.Shadows = false
+					l.Parent = sh
+					pl = l
+				end
+			end
+			table.insert(crystals, {
+				shards = shards,
+				light = pl,
+				phase = i * 1.25,
+				freq = 2.1 + (i % 3) * 0.5,
+			})
+		end
+	end
+
+	-- =========================================================================
+	-- SUBSYSTEM J: LIVING 3D MIRROR LAKE, ANIMATED MOON & WATERFALL REFLECTIONS + RIPPLES
+	-- =========================================================================
+	local lakeFolder = Instance.new("Folder")
+	lakeFolder.Name = "MirrorLake3D"
+	lakeFolder.Parent = world
+
+	local lakeFloor = makePart(
+		lakeFolder,
+		"MirrorLakeAbyss",
+		Vector3.new(CFG.LAKE_RADIUS * 2, 1.2, CFG.LAKE_RADIUS * 2),
+		COL_WATER_DEEP,
+		Enum.Material.SmoothPlastic,
+		0
+	)
+	lakeFloor.CFrame = localCF(0, -1.05, 0)
+
+	local lakeGlass = makePart(
+		lakeFolder,
+		"MirrorLakeSurface",
+		Vector3.new(CFG.LAKE_RADIUS * 2, 0.16, CFG.LAKE_RADIUS * 2),
+		COL_WATER_GLASS,
+		Enum.Material.Glass,
+		0.26
+	)
+	lakeGlass.Reflectance = 0.24
+	lakeGlass.CFrame = localCF(0, -0.08, 0)
+
+	local keyLightAnchor =
+		makePart(lakeFolder, "MoonKeyLightAnchor", Vector3.new(1, 1, 1), COL_MOON_CORE, Enum.Material.Neon, 1)
+	keyLightAnchor.CFrame = localCF(0, 22, 18)
+	local moonKeyLight = Instance.new("PointLight")
+	moonKeyLight.Color = Color3.fromRGB(204, 162, 255)
+	moonKeyLight.Range = 60
+	moonKeyLight.Brightness = 1.65
+	moonKeyLight.Shadows = false
+	moonKeyLight.Parent = keyLightAnchor
+
+	-- Animated undulating Moon Reflection Column + Left/Right Waterfall Reflections on the Mirror Lake!
+	local reflectionStrips: { ReflectionStrip } = {}
+	do
+		local stripCount = if isMobile then 10 else 14
+		for i = 1, stripCount do
+			local frac = (i - 1) / math.max(1, stripCount - 1)
+			local dist = lerpn(8, 102, frac)
+			local bellW = math.sin(math.clamp(frac * 1.05, 0.08, 0.96) * math.pi)
+			local w = (10 + 26 * bellW) * (0.82 + (i % 3) * 0.12)
+			local len = 1.6 + 2.8 * (1 - frac * 0.45)
+			local p =
+				makePart(lakeFolder, `MoonRefl_{i}`, Vector3.new(w, 0.04, len), COL_MOON_HALO, Enum.Material.Neon, 0.36)
+			table.insert(reflectionStrips, {
+				part = p,
+				baseR = 0,
+				dist = dist,
+				baseW = w,
+				baseLen = len,
+				phase = i * 0.92,
+				freq = 2.6 + (i % 4) * 0.6,
+				kind = "moon",
+			})
+		end
+		-- Left & Right glowing cyan waterfall water-reflections shimmering across the lake
+		for _, wfR in { -37, 39 } do
+			for k = 1, 4 do
+				local dist = 54 - k * 8
+				local w = 10 - k * 1.4
+				local p = makePart(
+					lakeFolder,
+					`FallRefl_{wfR}_{k}`,
+					Vector3.new(w, 0.04, 2.2),
+					COL_WATER_FALL,
+					Enum.Material.Neon,
+					0.46
+				)
+				table.insert(reflectionStrips, {
+					part = p,
+					baseR = wfR,
+					dist = dist,
+					baseW = w,
+					baseLen = 2.2,
+					phase = k * 1.3 + wfR,
+					freq = 3.2 + k * 0.4,
+					kind = "waterfall",
+				})
+			end
+		end
+	end
+
+	-- 12 Pooled Expanding Concentric Water Ripple Rings
+	local ripples: { WaterRipple } = {}
+	do
+		local poolCount = if isMobile then 8 else 12
+		for i = 1, poolCount do
+			table.insert(ripples, {
+				ring = createRingBeam(lakeFolder, `WaterRipple_{i}`, COL_WATER_FOAM, 0.85, 14),
+				pos = origin,
+				startT = -10,
+				dur = 1.0,
+				maxR = 8,
+				maxW = 0.4,
+				active = false,
+				golden = false,
+			})
+		end
+	end
+	local nextRippleIdx = 1
+	local function spawnRipple(
+		worldPos: Vector3,
+		nowT: number,
+		maxR: number,
+		maxW: number,
+		dur: number,
+		golden: boolean
+	)
+		local slot = ripples[nextRippleIdx]
+		nextRippleIdx = (nextRippleIdx % #ripples) + 1
+		slot.pos = Vector3.new(worldPos.X, origin.Y + 0.07, worldPos.Z)
+		slot.startT = nowT
+		slot.dur = dur
+		slot.maxR = maxR
+		slot.maxW = maxW
+		slot.active = true
+		slot.golden = golden
+	end
+
+	-- 3D Dynamic Water Splash Arcs (for landings, parry skid & Black Flash impact wakes!)
+	local splashArcs: { SplashArc } = {}
+	do
+		local splashCount = if isMobile then 8 else 14
+		for i = 1, splashCount do
+			local p = makePart(
+				lakeFolder,
+				`WaterSplash_{i}`,
+				Vector3.new(0.4, 1.2, 0.4),
+				COL_WATER_FOAM,
+				Enum.Material.Neon,
+				1
+			)
+			table.insert(splashArcs, {
+				part = p,
+				angle = TAU * (i - 1) / splashCount + (i % 3) * 0.14,
+				speed = 7.5 + (i % 4) * 2.8,
+				height = 3.2 + (i % 3) * 1.8,
+			})
+		end
+	end
+
+	-- Scheduled combat & dawn ripple triggers
+	local rippleSchedule: { { at: number, who: "hero" | "foe" | "blast", r: number, w: number, dur: number, gold: boolean } } =
+		{
+			{ at = 0.06, who = "hero", r = 9.5, w = 0.42, dur = 0.85, gold = false },
+			{ at = 0.85, who = "foe", r = 13.0, w = 0.55, dur = 0.90, gold = false },
+			{ at = 1.45, who = "foe", r = 13.5, w = 0.55, dur = 0.90, gold = false },
+			{ at = 2.15, who = "hero", r = 14.5, w = 0.62, dur = 0.95, gold = false },
+			{ at = 2.52, who = "hero", r = 10.0, w = 0.36, dur = 0.85, gold = false },
+			{ at = 3.55, who = "foe", r = 17.0, w = 0.72, dur = 1.05, gold = false },
+			{ at = 4.20, who = "foe", r = 14.0, w = 0.55, dur = 0.90, gold = false },
+			{ at = 4.85, who = "hero", r = 15.0, w = 0.60, dur = 0.95, gold = false },
+			{ at = 5.60, who = "hero", r = 10.5, w = 0.38, dur = 0.95, gold = false },
+			{ at = 6.68, who = "hero", r = 12.5, w = 0.50, dur = 0.85, gold = false },
+			{ at = 6.92, who = "foe", r = 21.0, w = 0.85, dur = 1.15, gold = false },
+			{ at = 7.18, who = "hero", r = 12.0, w = 0.44, dur = 0.95, gold = false },
+			{ at = 7.62, who = "blast", r = 28.0, w = 1.05, dur = 1.25, gold = false },
+			{ at = 7.98, who = "blast", r = 32.0, w = 1.15, dur = 1.20, gold = false },
+			{ at = 8.32, who = "blast", r = 36.0, w = 1.25, dur = 1.25, gold = false },
+			{ at = 8.74, who = "foe", r = 18.0, w = 0.65, dur = 1.15, gold = true },
+			{ at = 8.95, who = "hero", r = 11.0, w = 0.30, dur = 1.25, gold = true },
+			{ at = 9.30, who = "hero", r = 13.0, w = 0.28, dur = 1.25, gold = true },
+			{ at = 9.65, who = "hero", r = 11.5, w = 0.24, dur = 1.10, gold = true },
+		}
+	local nextRippleEvent = 1
+
+	-- =========================================================================
+	-- GUARANTEED ATOMIC CLEANUP (ON FINISH, SKIP, OR ABORT)
+	-- =========================================================================
+	folder.Destroying:Once(function()
+		if hiddenCard and hiddenCard.Parent then
+			hiddenCard.Visible = true
+		end
+		veilFrame:Destroy()
+		moonBloom:Destroy()
+
+		for _, rec in savedEffects do
+			if rec.effect.Parent then
+				rec.effect.Enabled = rec.enabled
+			end
+		end
+		Lighting.ClockTime = savedLighting.ClockTime
+		Lighting.Brightness = savedLighting.Brightness
+		Lighting.Ambient = savedLighting.Ambient
+		Lighting.OutdoorAmbient = savedLighting.OutdoorAmbient
+		Lighting.ColorShift_Top = savedLighting.ColorShift_Top
+		Lighting.ColorShift_Bottom = savedLighting.ColorShift_Bottom
+		Lighting.EnvironmentDiffuseScale = savedLighting.EnvironmentDiffuseScale
+		Lighting.EnvironmentSpecularScale = savedLighting.EnvironmentSpecularScale
+		Lighting.FogColor = savedLighting.FogColor
+		Lighting.FogStart = savedLighting.FogStart
+		Lighting.FogEnd = savedLighting.FogEnd
+		if existingAtmo and existingAtmo.Parent and savedAtmo then
+			existingAtmo.Density = savedAtmo.Density
+			existingAtmo.Offset = savedAtmo.Offset
+			existingAtmo.Color = savedAtmo.Color
+			existingAtmo.Decay = savedAtmo.Decay
+			existingAtmo.Glare = savedAtmo.Glare
+			existingAtmo.Haze = savedAtmo.Haze
+		end
+	end)
+
+	-- =========================================================================
+	-- PER-FRAME DYNAMIC ANIMATION LOOP FOR EVERY SANCTUARY DETAIL
+	-- =========================================================================
+	return function(
+		t: number,
+		_cam: Camera,
+		hero: Vector3,
+		foe: Vector3,
+		_strike: Vector3,
+		age: number,
+		_tilt: number,
+		blast: Vector3,
+		delayAge: number,
+		reduced: boolean,
+		off: boolean
+	): boolean
+		for _, em in emitters do
+			em.Enabled = not off
+		end
+
+		local iaido = smoothstep((t - CFG.IAIDO_START) / 0.35) * (1 - smoothstep((t - (CFG.IAIDO_END - 0.15)) / 0.20))
+		local strikeShock = if age >= 0 and age < 0.42 then (1 - age / 0.42) ^ 2 else 0
+		local blastShock = if delayAge >= 0 and delayAge < 0.85 then (1 - delayAge / 0.85) ^ 1.7 else 0
+		local stormWindow = smoothstep((t - CFG.STORM_START) / 0.25) * (1 - smoothstep((t - 8.55) / 0.40))
+		local storm =
+			math.clamp(stormWindow * 0.42 + blastShock * 0.78 + strikeShock * (if t >= 6.8 then 0.5 else 0.12), 0, 1)
+		if reduced then
+			storm *= 0.45
+		end
+		local dawn = smoothstep((t - CFG.DAWN_START) / CFG.DAWN_DUR)
+
+		-- 0. Entry dimensional flash-cut veil & soft dawn exit fade
+		if not off and t < 0.22 then
+			local u = t / 0.22
+			veilFrame.Visible = true
+			veilFrame.BackgroundColor3 = Color3.fromRGB(28, 10, 56):Lerp(COL_MOON_CORE, (1 - u) * 0.45)
+			veilFrame.BackgroundTransparency = lerpn(if reduced then 0.55 else 0.15, 1, easeOutCubic(u))
+		elseif not off and t > 9.72 then
+			local u = clamp01((t - 9.72) / 0.28)
+			veilFrame.Visible = true
+			veilFrame.BackgroundColor3 = COL_DAWN_SUN
+			veilFrame.BackgroundTransparency = lerpn(1, if reduced then 0.65 else 0.35, u * u)
+		else
+			veilFrame.Visible = false
+		end
+
+		-- 1. Dynamic Lighting & Bloom Choreography
+		local ambNight = Color3.fromRGB(62, 46, 112):Lerp(Color3.fromRGB(36, 22, 72), iaido * 0.65)
+		local ambStorm = Color3.fromRGB(116, 28, 52)
+		local ambDawn = Color3.fromRGB(174, 130, 108)
+		local amb = ambNight:Lerp(ambStorm, storm):Lerp(ambDawn, dawn)
+
+		local outNight = Color3.fromRGB(102, 78, 158)
+		local outStorm = Color3.fromRGB(160, 48, 76)
+		local outDawn = Color3.fromRGB(228, 178, 142)
+		local outAmb = outNight:Lerp(outStorm, storm):Lerp(outDawn, dawn)
+
+		Lighting.ClockTime = lerpn(0.5, 6.45, dawn)
+		Lighting.Brightness = lerpn(1.65 + blastShock * 0.45 - iaido * 0.35, 2.35, dawn)
+		Lighting.Ambient = amb
+		Lighting.OutdoorAmbient = outAmb
+		Lighting.ColorShift_Top = COL_MOON_HALO:Lerp(COL_CRIMSON_BOLT, storm):Lerp(COL_DAWN_RAY, dawn)
+		Lighting.ColorShift_Bottom = Color3.fromRGB(34, 22, 72):Lerp(Color3.fromRGB(96, 48, 42), dawn)
+		Lighting.EnvironmentDiffuseScale = 0.55
+		Lighting.EnvironmentSpecularScale = 0.65
+		Lighting.FogColor = COL_SKY_HORIZON_NIGHT:Lerp(COL_SKY_HORIZON_STORM, storm):Lerp(COL_SKY_HORIZON_DAWN, dawn)
+		Lighting.FogStart = 120
+		Lighting.FogEnd = 420
+		if existingAtmo and existingAtmo.Parent then
+			existingAtmo.Density = lerpn(0.22, 0.28, dawn)
+			existingAtmo.Haze = lerpn(1.1, 2.1, dawn)
+			existingAtmo.Glare = lerpn(0, 0.35, dawn)
+			existingAtmo.Color = COL_SKY_HORIZON_NIGHT:Lerp(COL_SKY_HORIZON_STORM, storm)
+				:Lerp(COL_SKY_HORIZON_DAWN, dawn)
+			existingAtmo.Decay = COL_SKY_MID_NIGHT:Lerp(COL_SKY_MID_STORM, storm):Lerp(COL_SKY_MID_DAWN, dawn)
+		end
+		moonBloom.Intensity = (if isMobile then 0.24 else 0.36)
+			+ blastShock * (if reduced then 0.12 else 0.30)
+			+ dawn * 0.14
+		moonKeyLight.Color = Color3.fromRGB(204, 162, 255):Lerp(COL_CRIMSON_BOLT, storm * 0.75):Lerp(COL_DAWN_SUN, dawn)
+		moonKeyLight.Brightness = 1.65 + blastShock * 1.4 + dawn * 0.75
+
+		-- 2. Animate Seamless 360-Degree Sky Dome UIGradient Colors
+		local colHorizon = COL_SKY_HORIZON_NIGHT:Lerp(COL_SKY_HORIZON_STORM, storm):Lerp(COL_SKY_HORIZON_DAWN, dawn)
+		local colMid = COL_SKY_MID_NIGHT:Lerp(COL_SKY_MID_STORM, storm):Lerp(COL_SKY_MID_DAWN, dawn)
+		local colUpper = COL_SKY_UPPER_NIGHT:Lerp(COL_SKY_UPPER_STORM, storm):Lerp(COL_SKY_UPPER_DAWN, dawn)
+		local colZenith = COL_SKY_ZENITH_NIGHT:Lerp(COL_SKY_ZENITH_STORM, storm):Lerp(COL_SKY_ZENITH_DAWN, dawn)
+		if iaido > 0.01 then
+			colHorizon = colHorizon:Lerp(COL_SKY_ZENITH_NIGHT, iaido * 0.35)
+			colMid = colMid:Lerp(COL_SKY_ZENITH_NIGHT, iaido * 0.35)
+		end
+		local skySeq = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, colZenith),
+			ColorSequenceKeypoint.new(0.42, colUpper),
+			ColorSequenceKeypoint.new(0.74, colMid),
+			ColorSequenceKeypoint.new(1, colHorizon),
+		})
+		for _, grad in skyGradients do
+			grad.Color = skySeq
+		end
+		skyZenithFrame.BackgroundColor3 = colZenith
+
+		-- 3. Animate Giant Purple Moon, Sculpted Craters, Tycho Rays, Aura Shell, Arcane Halos & Dawn Sun!
+		local moonPulse = 1 + 0.025 * math.sin(t * 2.4) + 0.045 * blastShock - 0.03 * iaido
+		local moonLift = UP * (dawn * 14 + math.sin(t * 0.9) * 0.8)
+		local liveMoonCenter = moonCenter + moonLift
+		local moonRot = CFrame.lookAt(liveMoonCenter, origin + UP * 10)
+			* CFrame.Angles(math.sin(t * 0.35) * 0.04, t * 0.055, math.sin(t * 0.25) * 0.03)
+		local moonVis = 1 - smoothstep(dawn * 1.15)
+		local moonDiameter = CFG.MOON_RADIUS * 2 * moonPulse
+
+		moonCore.CFrame = moonRot
+		moonCore.Size = Vector3.new(moonDiameter, moonDiameter, moonDiameter)
+		moonCore.Color = COL_MOON_CORE:Lerp(COL_MOON_STORM, storm * 0.65):Lerp(COL_MOON_DAWN, dawn)
+		moonCore.Transparency = 1 - moonVis
+
+		local auraD = moonDiameter * (1.08 + 0.025 * math.sin(t * 3.1))
+		moonAuraShell.CFrame = moonRot * CFrame.Angles(t * 0.25, -t * 0.35, 0)
+		moonAuraShell.Size = Vector3.new(auraD, auraD, auraD)
+		moonAuraShell.Color = COL_MOON_HALO:Lerp(COL_CRIMSON_BOLT, storm * 0.85):Lerp(COL_DAWN_RAY, dawn)
+		moonAuraShell.Transparency = lerpn(0.36 - blastShock * 0.14, 1, 1 - moonVis)
+
+		moonGlowAnchor.CFrame = CFrame.new(liveMoonCenter + sFwd * 14)
+		local glowScale = 114 + 12 * math.sin(t * 2.1) + 24 * blastShock - 12 * iaido
+		moonGlowGui.Size = UDim2.fromScale(glowScale, glowScale)
+		moonGlowImg.ImageColor3 = COL_MOON_HALO:Lerp(COL_CRIMSON_BOLT, storm * 0.8):Lerp(COL_DAWN_RAY, dawn)
+		moonGlowImg.ImageTransparency = math.clamp(0.28 - blastShock * 0.14 + (1 - moonVis) * 0.72, 0.08, 1)
+
+		for _, cr in moonCraters do
+			cr.part.CFrame = moonRot * cr.relCF
+			cr.part.Color = cr.baseColor:Lerp(COL_MOON_STORM, storm * 0.55):Lerp(COL_MOON_DAWN, dawn)
+			cr.part.Transparency = lerpn(cr.baseTrans, 1, 1 - moonVis)
+		end
+
+		local haloTighten = 1 - iaido * 0.12 + blastShock * 0.18
+		local haloColorOuter = COL_GOLD_GLOW:Lerp(COL_CRIMSON_BOLT, storm * 0.9):Lerp(COL_DAWN_RAY, dawn)
+		local haloColorInner = COL_MOON_HALO:Lerp(COL_CRIMSON_BOLT, storm * 0.8):Lerp(COL_DAWN_SUN, dawn)
+		updateRingBeam(
+			moonRingOuter,
+			CFrame.lookAt(liveMoonCenter, origin) * CFrame.Angles(math.rad(68), t * 0.42, math.rad(14)),
+			CFG.MOON_RADIUS * 1.32 * haloTighten,
+			0.95 + blastShock * 0.65,
+			lerpn(0.18, 1, 1 - moonVis),
+			haloColorOuter
+		)
+		updateRingBeam(
+			moonRingInner,
+			CFrame.lookAt(liveMoonCenter, origin) * CFrame.Angles(math.rad(-54), -t * 0.68, math.rad(-18)),
+			CFG.MOON_RADIUS * 1.18 * haloTighten,
+			0.70 + blastShock * 0.45,
+			lerpn(0.26, 1, 1 - moonVis),
+			haloColorInner
+		)
+
+		local sunPos = localPos(2, lerpn(12, 29, dawn), 116)
+		dawnSunCore.CFrame = CFrame.new(sunPos)
+		local sunD = lerpn(12, 23, dawn)
+		dawnSunCore.Size = Vector3.new(sunD, sunD, sunD)
+		dawnSunCore.Transparency = 1 - dawn
+		dawnGlowImg.ImageTransparency = 1 - dawn * 0.82
+		for i, dr in dawnRays do
+			local active = dawn > 0.04 and not off
+			dr.beam.Enabled = active
+			if active then
+				local ang = dr.angle + math.sin(t * 0.9 + i) * 0.08
+				dr.a0.Position = Vector3.zero
+				dr.a1.Position = sRight * (math.sin(ang) * dr.length)
+					+ UP * (math.cos(ang) * dr.length * 0.55 - 8)
+					- sFwd * (dr.length * 0.65)
+				dr.beam.Transparency = NumberSequence.new({
+					NumberSequenceKeypoint.new(0, 1 - dawn * 0.48),
+					NumberSequenceKeypoint.new(0.6, 1 - dawn * 0.22),
+					NumberSequenceKeypoint.new(1, 1),
+				})
+			end
+		end
+
+		-- 4. Animate Twinkling 3D Stars & Shooting Stars
+		local starFade = 1 - smoothstep(dawn * 1.35)
+		for _, st in stars do
+			local tw = 0.5 + 0.5 * math.sin(t * st.freq + st.phase)
+			local sz = st.baseSize * (0.55 + 0.78 * tw)
+			st.part.Size = Vector3.new(sz, sz, sz)
+			st.part.Transparency = lerpn(0.68 - 0.62 * tw, 1, 1 - starFade)
+			st.part.Color = st.baseColor:Lerp(COL_CRIMSON_BOLT, storm * 0.45)
+		end
+		for _, ss in shootStars do
+			local ageS = t - ss.startT
+			if not off and ageS >= 0 and ageS < ss.dur and dawn < 0.2 then
+				local u = ageS / ss.dur
+				local pos = ss.startPos:Lerp(ss.endPos, easeOutCubic(u))
+				ss.part.CFrame = CFrame.lookAt(pos, ss.endPos)
+				ss.part.Size = Vector3.new(0.35, 0.35, 9.5 * math.sin(u * math.pi))
+				ss.part.Transparency = 1 - math.sin(u * math.pi) * 0.92
+			elseif ss.part.Transparency < 1 then
+				ss.part.Transparency = 1
+			end
+		end
+
+		-- 5. Animate Cel-Shaded Drifting Nebula Clouds & Sky Storm Lightning!
+		local cloudColShadow = COL_NEBULA_SHADOW:Lerp(COL_SKY_MID_STORM, storm * 0.85):Lerp(COL_SKY_MID_DAWN, dawn)
+		local cloudColA = COL_NEBULA_A:Lerp(COL_NEBULA_STORM, storm * 0.85):Lerp(COL_NEBULA_DAWN, dawn)
+		local cloudColRim = COL_NEBULA_B:Lerp(COL_CRIMSON_BOLT, storm * 0.8):Lerp(COL_DAWN_SUN, dawn)
+		local timeScaleCloud = 1 - iaido * 0.72
+		for _, cl in clouds do
+			local drift = math.sin(t * 0.14 * cl.driftSpeed * timeScaleCloud + cl.phase) * cl.driftSpan
+			local bob = math.sin(t * 0.75 + cl.phase) * cl.bobAmp
+			local cCF =
+				localCF(cl.baseLocal.X + drift, cl.baseLocal.Y + bob, cl.baseLocal.Z, cl.baseYaw + math.pi * 0.5)
+			cl.mainPart.CFrame = cCF
+			cl.mainPart.Color = if cl.isBright then cloudColA else cloudColShadow
+			cl.mainPart.Transparency = math.clamp(cl.baseTrans - blastShock * 0.08, 0.08, 0.75)
+
+			cl.rimPart.CFrame = cCF * CFrame.new(0, -cl.mainPart.Size.Y * 0.26, 0)
+			cl.rimPart.Color = cloudColRim
+			cl.rimPart.Transparency = math.clamp(cl.baseTrans + 0.30 - blastShock * 0.16, 0.14, 0.82)
+		end
+
+		local skyBoltActive = not off and not reduced and blastShock > 0.28 and dawn < 0.2
+		local boltTick = math.floor(t * 22)
+		for idx, sb in skyBolts do
+			local showBolt = skyBoltActive and ((boltTick + idx) % 2 == 0)
+			if showBolt then
+				local lastP = sb.startPos
+				for s = 1, #sb.parts do
+					local frac = s / #sb.parts
+					local jagR = math.sin(boltTick * 37 + idx * 23 + s * 13) * 9.5 * math.sin(frac * math.pi)
+					local jagF = math.cos(boltTick * 29 + idx * 17 + s * 11) * 5.0 * math.sin(frac * math.pi)
+					local nextP = sb.startPos:Lerp(sb.endPos, frac) + sRight * jagR + sFwd * jagF
+					local seg = sb.parts[s]
+					local len = math.max(1, (nextP - lastP).Magnitude)
+					local w = (1.35 - 0.16 * s) * blastShock
+					seg.Size = Vector3.new(w, w, len + 0.6)
+					seg.CFrame = CFrame.lookAt((lastP + nextP) * 0.5, nextP)
+					seg.Color = if s <= 2 then COL_WHITE else COL_CRIMSON_BOLT
+					seg.Transparency = 1 - blastShock * 0.92
+					lastP = nextP
+				end
+			else
+				for _, seg in sb.parts do
+					if seg.Transparency < 1 then
+						seg.Transparency = 1
+					end
+				end
+			end
+		end
+
+		-- 6. Animate Drifting Valley Mist Curtains
+		local mistCol =
+			Color3.fromRGB(168, 126, 242):Lerp(Color3.fromRGB(224, 62, 92), storm * 0.7):Lerp(COL_DAWN_RAY, dawn)
+		for _, mr in mistRibbons do
+			local drift = math.sin(t * 0.22 * mr.driftSpeed + mr.phase) * mr.driftSpan
+			mr.part.CFrame = localCF(
+				mr.baseLocal.X + drift,
+				mr.baseLocal.Y + math.sin(t * 0.8 + mr.phase) * 0.5,
+				mr.baseLocal.Z,
+				mr.baseYaw
+			)
+			mr.part.Color = mistCol
+			mr.part.Transparency = math.clamp(mr.baseTrans - dawn * 0.12, 0.35, 0.88)
+		end
+
+		-- 7. Animate Swaying Hanging Rune Pendulums & Ruin Gold Rune Glow
+		local runePulse = 0.5 + 0.5 * math.sin(t * 3.4)
+		local runeCol = COL_GOLD_GLOW:Lerp(COL_CRIMSON_BOLT, storm * 0.78):Lerp(COL_DAWN_SUN, dawn)
+		for _, trim in runeTrims do
+			trim.Color = runeCol
+			trim.Transparency = 0.22 - 0.14 * runePulse - blastShock * 0.08
+		end
+		for _, pd in pendulums do
+			local gust = pd.swayAmp * (1 + strikeShock * 1.4 + blastShock * 2.4)
+			local swing = math.sin(t * pd.swaySpeed + pd.phase) * gust
+			local swingCF = pd.pivotCF * CFrame.Angles(0, 0, swing)
+			for _, item in pd.parts do
+				item.part.CFrame = swingCF * item.offset
+			end
+			pd.glowPart.Color = runeCol
+		end
+
+		-- 8. Animate 6 Floating Obsidian-Gold Runestone Monoliths (Bob + Spin + Combat Surge!)
+		for _, mo in monoliths do
+			local bob = math.sin(t * mo.bobSpeed + mo.phase) * mo.bobAmp
+			local surge = UP * (blastShock * 4.2 + strikeShock * 0.8) + mo.blastDir * (blastShock * 3.5)
+			local tiltOut = (blastShock * 0.24 + strikeShock * 0.06)
+			local liveCF = (mo.rootCF + UP * bob + surge)
+				* CFrame.Angles(tiltOut * math.sin(mo.phase), t * mo.spinSpeed, tiltOut * math.cos(mo.phase))
+			for _, item in mo.parts do
+				item.part.CFrame = liveCF * item.offset
+			end
+			local mCol = COL_GOLD_GLOW:Lerp(COL_CRIMSON_BOLT, storm * 0.85):Lerp(COL_DAWN_SUN, dawn)
+			for idx, rp in mo.runes do
+				rp.Color = if idx == 3
+					then COL_MOON_HALO:Lerp(COL_CRIMSON_BOLT, storm):Lerp(COL_DAWN_RAY, dawn)
+					else mCol
+			end
+		end
+
+		-- 9. Animate 4 Multi-Tiered Cascading Waterfalls (Flow Speed + Pulsing Foam + Color!)
+		local fallCol = COL_WATER_FALL:Lerp(Color3.fromRGB(255, 138, 162), storm * 0.45)
+			:Lerp(Color3.fromRGB(255, 224, 178), dawn * 0.8)
+		local foamCol = COL_WATER_FOAM:Lerp(COL_DAWN_SUN, dawn * 0.7)
+		for _, wf in waterfalls do
+			local pulse = 1 + 0.14 * math.sin(t * 5.2 + wf.phase) + 0.25 * blastShock
+			wf.foamPart.Size = Vector3.new(
+				wf.foamBaseSize.X * pulse,
+				wf.foamBaseSize.Y * (0.85 + 0.35 * math.abs(math.sin(t * 6.4 + wf.phase))),
+				wf.foamBaseSize.Z * pulse
+			)
+			wf.foamPart.Color = foamCol
+			local speedMult = if iaido > 0.2 then lerpn(1, 0.32, iaido) else (1 + blastShock * 0.65)
+			for idx, st in wf.streams do
+				st.Color = ColorSequence.new(foamCol, fallCol)
+				st.TextureSpeed = (if idx == 1 then -2.8 else -4.0) * speedMult
+			end
+		end
+
+		-- 10. Animate Swaying Violet Moon-Blossom Tree Canopies!
+		local leafDawnTint = Color3.fromRGB(255, 198, 152)
+		for _, fg in foliageItems do
+			local wind = math.sin(t * fg.swaySpeed + fg.phase)
+				+ 0.35 * math.sin(t * fg.swaySpeed * 2.1 + fg.phase * 1.7)
+			local shockWhip = (strikeShock * 0.08 + blastShock * 0.22) * math.sign(math.sin(fg.phase) + 0.01)
+			local angZ = wind * fg.swayAmp + shockWhip
+			local angX = math.cos(t * fg.swaySpeed * 0.8 + fg.phase) * fg.swayAmp * 0.55
+			fg.part.CFrame = fg.pivotCF * CFrame.Angles(angX, 0, angZ) * CFrame.new(fg.localOffset)
+			fg.part.Color = fg.baseColor:Lerp(COL_CRIMSON_BOLT, storm * 0.48):Lerp(leafDawnTint, dawn * 0.72)
+		end
+
+		-- 11. Animate Pulsing Cyan Shoreline Crystal Clusters!
+		for _, cr in crystals do
+			local pulse = 0.5 + 0.5 * math.sin(t * cr.freq + cr.phase)
+			for _, sh in cr.shards do
+				sh.part.Color = sh.baseColor
+					:Lerp(COL_WHITE, pulse * 0.32)
+					:Lerp(COL_CRIMSON_BOLT, storm * 0.55)
+					:Lerp(COL_DAWN_RAY, dawn * 0.55)
+				sh.part.Transparency = 0.04 + (1 - pulse) * 0.14
+			end
+			if cr.light then
+				cr.light.Brightness = 1.45 + pulse * 0.95 + blastShock * 0.8
+				cr.light.Color = COL_CRYSTAL_CORE:Lerp(COL_CRIMSON_BOLT, storm * 0.65):Lerp(COL_DAWN_RAY, dawn * 0.65)
+			end
+		end
+
+		-- 12. Animate Living Mirror Lake Reflection Column, Waterfall Shimmers, Ripples & Splashes!
+		lakeGlass.Color = COL_WATER_GLASS:Lerp(Color3.fromRGB(88, 18, 38), storm * 0.75)
+			:Lerp(Color3.fromRGB(168, 118, 92), dawn * 0.85)
+		local reflCol = COL_MOON_HALO:Lerp(COL_CRIMSON_BOLT, storm * 0.85):Lerp(COL_DAWN_RAY, dawn)
+		local reflBright = COL_MOON_CORE:Lerp(COL_WHITE, 0.3):Lerp(COL_DAWN_SUN, dawn)
+		for i, rs in reflectionStrips do
+			local waveX = math.sin(t * rs.freq + rs.phase) * (1.8 + 1.4 * blastShock)
+			local waveW = rs.baseW * (0.86 + 0.24 * math.sin(t * (rs.freq * 1.3) + rs.phase * 1.4))
+			local shimmer = 0.5 + 0.5 * math.sin(t * 4.5 + rs.phase * 1.9)
+			rs.part.Size = Vector3.new(waveW, 0.04, rs.baseLen * (0.85 + 0.3 * shimmer))
+			rs.part.CFrame = localCF(rs.baseR + waveX, 0.01, rs.dist)
+			if rs.kind == "waterfall" then
+				rs.part.Color = fallCol
+				rs.part.Transparency = math.clamp(0.42 + (1 - shimmer) * 0.28, 0.24, 0.84)
+			else
+				rs.part.Color = if i % 3 == 0 then reflBright else reflCol
+				rs.part.Transparency = math.clamp(0.28 + (1 - shimmer) * 0.32 - dawn * 0.12, 0.12, 0.82)
+			end
+		end
+
+		while nextRippleEvent <= #rippleSchedule and t >= rippleSchedule[nextRippleEvent].at do
+			local ev = rippleSchedule[nextRippleEvent]
+			nextRippleEvent += 1
+			if not off then
+				local p = if ev.who == "hero" then hero elseif ev.who == "foe" then foe else blast
+				spawnRipple(p, t, ev.r, ev.w, ev.dur, ev.gold)
+			end
+		end
+
+		for _, rp in ripples do
+			if not rp.active then
+				continue
+			end
+			local rAge = t - rp.startT
+			if off or rAge < 0 or rAge >= rp.dur then
+				rp.active = false
+				updateRingBeam(rp.ring, CFrame.identity, 0.1, 0, 1, nil)
+			else
+				local u = rAge / rp.dur
+				local radNow = 1.1 + rp.maxR * easeOutCubic(u)
+				local wNow = rp.maxW * (1 - u) ^ 1.3
+				local trNow = 0.12 + 0.88 * u * u
+				local rCol = if rp.golden or dawn > 0.35
+					then COL_DAWN_SUN
+					elseif storm > 0.35 then COL_CRIMSON_BOLT
+					else COL_WATER_FOAM
+				updateRingBeam(rp.ring, CFrame.new(rp.pos), radNow, wNow, trNow, rCol)
+			end
+		end
+
+		local splashOrigin: Vector3? = nil
+		local splashU = -1
+		local splashScale = 1
+		if not off then
+			if delayAge >= 0 and delayAge < 0.62 then
+				splashOrigin = Vector3.new(blast.X, origin.Y + 0.1, blast.Z)
+				splashU = delayAge / 0.62
+				splashScale = if t >= 8.32 then 2.1 else 1.55
+			elseif t < 0.55 then
+				splashOrigin = Vector3.new(hero.X, origin.Y + 0.1, hero.Z)
+				splashU = t / 0.55
+				splashScale = 0.95
+			elseif t > 2.15 and t < 2.68 then
+				splashOrigin = Vector3.new(hero.X, origin.Y + 0.1, hero.Z)
+				splashU = (t - 2.15) / 0.53
+				splashScale = 1.15
+			elseif t > 3.55 and t < 4.05 then
+				splashOrigin = Vector3.new(foe.X, origin.Y + 0.1, foe.Z)
+				splashU = (t - 3.55) / 0.50
+				splashScale = 1.25
+			end
+		end
+
+		if splashOrigin and splashU >= 0 and splashU < 1 then
+			local spCol = COL_WATER_FOAM:Lerp(COL_CRIMSON_BOLT, storm * 0.45):Lerp(COL_DAWN_SUN, dawn * 0.6)
+			local fade = 1 - splashU * splashU
+			for _, sa in splashArcs do
+				local dir = sRight * math.cos(sa.angle) + sFwd * math.sin(sa.angle)
+				local dist = sa.speed * splashScale * easeOutCubic(splashU) * 0.72
+				local h = sa.height * splashScale * math.sin(splashU * math.pi)
+				local pos = splashOrigin + dir * dist + UP * h
+				local vel = dir * (sa.speed * (1 - splashU * 0.6))
+					+ UP * (sa.height * math.cos(splashU * math.pi) * 2.2)
+				sa.part.Size =
+					Vector3.new(0.28 * splashScale * fade, 0.28 * splashScale * fade, (1.2 + 1.4 * fade) * splashScale)
+				sa.part.CFrame = CFrame.lookAt(pos, pos + vel)
+				sa.part.Color = spCol
+				sa.part.Transparency = 1 - fade * (if reduced then 0.48 else 0.85)
+			end
+		else
+			for _, sa in splashArcs do
+				if sa.part.Transparency < 1 then
+					sa.part.Transparency = 1
+				end
+			end
+		end
+
+		-- Return false so SecretDuel keeps ALL its full 3D Black Flash explosions, lightning, streaks & impact frames active!
+		return false
+	end
+end
+
+return Cinematic

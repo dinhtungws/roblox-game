@@ -1,0 +1,132 @@
+--!strict
+local Tags = game:GetService("CollectionService")
+local Run = game:GetService("RunService")
+local Maid = require(game:GetService("ReplicatedStorage").Shared.Maid)
+local Biomes = require(game:GetService("ReplicatedStorage").Config.Biomes)
+
+-- Speed, lateral drift, rotation, shard size. Negative speed falls from the arch.
+type Style = { number }
+local styles: { [string]: Style } = {
+	starter_meadow = { 0.31, 1.2, 3, 0.19, 0.56 },
+	desert_canyon = { 0.48, 1.6, 5, 0.29, 0.29 },
+	snow_peak = { -0.24, 0.65, 1, 0.16, 0.85 },
+	robot_city = { 0.52, 0, 0, 0.1, 1.35 },
+	alien_planet = { 0.21, 1.35, -2, 0.51, 0.51 },
+	pearlwake_reef = { 0.26, 0.45, 1, 0.37, 0.37 },
+	emberbell_foundry = { 0.61, 0.38, 2, 0.13, 0.76 },
+	mooncap_hollow = { 0.17, 1.45, 4, 0.33, 0.33 },
+	kitewind_heights = { -0.43, 1.7, 6, 0.12, 1.08 },
+	eclipse_court = { 0.16, 0.34, 0.8, 0.41, 0.77 },
+}
+type Gate = {
+	base: BasePart,
+	origin: CFrame,
+	width: number,
+	color: Color3,
+	style: Style,
+	phase: number,
+	distance: number,
+}
+local function start(maid: Maid.Maid, mobile: boolean)
+	local count, limit = if mobile then 6 else 10, if mobile then 3 else 5
+	local pool: { Part } = {}
+	local visible: { Gate } = {}
+	local elapsed, refresh = 0, 1
+	maid:Connect(Run.Heartbeat, function(dt: number)
+		elapsed += dt
+		refresh += dt
+		if elapsed < 1 / 30 then
+			return
+		end
+		elapsed = 0
+		local camera = workspace.CurrentCamera
+		if refresh >= 0.25 or not camera then
+			refresh = 0
+			table.clear(visible)
+			if camera then
+				for _, door in Tags:GetTagged("BiomeDoorway") do
+					if door:GetAttribute("IsActive") ~= true or not door:IsDescendantOf(workspace) then
+						continue
+					end
+					local base = door:FindFirstChild("DoorGlow_Threshold") or door:FindFirstChild("DarkFloor")
+					if not base or not base:IsA("BasePart") then
+						continue
+					end
+					local origin, width, color = base.CFrame, base.Size.Z, base.Color
+					if base.Name == "DarkFloor" then
+						local biome = Biomes.Get(tostring(door:GetAttribute("BiomeId")))
+						local index = tonumber(door:GetAttribute("DoorIndex"))
+						local entry = biome and index and biome.Doors[index]
+						if not biome or not entry then
+							continue
+						end
+						-- Expansion arches live outside the tagged tunnel. Side points out of the valley.
+						origin = CFrame.new(entry.WorldPosition + Vector3.new(-entry.Side * 2, 0.12, 0))
+						width = entry.Width - 0.8
+						color = biome.AccentColor
+					end
+					local distance = (camera.CFrame.Position - origin.Position).Magnitude
+					if distance > (if mobile then 60 else 110) then
+						continue
+					end
+					local style = styles[tostring(door:GetAttribute("BiomeId"))] or styles.starter_meadow
+					table.insert(visible, {
+						base = base,
+						origin = origin,
+						width = width,
+						color = color,
+						style = style,
+						phase = (tonumber(door:GetAttribute("DoorIndex")) or 0) * 0.173,
+						distance = distance,
+					})
+				end
+				table.sort(visible, function(a: Gate, b: Gate)
+					return a.distance < b.distance
+				end)
+			end
+		end
+		local used = 0
+		local now = os.clock()
+		for rank, g in visible do
+			if rank > limit then
+				break
+			end
+			local base, s = g.base, g.style
+			if not base.Parent or base.Parent:GetAttribute("IsActive") ~= true then
+				continue
+			end
+			for j = 1, count do
+				used += 1
+				local shard = pool[used]
+				if not shard then
+					shard = Instance.new("Part")
+					shard.Name = "GateWisp"
+					shard.Anchored = true
+					shard.CanQuery = false
+					shard.CanTouch = false
+					shard.CanCollide = false
+					shard.CastShadow = false
+					shard.Material = Enum.Material.Neon
+					pool[used] = maid:GiveTask(shard)
+				end
+				local t = (now * s[1] + g.phase + j / count) % 1
+				local side = if j % 2 == 0 then 1 else -1
+				local angle = t * math.pi * 2 + j
+				local offset = g.width * 0.44 - 3 * t ^ 4 + s[2] * math.sin(angle)
+				shard.Size = Vector3.new(s[4], s[5], s[4])
+				shard.Color = g.color:Lerp(Color3.new(1, 1, 1), if j % 3 == 0 then 0.55 else 0.1)
+				shard.Transparency = 1 - 0.85 * math.sin(math.pi * t)
+				shard.CFrame = g.origin
+					* CFrame.new(0.65 * math.cos(angle), 0.5 + 18 * t, side * offset)
+					* CFrame.Angles(side * angle * s[3], 0, 0)
+				if not shard.Parent then
+					shard.Parent = workspace
+				end
+			end
+		end
+		for n = used + 1, #pool do
+			pool[n].Parent = nil
+		end
+	end)
+end
+return { start = start }

@@ -1,0 +1,4 @@
+GATE63 · 06 · Windows PC
+SpawnGate + GateArt. Vòm trang trí, đèn sàn, lõi xoáy thủ tục 192 px dùng chung, không thêm emitter. Mẫu tự dựng, không nhập mesh hoặc ảnh bên ngoài. Tham khảo phong cách Dunes và Coral Reef trong https://www.instagram.com/p/Dg-uzy1zBq-/ của lucasmill.dev.
+PASS StyLua, Selene, Rojo. Lượt đầu Studio timeout khi mở game. Dunes63.jpg và Coral63.jpg chụp khi gọi riêng module trên Play Client. Chạy lại Play bình thường, kiểm 60/60 cổng bằng cách ép IsActive lần lượt, đặt camera trước cửa, kiểm vị trí và góc Spiral thay đổi. Tắt cả nhóm không còn RiftArch trong Workspace. Chưa đo mobile, chưa kiểm tiến trình mở khóa. Nếu không cấp được EditableImage vẫn có màu chuyển sắc và đèn, thiếu xoáy.
+Hoàn tác bằng SpawnGate.before.txt thay cho SpawnGate.luau rồi build lại, hoặc dùng HuntDice-before-GATE63.rbxl.

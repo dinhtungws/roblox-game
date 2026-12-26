@@ -1,0 +1,5 @@
+# Cinematic • 06 / 08
+User GIF Gemini_Generated_Gif_dff44863c2731eb3.gif used as motion reference only. Ludo CLI free local contact sheet 30 frames, ParticleFX bolt profile adapted manually. Original procedural RGBA sprites and 21 local debris parts. No external asset ID.
+InkImpact.Charge tracks hilt and tip. Play projects the clash center through UI scale. Standard charge 1.1s and hold 1.5s, duel extends by 1.5s. 8 percent letterbox each edge. Retain normal server and egg handling.
+Studio Windows client capture 1576x682 silent with FFmpeg, standard presentation selected once via local QA override, portal and target automated. Clash.mp4 real time. Impact.jpg at 1.8s. Hunt.mp4 through reveal. Normal return Custom verified after continue. Skip at 0.61s removed overlay, bars and debris. Camera still Scriptable at last Skip sample, recovery after Skip unconfirmed. Earlier duel tested before final framing fixes. No touch or mobile benchmark.
+StyLua, Selene, Rojo HuntDice-Cinematic-QA.rbxl PASS. Rollback only cinematic hunks in HuntCutsceneController and SecretDuel, restore previous InkImpact/InkFrames as a pair.

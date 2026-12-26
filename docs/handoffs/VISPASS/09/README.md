@@ -1,0 +1,1 @@
+QuestPassService.luau truyền premium vào PassCash khi nhận Cash. Quyền Premium và cờ đã nhận giữ nguyên. Windows StyLua và Selene PASS. Studio chưa chạy. QA thử $2/s, Free từ chối và Premium nhận $1, thử $100/s nhận $20 và $40, nhận lại phải bị từ chối. Hoàn tác cùng Quests và UI bằng cách bỏ đối số premium và phục hồi thông báo $3/s.

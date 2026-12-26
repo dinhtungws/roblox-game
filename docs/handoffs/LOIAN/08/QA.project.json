@@ -1,0 +1,135 @@
+{
+  "name": "LoiAnQA",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "Config": {
+        "$path": "../../../../src/replicated/Config"
+      },
+      "Shared": {"$className":"Folder",
+        "Maid": {
+          "$path": "../../../../src/replicated/Shared/Maid.luau"
+        },
+        "MonsterPath": {
+          "$path": "../../../../src/replicated/Shared/MonsterPath.luau"
+        },
+        "NumberFormat": {
+          "$path": "../../../../src/replicated/Shared/NumberFormat.luau"
+        },
+        "Signal": {
+          "$path": "../../../../src/replicated/Shared/Signal.luau"
+        },
+        "Spline": {
+          "$path": "../../../../src/replicated/Shared/Spline.luau"
+        },
+        "Types": {
+          "$path": "../../../../src/replicated/Shared/Types.luau"
+        },
+        "WeaponGrip": {
+          "$path": "../../../../src/replicated/Shared/WeaponGrip.luau"
+        },
+        "Voxels": {"$className":"Folder",
+          "BladeGeometry": {
+            "$path": "../../../../src/replicated/Shared/Voxels/BladeGeometry.luau"
+          },
+          "BlenderMonsters": {
+            "$path": "../../../../src/replicated/Shared/Voxels/BlenderMonsters.luau"
+          },
+          "ExpansionBoxes": {
+            "$path": "../../../../src/replicated/Shared/Voxels/ExpansionBoxes.luau"
+          },
+          "ForgeWeapons": {
+            "$path": "../../../../src/replicated/Shared/Voxels/ForgeWeapons.luau"
+          },
+          "MonsterDetail": {
+            "$path": "../../../../src/replicated/Shared/Voxels/MonsterDetail.luau"
+          },
+          "MonsterFactory": {
+            "$path": "../../../../src/replicated/Shared/Voxels/MonsterFactory.luau"
+          },
+          "MonsterMotion": {
+            "$path": "../../../../src/replicated/Shared/Voxels/MonsterMotion.luau"
+          },
+          "MonsterRig": {
+            "$path": "../../../../src/replicated/Shared/Voxels/MonsterRig.luau"
+          },
+          "MysteryBlueprints": {
+            "$path": "../../../../src/replicated/Shared/Voxels/MysteryBlueprints.luau"
+          },
+          "VoxelBuilder": {
+            "$path": "../../../../src/replicated/Shared/Voxels/VoxelBuilder.luau"
+          },
+          "VoxelCore": {
+            "$path": "../../../../src/replicated/Shared/Voxels/VoxelCore.luau"
+          },
+          "VoxelDummies": {
+            "$path": "../../../../src/replicated/Shared/Voxels/VoxelDummies.luau"
+          },
+          "VoxelEggs": {
+            "$path": "../../../../src/replicated/Shared/Voxels/VoxelEggs.luau"
+          },
+          "VoxelModel": {
+            "$path": "../../../../src/replicated/Shared/Voxels/VoxelModel.luau"
+          },
+          "VoxelMonsterBlueprints": {
+            "$path": "../../../../src/replicated/Shared/Voxels/VoxelMonsterBlueprints.luau"
+          },
+          "VoxelMonsters": {
+            "$path": "../../../../src/replicated/Shared/Voxels/VoxelMonsters.luau"
+          },
+          "VoxelPlatform": {
+            "$path": "../../../../src/replicated/Shared/Voxels/VoxelPlatform.luau"
+          },
+          "VoxelWeapons": {
+            "$path": "../../../../src/replicated/Shared/Voxels/VoxelWeapons.luau"
+          },
+          "MonsterGeometry": {
+            "$className": "Folder",
+            "blizzard_yeti": {
+              "$path": "../../../../src/replicated/Shared/Voxels/MonsterGeometry/blizzard_yeti.luau"
+            },
+            "frost_mammoth": {
+              "$path": "../../../../src/replicated/Shared/Voxels/MonsterGeometry/frost_mammoth.luau"
+            },
+            "void_panther": {
+              "$path": "../../../../src/replicated/Shared/Voxels/MonsterGeometry/void_panther.luau"
+            }
+          },
+          "MonsterHD": {
+            "$className": "Folder",
+            "blizzard_yeti": {
+              "$path": "../../../../src/replicated/Shared/Voxels/MonsterHD/blizzard_yeti.luau"
+            },
+            "frost_mammoth": {
+              "$path": "../../../../src/replicated/Shared/Voxels/MonsterHD/frost_mammoth.luau"
+            },
+            "void_panther": {
+              "$path": "../../../../src/replicated/Shared/Voxels/MonsterHD/void_panther.luau"
+            }
+          },
+          "ForgeGeometry": {
+            "$className": "Folder"
+          }
+        }
+      },
+      "WeaponPilot": {
+        "$path": "../../../../assets/models/weapon_redesign/WeaponPilot.rbxmx"
+      }
+    },
+    "Workspace": {
+      "$className": "Workspace",
+      "Spawn": {
+        "$className": "SpawnLocation",
+        "$properties": {
+          "Anchored": true,
+          "Size": [
+            32,
+            1,
+            32
+          ]
+        }
+      }
+    }
+  }
+}

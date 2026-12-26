@@ -1,0 +1,4 @@
+SECRET-CINE · 08 Gameplay · Windows Studio PC
+Source src/client/Modules/SecretDuel.luau. Rebuilt lightning, tear, streaks, impact timing and framing. No remote or reward changes. Original procedural Beams, no new asset IDs. ParticleFX blackLightningBeam reference only.
+PASS StyLua, Selene, Rojo HuntDice.rbxl. Client harness calls Duel.play with R15, gale_wind_katana and blizzard_yeti. Normal overlay A A A A ABC ABC ABC ABC ABC. A monochrome, B crimson, C fine cut. ReduceFlash with alive=false at 7.25s suppressed overlays. CameraType restored and SecretDuel folder gone in both tests.
+Secret.mp4 silent FFmpeg viewport capture, 309 frames at 30 fps including edge fades. Storyboard.jpg samples each second. Frames.zip contains all captured frames, capture can repeat or miss rendered frames. Timeline nominal 10s, observed 10.33s and minimized 11.23s. No mobile, respawn, full Hunt reward or repeated skip QA. Restore before.txt to source and rebuild or use Previous.rbxl.

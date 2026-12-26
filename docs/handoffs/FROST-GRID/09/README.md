@@ -1,0 +1,3 @@
+# FROST-GRID 09
+Windows PC. EconomyService.luau nhận RollBlizzard(uid, prompt, cost). Chặn UID ngoài 1–128 byte, giá thiếu hoặc khác số 1000/2000/5000, khoảng cách không hợp lệ. Giới hạn 0,35 giây từ đầu yêu cầu và 1,6 giây sau khi trả phí. Server dùng cùng cost cho RollPercent và SpendBlizzardGems. Không thêm asset.
+PASS tĩnh StyLua --check và Selene. Chưa thử Play. QA đứng cạnh FrostPad, dùng thú hợp lệ với từng gói và đối chiếu số dư giảm đúng một phí, xác suất theo cấu hình. Thử giá 25, chuỗi, thiếu tiền, spam, ở xa và UID của người khác, kỳ vọng lỗi và không mất tiền. Client cũ thiếu giá sẽ bị từ chối. Hoàn tác đồng bộ client, config và server về RollPercent hai đối số, phí Blizzard.RollCost cũ.

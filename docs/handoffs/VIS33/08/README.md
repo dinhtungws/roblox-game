@@ -1,0 +1,3 @@
+VIS33 • 08 • Windows • VIS33QA.rbxl
+SecretDuel.luau thêm 6 Beam dưới thư mục SecretDuel, không thêm API, asset ngoài, listener hay thay đổi dữ liệu. Root Colossus (chick hoặc mẫu thay thế VoxelMonster_chick) bung rễ ở nhịp 1,26 / 3,83 / 6,36 giây. Dùng cleanup chung của Maid.
+PASS tĩnh StyLua, Selene 0 lỗi và 0 cảnh báo, Rojo build. Chưa chạy Studio và mobile. Thử chick Colossal hoặc Rainbow, Skip khi rễ mọc và xem đủ 10 giây. Kỳ vọng thư mục biến mất, thưởng giữ nguyên. Đối chứng chick Normal và loài khác. Rủi ro gốc rễ lệch trên nền dốc. Hoàn tác bằng bỏ rootFan và hai điểm gọi trong SecretDuel.

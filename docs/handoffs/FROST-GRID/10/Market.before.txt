@@ -1,0 +1,296 @@
+--!strict
+local RS = game:GetService("ReplicatedStorage")
+local player = game:GetService("Players").LocalPlayer
+local prompts = game:GetService("ProximityPromptService")
+local tween = game:GetService("TweenService")
+local State = require(script.Parent:WaitForChild("StateController"))
+local UI = require(script.Parent.Parent:WaitForChild("Modules"):WaitForChild("UITheme"))
+local shared = RS:WaitForChild("Shared")
+local config = RS:WaitForChild("Config")
+local Format = require(shared.NumberFormat)
+local Types = require(shared:WaitForChild("Types"))
+local Monsters = require(config:WaitForChild("Monsters"))
+local Blizzard = require(config:WaitForChild("Blizzard"))
+local Factory = require(shared:WaitForChild("Voxels"):WaitForChild("MonsterFactory"))
+local Registry = require(RS:WaitForChild("Remotes"):WaitForChild("Registry"))
+local Maid = require(shared:WaitForChild("Maid"))
+local maid = Maid.new()
+local gui = Instance.new("ScreenGui")
+gui.Name = "FrostMachineUI"
+gui.DisplayOrder = 46
+gui.IgnoreGuiInset = true
+gui.ResetOnSpawn = false
+gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+gui.Parent = player:WaitForChild("PlayerGui")
+maid:GiveTask(gui)
+UI.AttachResponsiveScale(gui, Vector2.new(870, 620))
+local panel = UI.CreateStorePanel(gui, {
+	Name = "FrostMachine",
+	Title = "Frost Machine",
+	Theme = "Blue",
+	Size = UDim2.fromOffset(792, 506),
+	OnClose = function()
+		State:CloseModals()
+	end,
+})
+local body = panel.Body
+local cyan = Color3.fromHex("7FEAFF")
+local gold = Color3.fromHex("FFEA73")
+local list = Instance.new("ScrollingFrame")
+list.Size = UDim2.fromOffset(365, 368)
+list.Position = UDim2.fromOffset(0, 44)
+list.BackgroundTransparency = 1
+list.BorderSizePixel = 0
+list.CanvasSize = UDim2.fromOffset(0, 0)
+list.AutomaticCanvasSize = Enum.AutomaticSize.Y
+list.ScrollBarThickness = 6
+list.Parent = body
+local layout = Instance.new("UIListLayout")
+layout.Padding = UDim.new(0, 10)
+layout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+layout.SortOrder = Enum.SortOrder.LayoutOrder
+layout.Parent = list
+local pad = Instance.new("UIPadding")
+pad.PaddingTop = UDim.new(0, 6)
+pad.PaddingBottom = UDim.new(0, 8)
+pad.Parent = list
+local balance = UI.Caption(body, "Balance", "", 0, 6, 362, 28, cyan)
+local stage = Instance.new("Frame")
+stage.Size = UDim2.fromOffset(384, 334)
+stage.Position = UDim2.fromOffset(378, 3)
+stage.BackgroundColor3 = Color3.new(1, 1, 1)
+stage.Parent = body
+UI.AddCorner(stage, 16)
+UI.AddGradient(stage, Color3.fromHex("428CDD"), Color3.fromHex("101C54"), 90)
+UI.AddStroke(stage, cyan, 3)
+local title = UI.Caption(stage, "Pet", "Choose a monster", 8, 10, 368, 32)
+local status = UI.Caption(stage, "Odds", "", 8, 285, 368, 36, gold)
+local vp = Instance.new("ViewportFrame")
+vp.Size = UDim2.fromOffset(340, 234)
+vp.Position = UDim2.fromOffset(192, 165)
+vp.AnchorPoint = Vector2.new(0.5, 0.5)
+vp.BackgroundTransparency = 1
+vp.Parent = stage
+local scale = Instance.new("UIScale")
+scale.Parent = stage
+local face = UI.Caption(stage, "Expression", "😢", 272, 164, 90, 90)
+face.Visible = false
+local chosen: Types.OwnedMonster? = nil
+local station: ProximityPrompt? = nil
+local busy = false
+local generation = 0
+local function render(pet: Types.OwnedMonster, mutation: Types.MutationId)
+	local model = Factory.Create(
+		pet.SpeciesId,
+		pet.SizeId,
+		mutation,
+		{ AddOutline = false, IncludeMutationVFX = true, IncludeTierDetail = true }
+	)
+	UI.PopulateViewportModel(vp, model, 162, 9, 1.25, false, true)
+end
+local function refreshBalance()
+	local data = State:GetData()
+	balance.Text = `❄ Blizzard Gems   {if data then data.Currencies.BlizzardGems or 0 else 0}`
+end
+local roll, label = UI.CreateGlossyButton(body, {
+	Name = "Roll",
+	Text = "SELECT A MONSTER",
+	Size = UDim2.fromOffset(378, 58),
+	Position = UDim2.fromOffset(570, 380),
+	AnchorPoint = Vector2.new(0.5, 0.5),
+	TopColor = UI.Colors.GreenLight,
+	BottomColor = UI.Colors.GreenDark,
+})
+local function choose(pet: Types.OwnedMonster)
+	if busy then
+		return
+	end
+	local species = Monsters.Get(pet.SpeciesId)
+	if not species then
+		return
+	end
+	chosen = pet
+	title.Text = species.Name
+	face.Visible = false
+	vp.Rotation = 0
+	status.Text = `{Blizzard.RollPercent(species.Rarity, pet.SizeId)}% chance • {pet.MutationId} → Blizzard`
+	label.Text = `ROLL • ❄ {Blizzard.RollCost}`
+	render(pet, pet.MutationId)
+	UI.AnimateModalOpen(vp)
+end
+local function populate()
+	for _, row in list:GetChildren() do
+		if row:IsA("GuiObject") then
+			row:Destroy()
+		end
+	end
+	local data = State:GetData()
+	refreshBalance()
+	if not data then
+		return
+	end
+	local count = 0
+	local pets = table.clone(data.Monsters)
+	table.sort(pets, function(a, b)
+		return if a.IncomePerSec == b.IncomePerSec then a.UID < b.UID else a.IncomePerSec > b.IncomePerSec
+	end)
+	for _, pet in pets do
+		local sp = Monsters.Get(pet.SpeciesId)
+		if not sp or pet.MutationId == "Blizzard" or Blizzard.RollPercent(sp.Rarity, pet.SizeId) <= 0 then
+			continue
+		end
+		count += 1
+		local btn, rowTitle, details = UI.CreateGlossyButton(list, {
+			Name = pet.UID,
+			Text = sp.Name,
+			SubText = `{Format.CashPerSec(pet.IncomePerSec)} • {pet.SizeId} • {pet.MutationId} • {if pet.OnPlot
+				then "Plot"
+				else "Bag"}`,
+			Size = UDim2.fromOffset(332, 70),
+			TopColor = UI.Colors.BlueLight,
+			BottomColor = UI.Colors.BlueDark,
+			OnClick = function()
+				choose(pet)
+			end,
+		})
+		btn.LayoutOrder = count
+		do
+			local icon = Instance.new("ViewportFrame")
+			icon.Name = "Portrait"
+			icon.BackgroundTransparency = 1
+			icon.AnchorPoint = Vector2.new(0, 0.5)
+			icon.Position = UDim2.fromScale(0.02, 0.5)
+			icon.Size = UDim2.fromScale(0.18, 0.88)
+			local portrait = Factory.Create(
+				pet.SpeciesId,
+				pet.SizeId,
+				pet.MutationId,
+				{ IncludeTierDetail = false, AddOutline = false }
+			)
+			UI.PopulateViewportModel(icon, portrait, 24, 12, 1.55, false, true)
+			icon.ZIndex = rowTitle.ZIndex
+			icon.Parent = btn
+			for _, line in { rowTitle, details } do
+				if line then
+					line.Position = UDim2.fromScale(0.59, line.Position.Y.Scale)
+					line.Size = UDim2.fromScale(0.76, line.Size.Y.Scale)
+				end
+			end
+		end
+	end
+	if count == 0 then
+		UI.Caption(list, "Empty", "No eligible monsters", 0, 0, 326, 36)
+	end
+end
+local function reveal(pet: Types.OwnedMonster, result: any, token: number)
+	local success = result.Success
+	title.Text = if success then "BLIZZARD!" else "So close!"
+	status.Text = if success then "Blizzard mutation applied!" else "Monster safe • Mutation unchanged"
+	render(pet, result.MutationId)
+	face.Visible = not success
+	scale.Scale = if success then 0.72 else 0.93
+	vp.Rotation = if success then -14 else 0
+	tween:Create(scale, TweenInfo.new(0.45, Enum.EasingStyle.Back), { Scale = 1 }):Play()
+	tween:Create(vp, TweenInfo.new(0.4), { Rotation = if success then 0 else 12 }):Play()
+	if success then
+		chosen = nil
+		label.Text = "SELECT ANOTHER MONSTER"
+	else
+		label.Text = `RETRY • ❄ {Blizzard.RollCost}`
+	end
+	task.delay(0.5, function()
+		if token ~= generation then
+			return
+		end
+		busy = false
+		populate()
+	end)
+end
+maid:Connect(roll.Activated, function()
+	local pet = chosen
+	local machine = station
+	if busy or not pet or not machine then
+		return
+	end
+	busy = true
+	generation += 1
+	local token = generation
+	face.Visible = false
+	status.Text = "Freezing..."
+	label.Text = "ROLLING..."
+	local start = os.clock()
+	local ok, result = pcall(function()
+		return Registry.Get().Functions.RollBlizzard:InvokeServer(pet.UID, machine)
+	end)
+	if token ~= generation then
+		return
+	end
+	if not ok or not result or result.Error then
+		busy = false
+		status.Text = if ok and result then result.Error else "Try again later"
+		label.Text = `ROLL • ❄ {Blizzard.RollCost}`
+		populate()
+		return
+	end
+	local cam = vp.CurrentCamera
+	local initial = if cam then cam.CFrame else CFrame.identity
+	start = os.clock()
+	repeat
+		local t = math.min(1, (os.clock() - start) / 1.6)
+		if cam then
+			cam.CFrame = CFrame.Angles(0, math.pi * 4 * t * t, 0) * initial
+		end
+		vp.ImageColor3 = Color3.new(1 - 0.58 * t, 1 - 0.12 * t, 1)
+		scale.Scale = 1 - 0.08 * t + 0.02 * math.sin(t * 27)
+		game:GetService("RunService").Heartbeat:Wait()
+		if token ~= generation then
+			return
+		end
+	until t >= 1
+	vp.ImageColor3 = Color3.new(1, 1, 1)
+	reveal(pet, result, token)
+end)
+maid:Connect(prompts.PromptTriggered, function(prompt, who)
+	if who == player and prompt.Name == "RollBlizzard" and not busy then
+		station = prompt
+		State:OpenModal("FrostMachine")
+	end
+end)
+maid:GiveTask(State.ModalChanged:Connect(function(name)
+	generation += 1
+	busy = false
+	chosen = nil
+	if name == "FrostMachine" then
+		panel.Root.Visible = true
+		scale.Scale = 1
+		face.Visible = false
+		vp:ClearAllChildren()
+		vp.ImageColor3 = Color3.new(1, 1, 1)
+		title.Text = "Choose a monster"
+		status.Text = "Success replaces the mutation"
+		label.Text = "SELECT A MONSTER"
+		list.CanvasPosition = Vector2.zero
+		populate()
+		UI.AnimateModalOpen(panel.Root)
+	elseif panel.Root.Visible then
+		station = nil
+		UI.AnimateModalClose(panel.Root)
+	end
+end))
+maid:GiveTask(State.DataChanged:Connect(function()
+	if panel.Root.Visible then
+		refreshBalance()
+		if not busy and not chosen then
+			populate()
+		end
+	end
+end))
+maid:Connect(player.CharacterRemoving, function()
+	if State:GetActiveModal() == "FrostMachine" then
+		State:CloseModals()
+	end
+end)
+script.Destroying:Once(function()
+	generation += 1
+	maid:Destroy()
+end)

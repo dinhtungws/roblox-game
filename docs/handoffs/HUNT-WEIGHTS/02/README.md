@@ -1,0 +1,6 @@
+# HUNT-WEIGHTS
+02 Config/Dice.luau, 09 Services/HuntService.luau, 10 Controllers/HUDController.luau.
+RollSize receives meanQuality and bestQuality. Inspect Lucky Hunt Info with different lineups. Expect eligible upgrades 0.2%, 5%, 20%. Regular size and mutation columns show weights, Lucky shows percentages. Frost 10/10, Titanic 1/1 assumed. Below mean uses Average. Intermediate results interpolate weights before normalization.
+PASS Windows StyLua, Selene, Rojo. Python simulation 100000 per table reached all positive entries and excluded zero entries. Studio disconnected, playtest and progression timing pending. Rollback local place via %TEMP%/HuntDice-before-weights-59869a62-bd0a-46a6-a2e3-f4e62985be1a.rbxl. Revert all three source changes together before rebuilding.
+
+Revision 2 supersedes Titanic Average above. Normal through Titanic weights 40/30/20/10/5/2/1/0.5 and 35/25/15/8/6/3/2/1. Check Size Weights in Lucky Hunt Info. Only Dice.luau changed in runtime. Windows StyLua, Selene and Rojo passed. Studio offline. Restore C:\Users\ADMIN\AppData\Local\Temp\HuntSize-9b7335b7-1f99-45fa-99a5-ede33aad6536.luau and C:\Users\ADMIN\AppData\Local\Temp\HuntSize-9b7335b7-1f99-45fa-99a5-ede33aad6536.rbxl for rollback.
