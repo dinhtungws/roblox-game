@@ -16,6 +16,9 @@ local Maid = require(Shared:WaitForChild("Maid"))
 local WeaponAuraController = {
 	Name = "WeaponAuraController",
 }
+local ArmoryFlipbook = require(script.Parent.Parent.Modules.VFX.ArmoryFlipbook)
+local AuraFlow = require(script.Parent.Parent.Modules.VFX.AuraFlow)
+local flows: { [Model]: (number, Camera) -> () } = {}
 
 local localPlayer = Players.LocalPlayer
 local controllerMaid = Maid.new()
@@ -37,8 +40,11 @@ type AuraRuntime = {
 	Character: Model,
 	IsOwner: boolean,
 	Distant: boolean?,
+	Hidden: boolean?,
+	FlipEmitter: ParticleEmitter?,
 	Trails: { Trail },
 	Layers: { LayerRuntime },
+	Visuals: { Instance },
 	Instances: { Instance },
 	CurrentSwing: number,
 	TargetSwing: number,
@@ -52,9 +58,56 @@ local playerMaids: { [Player]: Maid.Maid } = {}
 -- Keep swing state while a streamed character's markers are arriving.
 local swinging: { [Model]: number } = {}
 
+local function isPlayerAurasHidden(): boolean
+	return localPlayer:GetAttribute("HidePlayerAuras") == true
+end
+
 local function setTrails(rt: AuraRuntime, enabled: boolean)
 	for _, trail in rt.Trails do
 		trail.Enabled = enabled
+	end
+end
+
+local function applyAuraVisibility(rt: AuraRuntime, hidden: boolean)
+	local active = not hidden and not rt.Distant
+	rt.Hidden = hidden
+	setTrails(rt, active and rt.TargetSwing == 1)
+	for _, layer in rt.Layers do
+		layer.Emitter.Enabled = active
+		if hidden then
+			layer.Emitter:Clear()
+		end
+	end
+	for _, vis in rt.Visuals do
+		if vis:IsA("ParticleEmitter") then
+			vis.Enabled = active
+			if hidden then
+				vis:Clear()
+			elseif vis == rt.FlipEmitter then
+				vis:Emit(1)
+			end
+		elseif vis:IsA("Beam") or vis:IsA("Light") then
+			vis.Enabled = active
+		end
+	end
+end
+
+local function syncCharacterBiomeTrail(character: Model, hidden: boolean)
+	local root = character:FindFirstChild("HumanoidRootPart")
+	local trail = root and root:FindFirstChild("BiomeRewardTrail")
+	if trail and trail:IsA("Trail") then
+		trail.Enabled = not hidden
+		if hidden then
+			trail:Clear()
+		end
+	end
+end
+
+local function syncAllBiomeTrails(hidden: boolean)
+	for _, plr in Players:GetPlayers() do
+		if plr.Character then
+			syncCharacterBiomeTrail(plr.Character, hidden)
+		end
 	end
 end
 
@@ -74,6 +127,7 @@ local function destroyAura(model: Model)
 		end
 	end
 	table.clear(rt.Instances)
+	table.clear(rt.Visuals)
 	table.clear(rt.Trails)
 	table.clear(rt.Layers)
 end
@@ -169,12 +223,14 @@ local function attachAuraToModel(character: Model, model: Model, isOwner: boolea
 	end
 
 	local created: { Instance } = {}
+	local visuals: { Instance } = {}
 	local layers: { LayerRuntime } = {}
+	local flipEmitter: ParticleEmitter? = nil
 	local left = model.Name == "EquippedOffhandWeaponModel" or model:GetAttribute("HandSide") == "Left"
 	local mirror = if left then -1 else 1
 	local paired = VoxelWeapons.IsDualWield(weaponId)
 	local count = if not isOwner then 4 elseif paired then 6 else 7 + math.floor(profile.Tier / 5)
-	local density = if not isOwner then 0.46 elseif paired then 0.79 else 1
+	local density = if not isOwner then 0.46 elseif paired then 1.04 else 1.36 + profile.Tier * 0.016
 	local kind = profile.Effect
 	local fire = kind == "Flame" or kind == "Phoenix" or kind == "Dragon"
 	local ice = kind == "Frost" or kind == "Blizzard" or kind == "Rime"
@@ -283,7 +339,8 @@ local function attachAuraToModel(character: Model, model: Model, isOwner: boolea
 
 	-- Place opposing plumes normal to the actual edge. The same sampling follows
 	-- the guard wings, a curved fang and the full perimeter of a ring.
-	for i = 1, count do
+	local flip = if isOwner and typeof(variant) == "string" then ArmoryFlipbook.attach(handle, variant, mirror) else nil
+	for i = 1, if flip then 0 else count do
 		local t = (i - 0.5) / count
 		local side = if i % 2 == 0 then mirror else -mirror
 		local idx = if t < 0.5 then 1 else 2
@@ -374,7 +431,22 @@ local function attachAuraToModel(character: Model, model: Model, isOwner: boolea
 
 	-- Only the owner needs the travelling star, secondary filament and dynamic light.
 	local animate: ((number, number) -> ())? = nil
-	if isOwner then
+	if flip then
+		table.insert(created, flip)
+		local emitter = flip:FindFirstChildOfClass("ParticleEmitter")
+		if emitter then
+			flipEmitter = emitter
+			table.insert(visuals, emitter)
+		end
+		local renew = os.clock() + 15.95
+		animate = function(now, _s)
+			if emitter and not isPlayerAurasHidden() and now >= renew then
+				emitter:Clear()
+				emitter:Emit(1)
+				renew = now + 15.95
+			end
+		end
+	elseif isOwner then
 		-- A smaller, faster layer breaks up the outline without obscuring the metal.
 		local socket = anchor("Socket", hiltAtt.Position)
 		local sparks = particles(socket, "Motes", tints[1], 12, 0.21)
@@ -401,6 +473,7 @@ local function attachAuraToModel(character: Model, model: Model, isOwner: boolea
 		lamp.Range = 4 + radius * 4
 		lamp.Shadows = false
 		lamp.Parent = anchor("LightSource", point(0.35))
+		table.insert(visuals, lamp)
 
 		local thread = Instance.new("Trail")
 		thread.Name = "EdgeFilament"
@@ -433,6 +506,7 @@ local function attachAuraToModel(character: Model, model: Model, isOwner: boolea
 			beam.Width1 = 0
 			beam.Segments = 1
 			beam.Parent = a
+			table.insert(visuals, beam)
 			return beam
 		end
 		local star = anchor("TravellingStar", point(0))
@@ -544,17 +618,18 @@ local function attachAuraToModel(character: Model, model: Model, isOwner: boolea
 		local runner: Attachment? = nil
 		if sig then
 			runner = anchor(sig.Name, sig.Center)
-			local glitter = particles(runner, "Motes", tints[3], 10, 0.19)
-			glitter.Lifetime = NumberRange.new(0.12, 0.24)
-			glitter.Speed = NumberRange.new(0.1, 0.34)
-			glitter.ZOffset = 0.39
+			local motes = particles(runner, "Motes", tints[3], 10, 0.19)
+			motes.Lifetime = NumberRange.new(0.12, 0.24)
+			motes.Speed = NumberRange.new(0.1, 0.34)
+			motes.ZOffset = 0.39
 		end
 		local lastFlash = -1
 		animate = function(now: number, s: number)
 			if runner and sig then
 				local q = now * sig.Speed * math.pi * 2
 				runner.Position = sig.Center
-					+ Vector3.new(sig.Radii.X * math.cos(q), sig.Radii.Y * math.sin(q), 0.13 * math.cos(2 * q)) * (1 + s * 0.2)
+					+ Vector3.new(sig.Radii.X * math.cos(q), sig.Radii.Y * math.sin(q), 0.13 * math.cos(2 * q))
+						* (1 + s * 0.2)
 			end
 			local cycle = now * profile.Speed + phase
 			local t = cycle % 1
@@ -655,15 +730,17 @@ local function attachAuraToModel(character: Model, model: Model, isOwner: boolea
 		Handle = handle,
 		Character = character,
 		IsOwner = isOwner,
+		FlipEmitter = flipEmitter,
 		Trails = trails,
 		Layers = layers,
+		Visuals = visuals,
 		Instances = created,
 		CurrentSwing = 0,
 		TargetSwing = if swingingNow then 1 else 0,
 		LastIntensity = 0,
 		SwingDecayAt = if swingingNow then untilTime else 0,
 	}
-	setTrails(rt, swingingNow)
+	applyAuraVisibility(rt, isPlayerAurasHidden())
 	rt.CleanupConn = model.AncestryChanged:Connect(function(_, parent)
 		if not parent then
 			destroyAura(model)
@@ -677,6 +754,10 @@ local function watchCharacter(player: Player, character: Model, pMaid: Maid.Maid
 	local isOwner = player == localPlayer
 	local charMaid = Maid.new()
 	pMaid:Set("Character", charMaid)
+	flows[character] = AuraFlow.bind(character, isOwner, charMaid)
+	charMaid:GiveTask(function()
+		flows[character] = nil
+	end)
 
 	local function tryAttach(child: Instance)
 		if WEAPON_MODEL_NAMES[child.Name] and child:IsA("Model") then
@@ -692,10 +773,18 @@ local function watchCharacter(player: Player, character: Model, pMaid: Maid.Maid
 	for _, child in character:GetChildren() do
 		tryAttach(child)
 	end
+	syncCharacterBiomeTrail(character, isPlayerAurasHidden())
 
 	charMaid:Connect(character.ChildAdded, tryAttach)
 	-- Streaming can deliver the grip after its model. Retry when its markers arrive.
 	charMaid:Connect(character.DescendantAdded, function(item: Instance)
+		if item.Name == "BiomeRewardTrail" and item:IsA("Trail") then
+			if isPlayerAurasHidden() then
+				item.Enabled = false
+				item:Clear()
+			end
+			return
+		end
 		if item.Name == "Handle" and item.Parent and item.Parent.Parent == character then
 			tryAttach(item.Parent)
 			return
@@ -738,6 +827,9 @@ local function watchPlayer(player: Player)
 		watchCharacter(player, char, pMaid)
 	end)
 	pMaid:Connect(player.CharacterRemoving, function(char: Model)
+		if flows[char] then
+			pMaid:Set("Character", nil)
+		end
 		swinging[char] = nil
 		for _, child in char:GetChildren() do
 			if WEAPON_MODEL_NAMES[child.Name] and child:IsA("Model") then
@@ -758,7 +850,7 @@ function WeaponAuraController:SetSwinging(character: Model?, isSwinging: boolean
 	swinging[character] = if isSwinging then endsAt else nil
 	for _, rt in pairs(activeAuras) do
 		if rt.Character == character then
-			if isSwinging and rt.TargetSwing == 0 and rt.IsOwner then
+			if isSwinging and rt.TargetSwing == 0 and rt.IsOwner and not rt.Hidden then
 				for _, layer in rt.Layers do
 					if layer.Emitter.Name == "Motes" then
 						layer.Emitter:Emit(3)
@@ -767,7 +859,7 @@ function WeaponAuraController:SetSwinging(character: Model?, isSwinging: boolean
 			end
 			rt.TargetSwing = if isSwinging then 1 else 0
 			rt.SwingDecayAt = if isSwinging then endsAt else 0
-			setTrails(rt, isSwinging and not rt.Distant)
+			setTrails(rt, isSwinging and not rt.Distant and not rt.Hidden)
 		end
 	end
 end
@@ -799,11 +891,24 @@ function WeaponAuraController:Init()
 			pMaid:DoCleaning()
 		end
 	end)
+	controllerMaid:Connect(localPlayer:GetAttributeChangedSignal("HidePlayerAuras"), function()
+		local hidden = isPlayerAurasHidden()
+		for _, rt in pairs(activeAuras) do
+			applyAuraVisibility(rt, hidden)
+		end
+		syncAllBiomeTrails(hidden)
+	end)
 end
 
 function WeaponAuraController:Start()
 	local elapsed = 0
 	controllerMaid:Connect(RunService.Heartbeat, function(step: number)
+		local camera = workspace.CurrentCamera
+		if camera then
+			for _, update in flows do
+				update(step, camera)
+			end
+		end
 		elapsed += step
 		if elapsed < 1 / 40 then
 			return
@@ -811,6 +916,7 @@ function WeaponAuraController:Start()
 		local dt = elapsed
 		elapsed = 0
 		local now = os.clock()
+		local hidden = isPlayerAurasHidden()
 		for model, rt in pairs(activeAuras) do
 			if not model.Parent or not rt.Handle.Parent then
 				destroyAura(model)
@@ -827,14 +933,11 @@ function WeaponAuraController:Start()
 			local distant = not rt.IsOwner
 				and cam ~= nil
 				and (rt.Handle.Position - cam.CFrame.Position).Magnitude > WeaponAuras.RemoteAuraDistance
-			if rt.Distant ~= distant then
+			if rt.Distant ~= distant or rt.Hidden ~= hidden then
 				rt.Distant = distant
-				setTrails(rt, not distant and rt.TargetSwing == 1)
-				for _, layer in rt.Layers do
-					layer.Emitter.Enabled = not distant
-				end
+				applyAuraVisibility(rt, hidden)
 			end
-			if distant then
+			if distant or hidden then
 				continue
 			end
 			local lerpRate = if rt.TargetSwing > rt.CurrentSwing

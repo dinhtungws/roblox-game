@@ -1,0 +1,68 @@
+1
+00:00:00,000 --> 00:00:02,500
+How far can one slash take you?
+
+2
+00:00:02,500 --> 00:00:05,000
+Your coach is cheering you on!
+
+3
+00:00:05,000 --> 00:00:07,500
+Train to extend your reach.
+
+4
+00:00:07,500 --> 00:00:10,500
+Visit the blacksmith.
+
+5
+00:00:10,500 --> 00:00:14,500
+Choose from 15 weapons.
+
+6
+00:00:14,500 --> 00:00:18,500
+Each weapon has its own aura.
+
+7
+00:00:18,500 --> 00:00:20,500
+Which one would you wield?
+
+8
+00:00:20,500 --> 00:00:23,300
+Pick your target.
+
+9
+00:00:23,300 --> 00:00:26,600
+Roll the dice to boost your luck.
+
+10
+00:00:26,600 --> 00:00:28,800
+Time to strike!
+
+11
+00:00:28,800 --> 00:00:31,800
+What will hatch?
+
+12
+00:00:31,800 --> 00:00:34,000
+You caught a Fungal Spore!
+
+13
+00:00:34,000 --> 00:00:37,200
+How big can your egg get?
+
+14
+00:00:37,200 --> 00:00:41,000
+Can you reach Titanic?
+
+15
+00:00:41,000 --> 00:00:44,500
+Sell your monsters at the market.
+
+16
+00:00:44,500 --> 00:00:48,000
+Ready for another hunt?
+
+17
+00:00:48,000 --> 00:00:51,800
+Play now on Roblox.
+

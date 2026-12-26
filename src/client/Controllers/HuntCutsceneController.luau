@@ -6,9 +6,39 @@
 local DIRECT_FLIGHT_SPEED = 135 -- Studs/sec along direct spline to furthest unlocked biome
 local CAMERA_OFFSET = Vector3.new(0, 26, 30) -- High downward angle behind & above summoned land platform
 local SLASH_ANIM_ID = "" -- Paste rbxassetid://... (markers "Hit", "Kill"); "" uses Motor6D/AnimationConstraint fallback
-local HIT_STOP_TIME = 0.08 -- Seconds of slow-mo freeze on "Hit" marker
+
 local LAND_DURATION = 0.22
-local huntSwingIndex = 0
+local SLASH_FRONT_BIAS = 0.58
+local SLASH_CLEARANCE = 1.9
+
+-- Project each visible oriented box onto the approach axis. Ignore high horns and
+-- off-axis tails so the blade still reaches the near surface of the body.
+local function slashSurface(model: Model?, center: Vector3, approach: Vector3, ground: number): Vector3
+	local side = approach:Cross(Vector3.yAxis)
+	local depth = 0
+	if model then
+		for _, part in model:GetDescendants() do
+			if not part:IsA("BasePart") or part.Transparency >= 0.95 then
+				continue
+			end
+			local cf, half = part.CFrame, part.Size * 0.5
+			local function extent(axis: Vector3): number
+				local d = cf:VectorToObjectSpace(axis)
+				return math.abs(d.X) * half.X + math.abs(d.Y) * half.Y + math.abs(d.Z) * half.Z
+			end
+			local delta = part.Position - center
+			local height = extent(Vector3.yAxis)
+			if
+				part.Position.Y - height <= ground + 6
+				and part.Position.Y + height >= ground + 0.5
+				and math.abs(delta:Dot(side)) <= extent(side) + SLASH_CLEARANCE
+			then
+				depth = math.max(depth, delta:Dot(approach) + extent(approach))
+			end
+		end
+	end
+	return Vector3.new(center.X, math.clamp(center.Y, ground + 1.6, ground + 3.5), center.Z) + approach * depth
+end
 local BIOME_WAYPOINTS_FOLDER = workspace:WaitForChild("BiomeWaypoints")
 local SHOW_REWARD_REVEAL = true -- Toggle Egg Hatch Cutscene reveal
 
@@ -18,7 +48,6 @@ local SHOW_REWARD_REVEAL = true -- Toggle Egg Hatch Cutscene reveal
 --   Always restores camera, character movement, HUD, and server reservation on death/leave/skip!
 -- =============================================================================
 
-local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -29,6 +58,7 @@ local Workspace = game:GetService("Workspace")
 local Config = ReplicatedStorage:WaitForChild("Config")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local RemotesRegistry = require(ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("Registry"))
+local ShopConfig = require(Config:WaitForChild("RobuxShop"))
 local BiomesConfig = require(Config:WaitForChild("Biomes"))
 local CutsceneTimings = require(Config:WaitForChild("CutsceneTimings"))
 local RaritiesConfig = require(Config:WaitForChild("Rarities"))
@@ -49,10 +79,11 @@ local savedHUD = true
 local EggHatchCutscene = require(script.Parent.Parent:WaitForChild("Modules"):WaitForChild("EggHatchCutscene"))
 local BlizzardShatterCutscene =
 	require(script.Parent.Parent:WaitForChild("Modules"):WaitForChild("BlizzardShatterCutscene"))
+local MysteryCutscene = require(script.Parent.Parent:WaitForChild("Modules"):WaitForChild("MysteryCutscene"))
 local StateController = require(script.Parent:WaitForChild("StateController"))
 local CharacterAnimationController = require(script.Parent:WaitForChild("CharacterAnimationController"))
 local AudioController = require(script.Parent:WaitForChild("AudioController"))
-local AnimalAnimatorController = require(script.Parent:WaitForChild("AnimalAnimatorController"))
+local MonsterAnimatorController = require(script.Parent:WaitForChild("MonsterAnimatorController"))
 local VFXController = require(script.Parent:WaitForChild("VFXController"))
 local TrainingController = require(script.Parent:WaitForChild("TrainingController"))
 
@@ -72,7 +103,6 @@ local activeSessionId: string? = nil
 local activeEnterPayload: Types.EnterHuntPayload? = nil
 local activePlatform: Model? = nil
 local activeBiomeOrder = 1
-local useLuckySelected = false
 local waitingServerApproval = false
 local skipTourRequested = false
 local skipRevealRequested = false
@@ -125,8 +155,15 @@ local luckyToggleLbl: TextLabel? = nil
 local snowFadeOverlay: Frame? = nil
 local snowFlakes: { Frame } = {}
 local altHoldDir = 0
+local shiftLocked = false
+local function releaseFlightLock()
+	cutsceneMaid:Set("FlightLock", nil)
+end
 
 local function setState(nextState: CutsceneState)
+	if nextState ~= "Selecting" then
+		releaseFlightLock()
+	end
 	state = nextState
 	localPlayer:SetAttribute("HuntState", nextState)
 end
@@ -183,15 +220,15 @@ local function showBiomeBanner(biome: BiomesConfig.BiomeConfig, playerRange: num
 	end)
 end
 
-local function isAnimalLockedForPlayer(animalModel: Model, playerRange: number): boolean
-	local biomeId = animalModel:GetAttribute("BiomeId") :: string?
+local function isMonsterLockedForPlayer(monsterModel: Model, playerRange: number): boolean
+	local biomeId = monsterModel:GetAttribute("BiomeId") :: string?
 	local biomeCfg = if biomeId then BiomesConfig.Get(biomeId) else nil
 	if biomeCfg and playerRange < biomeCfg.UnlockRange then
 		return true
 	end
-	local primary = animalModel.PrimaryPart
-	local animalZ = if primary then primary.Position.Z else animalModel:GetPivot().Position.Z
-	return animalZ < BiomesConfig.GetMinAllowedZ(playerRange) - 2
+	local primary = monsterModel.PrimaryPart
+	local monsterZ = if primary then primary.Position.Z else monsterModel:GetPivot().Position.Z
+	return monsterZ < BiomesConfig.GetMinAllowedZ(playerRange) - 2
 end
 
 local function setLockedCursorVisible(visible: boolean, screenPos: Vector2?)
@@ -203,7 +240,7 @@ local function setLockedCursorVisible(visible: boolean, screenPos: Vector2?)
 	end
 	if lockedCursorActive ~= visible then
 		lockedCursorActive = visible
-		UserInputService.MouseIconEnabled = not visible
+		UserInputService.MouseIconEnabled = not (visible or shiftLocked)
 	end
 end
 
@@ -248,55 +285,57 @@ local function updateHoverLabelPosition()
 		return
 	end
 	local t = math.clamp((os.clock() - hoverLabelStartedAt) / 0.15, 0, 1)
-	local liftPx = 10 * (1 - (1 - t) * (1 - t))
+	local liftPx = 13 + 10 * (1 - (1 - t) * (1 - t))
 	lbl.Position = UDim2.new(vp.X / vpSize.X, 0, vp.Y / vpSize.Y, -liftPx)
 end
 
-local function applyHoverDecor(animalModel: Model, playerRange: number, screenPos: Vector2?)
-	-- Animals in not-yet-open areas cannot be highlighted or labeled: show locked cursor only!
-	if isAnimalLockedForPlayer(animalModel, playerRange) then
+local function applyHoverDecor(monsterModel: Model, playerRange: number, screenPos: Vector2?)
+	-- Monsters in not-yet-open areas cannot be highlighted or labeled: show locked cursor only!
+	if isMonsterLockedForPlayer(monsterModel, playerRange) then
 		clearHoverDecor()
 		setLockedCursorVisible(true, screenPos)
 		return
 	end
 	setLockedCursorVisible(false, nil)
 
-	if hoverTargetModel == animalModel then
+	if hoverTargetModel == monsterModel then
 		updateHoverLabelPosition()
 		return
 	end
 	clearHoverDecor()
-	hoverTargetModel = animalModel
-	AnimalAnimatorController:TriggerPanic(animalModel, 0.78)
+	hoverTargetModel = monsterModel
+	MonsterAnimatorController:TriggerPanic(monsterModel, 0.78)
 
-	local speciesName = (animalModel:GetAttribute("SpeciesName") :: string?) or "Wild Animal"
-	local rarityId = ((animalModel:GetAttribute("Rarity") :: string?) or "Common") :: RaritiesConfig.RarityId
-	local reservedBy = (animalModel:GetAttribute("ReservedByUserId") :: number?) or 0
+	local speciesName = (monsterModel:GetAttribute("SpeciesName") :: string?) or "Wild Monster"
+	local rarityId = ((monsterModel:GetAttribute("Rarity") :: string?) or "Common") :: RaritiesConfig.RarityId
+	local reservedBy = (monsterModel:GetAttribute("ReservedByUserId") :: number?) or 0
 
 	local rarity = RaritiesConfig.Get(rarityId)
 	local taken = reservedBy ~= 0 and reservedBy ~= localPlayer.UserId
 	local accentColor = if taken then UITheme.Colors.RedLight else rarity.PrimaryColor
 
 	-- Temporarily mute the default black cartoon outline so the rarity hover outline renders deterministically
-	local existingOutline = animalModel:FindFirstChild("CartoonOutline")
+	local existingOutline = monsterModel:FindFirstChild("CartoonOutline")
 	if existingOutline and existingOutline:IsA("Highlight") and existingOutline.Enabled then
 		existingOutline.Enabled = false
 		hoverDisabledOutline = existingOutline
 	end
 
-	-- Clean outline-only Highlight (nothing covers or obscures the animal)
+	-- Clean outline-only Highlight (nothing covers or obscures the monster)
 	local hl = Instance.new("Highlight")
 	hl.Name = "HuntHoverHighlight"
-	hl.Adornee = animalModel
+	hl.Adornee = monsterModel
 	hl.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
 	hl.FillTransparency = 1
 	hl.OutlineColor = accentColor
 	hl.OutlineTransparency = 0
-	hl.Parent = animalModel
+	hl.Parent = monsterModel
 	hoverHighlight = hl
 
-	local _, ext = animalModel:GetBoundingBox()
-	hoverLabelBaseY = ext.Y * 0.5 + 2.1
+	local tag = monsterModel:FindFirstChild("HuntRarity")
+	hoverLabelBaseY = if tag and tag:IsA("BillboardGui")
+		then tag.StudsOffsetWorldSpace.Y
+		else monsterModel:GetExtentsSize().Y * 0.5 + 2.1
 	hoverLabelStartedAt = os.clock()
 
 	if hoverLabel and hoverLabelStroke then
@@ -799,74 +838,65 @@ local function syncSlidingEdgeWall(playerRange: number, animateSlide: boolean)
 	end
 end
 
-local function syncDoorwayStates(playerRange: number)
-	local inactiveColor = Color3.fromRGB(40, 44, 58)
-	for _, inst in CollectionService:GetTagged("BiomeDoorway") do
-		if inst:IsA("Model") then
-			local bId = inst:GetAttribute("BiomeId")
-			local dIdx = inst:GetAttribute("DoorIndex")
-			if typeof(bId) == "string" and typeof(dIdx) == "number" then
-				local biome = BiomesConfig.Get(bId)
-				local door = biome and biome.Doors[dIdx]
-				if biome and door then
-					local isActive = BiomesConfig.IsDoorActive(biome, door, playerRange)
-					inst:SetAttribute("IsActive", isActive)
-					for _, desc in inst:GetDescendants() do
-						if desc:IsA("BasePart") and string.sub(desc.Name, 1, 9) == "DoorGlow_" then
-							desc.Color = if isActive then biome.AccentColor else inactiveColor
-							desc.Material = if isActive then Enum.Material.Neon else Enum.Material.SmoothPlastic
-						elseif desc:IsA("PointLight") and desc.Name == "DoorGlowLight" then
-							desc.Enabled = isActive
-						end
-					end
-				end
-			end
-		end
-	end
-end
-
-local DIM_TINT_COLOR = Color3.fromRGB(22, 26, 40)
-
-local function updateAnimalOutlineForLock(animalModel: Instance, playerRange: number)
-	if not animalModel:IsA("Model") then
+local function syncRarityTag(model: Model, unlocked: boolean)
+	local visible = unlocked and (state == "Idle" or state == "Flying" or state == "Selecting")
+	local existing = model:FindFirstChild("HuntRarity")
+	if existing and existing:IsA("BillboardGui") then
+		existing.Enabled = visible
 		return
 	end
-	local isLocked = isAnimalLockedForPlayer(animalModel, playerRange)
-	local outline = animalModel:FindFirstChild("CartoonOutline")
+	local root = model.PrimaryPart
+	if not visible or not root then
+		return
+	end
+
+	local rarity = RaritiesConfig.Get(model:GetAttribute("Rarity") :: RaritiesConfig.RarityId)
+	local bounds, size = model:GetBoundingBox()
+	local tag = Instance.new("BillboardGui")
+	tag.Name = "HuntRarity"
+	tag.Adornee = root
+	tag.StudsOffsetWorldSpace = Vector3.new(0, bounds.Position.Y - root.Position.Y + size.Y * 0.5 + 2.1, 0)
+	tag.Size = UDim2.fromOffset(120, 20)
+	tag.MaxDistance = 360
+	tag.AlwaysOnTop = true
+
+	local label = Instance.new("TextLabel")
+	label.Size = UDim2.fromScale(1, 1)
+	label.BackgroundTransparency = 1
+	label.Font = UITheme.FontBold
+	label.TextSize = 15
+	label.Text = rarity.DisplayName
+	label.TextColor3 = rarity.PrimaryColor
+	local stroke = Instance.new("UIStroke")
+	stroke.Color = Color3.fromRGB(22, 26, 40)
+	stroke.Thickness = 2
+	stroke.Parent = label
+	label.Parent = tag
+	-- MonsterAnimatorController removes billboards when returning a model to the pool.
+	tag.Parent = model
+end
+
+local function updateMonsterOutlineForLock(monsterModel: Instance, playerRange: number)
+	if not monsterModel:IsA("Model") then
+		return
+	end
+	local isLocked = isMonsterLockedForPlayer(monsterModel, playerRange)
+	syncRarityTag(monsterModel, not isLocked)
+	local outline = monsterModel:FindFirstChild("CartoonOutline")
 	if outline and outline:IsA("Highlight") then
-		if hoverTargetModel ~= animalModel then
+		if hoverTargetModel ~= monsterModel then
 			outline.Enabled = not isLocked
 		end
 	end
-
-	-- Dim parts directly (zero Highlight budget!) when inside a locked area; restore cleanly when opened
-	local prevLocked = animalModel:GetAttribute("IsLockedVisual") == true
-	if prevLocked ~= isLocked then
-		animalModel:SetAttribute("IsLockedVisual", isLocked)
-		for _, desc in animalModel:GetDescendants() do
-			if desc:IsA("BasePart") and desc.Name ~= "RootPart" then
-				local origCol = desc:GetAttribute("_OrigColor")
-				if typeof(origCol) ~= "Color3" then
-					origCol = desc.Color
-					desc:SetAttribute("_OrigColor", origCol)
-				end
-				if isLocked then
-					desc.Color = (origCol :: Color3):Lerp(DIM_TINT_COLOR, 0.62)
-				else
-					desc.Color = origCol :: Color3
-				end
-			end
-		end
-	end
 end
 
-local function syncLockedAnimalOutlines(playerRange: number)
-	local folder = Workspace:FindFirstChild("ActiveAnimals")
+local function syncLockedMonsterOutlines(playerRange: number)
+	local folder = Workspace:FindFirstChild("ActiveMonsters")
 	if not folder then
 		return
 	end
 	for _, child in folder:GetChildren() do
-		updateAnimalOutlineForLock(child, playerRange)
+		updateMonsterOutlineForLock(child, playerRange)
 	end
 end
 
@@ -892,8 +922,7 @@ local function syncLockedBiomeWalls(playerRange: number, animateUnlock: boolean)
 		end
 	end
 	syncSlidingEdgeWall(playerRange, animateUnlock)
-	syncDoorwayStates(playerRange)
-	syncLockedAnimalOutlines(playerRange)
+	syncLockedMonsterOutlines(playerRange)
 end
 
 local function updateSelectBiomeBanner()
@@ -912,11 +941,12 @@ local function updateSelectBiomeBanner()
 
 	local data = StateController:GetData()
 	local charges = if data then data.LuckyHunts.Charges else 0
-	if charges <= 0 then
-		useLuckySelected = false
-	end
 	if luckyToggleLbl then
-		luckyToggleLbl.Text = if useLuckySelected then `LUCKY HUNT: ON ({charges})` else `LUCKY HUNT: OFF ({charges})`
+		local offer = ShopConfig.NextLucky(if data then data.LuckyHunts.Purchases else nil)
+		luckyToggleLbl.Text = if charges <= 0 and offer.Id > 0
+			then "LUCKY HUNT • DETAILS"
+			elseif StateController:IsLuckySelected() then `LUCKY HUNT: ON ({charges})`
+			else `LUCKY HUNT: OFF ({charges})`
 	end
 end
 
@@ -940,6 +970,12 @@ function HuntCutsceneController:CleanupAndRestore(notifyServerAbort: boolean, te
 
 	if EggHatchCutscene.IsPlaying() then
 		EggHatchCutscene.Abort()
+	end
+	if BlizzardShatterCutscene.IsPlaying() then
+		BlizzardShatterCutscene.Abort()
+	end
+	if MysteryCutscene.IsPlaying() then
+		MysteryCutscene.Abort()
 	end
 	clearHoverDecor()
 	cutsceneMaid:DoCleaning()
@@ -1085,7 +1121,7 @@ local function runOutro(token: number, notifyAbort: boolean, alreadyFadedToDark:
 	local fadeRef = snowFadeOverlay
 	HuntCutsceneController:CleanupAndRestore(notifyAbort, true)
 
-	-- Smoothly fade back into the bright lobby where the new animal awaits on your plot/backpack!
+	-- Smoothly fade back into the bright lobby where the new monster awaits on your plot/backpack!
 	if fadeRef then
 		fadeRef.Visible = true
 		fadeRef.BackgroundTransparency = 0
@@ -1113,6 +1149,8 @@ end
 -- =============================================================================
 -- STEPS 9-12: JUMP DOWN (PARABOLA BEZIER) -> MELEE SLASH ("Hit" & "Kill" MARKERS)
 -- =============================================================================
+local HuntStage = require(script.Parent.Parent.Modules.HuntStage)
+local SecretDuel = require(script.Parent.Parent.Modules.SecretDuel)
 local function runJumpDownAndSlash(token: number, result: Types.HuntResultPayload)
 	if not isTokenAlive(token) then
 		return
@@ -1155,9 +1193,10 @@ local function runJumpDownAndSlash(token: number, result: Types.HuntResultPayloa
 	if diceOptions then
 		diceOptions.Visible = false
 	end
-	local rush = DiceRush.begin(assert(cutsceneGui, "Missing hunt UI"), result, cutsceneMaid)
+	local rush =
+		DiceRush.begin(assert(cutsceneGui, "Missing hunt UI"), result, cutsceneMaid, AudioController, NumberFormat)
 	skipRevealRequested = rush.auto
-	local JUMP_DURATION = 0.69 * rush.scale
+	local dive = CutsceneTimings.DIVE
 	local ESTABLISH_DURATION = 0.17 * rush.scale
 	local killCommitted = false
 	local function ensureKillCommitted()
@@ -1170,27 +1209,11 @@ local function runJumpDownAndSlash(token: number, result: Types.HuntResultPayloa
 		})
 	end
 
-	-- Locate live animal model in Workspace.ActiveAnimals
-	local targetModel: Model? = nil
-	local activeFolder = Workspace:FindFirstChild("ActiveAnimals")
-	if activeFolder then
-		for _, child in activeFolder:GetChildren() do
-			if child:IsA("Model") and child:GetAttribute("AnimalInstanceId") == result.AnimalInstanceId then
-				targetModel = child
-				break
-			end
-		end
-	end
-
+	local swCfg = WeaponsConfig.GetOrDefault(result.WeaponId)
+	local targetModel = HuntStage.prepare(char, result, swCfg, cutsceneMaid)
 	local targetPos = if targetModel and targetModel.PrimaryPart
 		then targetModel.PrimaryPart.Position
 		else result.TargetPosition
-	rush.play(cam, targetPos, BiomesConfig, AudioController, NumberFormat, function()
-		return skipRevealRequested or not isTokenAlive(token)
-	end)
-	if not isTokenAlive(token) then
-		return
-	end
 	local startPos = root.Position
 
 	-- Stage the lunge at the reach of the equipped blade.
@@ -1198,17 +1221,17 @@ local function runJumpDownAndSlash(token: number, result: Types.HuntResultPayloa
 	local horiz = Vector3.new(startPos.X - targetPos.X, 0, startPos.Z - targetPos.Z)
 	local approachDir = if horiz.Magnitude > 0.1 then horiz.Unit else Vector3.new(0, 0, 1)
 	local groundY = if biome then biome.CenterPosition.Y else (targetPos.Y - 2)
-	local swCfg = WeaponsConfig.GetOrDefault(result.WeaponId)
 	local shot = WeaponMotion.Get(swCfg.Id)
 	local equipped = char:FindFirstChild("EquippedWeaponModel")
 	local tip = equipped and equipped:FindFirstChild("TipAttachment", true)
 	local reach = if tip and tip:IsA("Attachment") then tip.Position.Y else 4
 	local separation = math.clamp(reach + (if shot.Action == "Thrust" then 1.45 else 0.95), 3.6, 6.7)
-	local landPos = Vector3.new(targetPos.X, groundY + 3.0, targetPos.Z) + approachDir * separation
+	local contact = slashSurface(targetModel, targetPos, approachDir, groundY)
+	local landPos = Vector3.new(contact.X, groundY + 3, contact.Z) + approachDir * separation
 	local closeSide = approachDir:Cross(Vector3.yAxis).Unit
 	local apexPos = Spline.BuildJumpApex(startPos, landPos, 11 + shot.Opening.Y * 0.55)
 
-	-- Step 9a: Brief dramatic wide establishing shot from platform looking down at animal (0.35s)
+	-- Step 9a: Brief dramatic wide establishing shot from platform looking down at monster (0.35s)
 	local wideCamPos = startPos + approachDir * 12 + closeSide * shot.Opening.X + Vector3.yAxis * (6 + shot.Opening.Y)
 	local wideStart = cam.CFrame
 	local wideGoal = CFrame.lookAt(wideCamPos, targetPos)
@@ -1233,20 +1256,34 @@ local function runJumpDownAndSlash(token: number, result: Types.HuntResultPayloa
 	if not skipRevealRequested then
 		AudioController:Play2D("WindWhoosh")
 		VFXController:SetWeaponTrailEnabled(char, true)
-		VFXController:LaunchBlade(startPos, targetPos, swCfg, JUMP_DURATION * 0.82)
-		local fallAnim = ProceduralAnim.HoldPose(char, ProceduralAnim.POSE_FALL, 0.15)
+		local track = if rush.duration > 0 then CutsceneTimings.DiveTrack(rush.scale, rush.duration) else nil
+		local t = 0
+		local fallAnim = ProceduralAnim.Dive(char, function()
+			return t
+		end, rush.scale)
 		cutsceneMaid:GiveTask(function()
 			fallAnim:Stop()
 		end)
 
+		local finishAt = if track then track.finish else dive.Duration * rush.scale
+		local resumeAt = if track then track.resume else finishAt * dive.RollCue
+		local launched = false
 		local elapsed = 0
-		while elapsed < JUMP_DURATION and not skipRevealRequested and isTokenAlive(token) do
+		while elapsed < finishAt and not skipRevealRequested and isTokenAlive(token) do
 			local dt = RunService.RenderStepped:Wait()
-			if not isTokenAlive(token) then
+			if not isTokenAlive(token) or skipRevealRequested then
 				break
 			end
-			elapsed += dt
-			local t = math.clamp(elapsed / JUMP_DURATION, 0, 1)
+			elapsed = math.min(finishAt, elapsed + dt)
+			t = if track then track.sample(elapsed) else elapsed / finishAt
+			if track and elapsed >= track.roll then
+				rush.update(elapsed - track.roll)
+			end
+			if elapsed >= resumeAt and not launched then
+				launched = true
+				AudioController:Play2D("WindWhoosh", 1.17, 0.48)
+				VFXController:LaunchBlade(root.Position, contact, swCfg, finishAt - resumeAt)
+			end
 			local easedT = t * t * (3 - 2 * t) * 0.25 + t * 0.75 -- Snappy gravity acceleration
 			local pos = Spline.QuadBezier(startPos, apexPos, landPos, easedT)
 			-- Keep heading stable when dropping almost vertically onto the target.
@@ -1255,10 +1292,17 @@ local function runJumpDownAndSlash(token: number, result: Types.HuntResultPayloa
 
 			-- Follow camera sweeps dynamically alongside the diving hero
 			local sideOffset = closeSide * (shot.Opening.X + math.sin(t * math.pi) * shot.Roll * 0.4)
-			local followFocus = pos:Lerp(targetPos, 0.45)
+			local slow, rollProgress = 0, 0
+			if track then
+				slow = math.clamp((elapsed - track.brake) / (track.roll - track.brake), 0, 1)
+					* math.clamp((finishAt - elapsed) / (finishAt - resumeAt), 0, 1)
+				rollProgress = math.clamp((elapsed - track.roll) / rush.duration, 0, 1)
+			end
+			local followFocus = pos:Lerp(contact, 0.45 * (1 - slow)) - Vector3.yAxis * (slow * 1.5)
+			sideOffset += closeSide * slow * (2 + dive.Orbit * rollProgress)
 			local desiredCam = CFrame.lookAt(
 				pos
-					+ approachDir * (11 + (shot.Opening.Z - 11) * easedT)
+					+ approachDir * (11 + (math.max(shot.Opening.Z, 3) - 11) * easedT)
 					+ sideOffset
 					+ Vector3.yAxis * (6 + (shot.Opening.Y - 6) * easedT),
 				followFocus
@@ -1268,18 +1312,21 @@ local function runJumpDownAndSlash(token: number, result: Types.HuntResultPayloa
 			end
 			cam.CFrame = cam.CFrame:Lerp(desiredCam, 1 - math.exp(-dt * 10))
 			cam.Focus = CFrame.new(followFocus)
-			cam.FieldOfView = 70 + math.sin(t * math.pi) * 10
+			cam.FieldOfView = 70 + math.sin(t * math.pi) * 10 - slow * 16
 		end
 		fallAnim:Stop()
 		VFXController:SetWeaponTrailEnabled(char, false)
+		if skipRevealRequested then
+			rush.close()
+		end
 	end
 	if not isTokenAlive(token) then
 		return
 	end
 
 	-- Superhero landing impact: crouch pose + dust/rock burst + landing shake!
-	local faceAnimalCF = CFrame.lookAt(landPos, Vector3.new(targetPos.X, landPos.Y, targetPos.Z))
-	root.CFrame = faceAnimalCF
+	local faceMonsterCF = CFrame.lookAt(landPos, Vector3.new(targetPos.X, landPos.Y, targetPos.Z))
+	root.CFrame = faceMonsterCF
 	if not skipRevealRequested then
 		local landPose = ProceduralAnim.HoldPose(char, ProceduralAnim.POSE_HERO_LAND, 0.08)
 		AudioController:Play2D("HeroLand")
@@ -1294,185 +1341,234 @@ local function runJumpDownAndSlash(token: number, result: Types.HuntResultPayloa
 		return
 	end
 
-	-- Step 11: Close-up Melee Weapon Slash with Tweened Slow-Mo on Hit Frame + Camera Push-In!
-	setState("Slash")
-	local slashCfg = CutsceneTimings.SLASH_SLOW
-	local midPoint = landPos:Lerp(targetPos, 0.5)
-	local impactFocus = targetPos + Vector3.new(0, 1.0, 0)
-	local function shotPosition(offset: Vector3): Vector3
-		return midPoint + closeSide * offset.X + Vector3.yAxis * offset.Y + approachDir * offset.Z
-	end
-	local bladeMid = equipped and equipped:FindFirstChild("BladeMidAttachment", true)
-	local shotElapsed = 0
-	local duration = shot.Duration * math.max(0.6, rush.scale)
-	local drawStarted = false
-	local drawAt = duration * (WeaponMotion.HuntHit - shot.Hunt.Draw)
-	local heavy = shot.Action == "Crush" or shot.Action == "Chop"
-
-	local slashTimeScale = Instance.new("NumberValue")
-	slashTimeScale.Name = "SlashTimeScale"
-	slashTimeScale.Value = 1.0
-	cutsceneMaid:GiveTask(slashTimeScale)
-
-	local slashPushAlpha = Instance.new("NumberValue")
-	slashPushAlpha.Name = "SlashPushAlpha"
-	slashPushAlpha.Value = 0.0
-	cutsceneMaid:GiveTask(slashPushAlpha)
-
-	local animControl: { SetSpeed: (number) -> () } = { SetSpeed = function() end }
-
-	local slashCamConn = RunService.RenderStepped:Connect(function(dt: number)
-		if cam.CameraType ~= Enum.CameraType.Scriptable then
-			cam.CameraType = Enum.CameraType.Scriptable
+	if not result.IsMystery and HuntStage.shouldDuel(result) and not skipRevealRequested then
+		rush.close()
+		setState("Slash")
+		SecretDuel.play({
+			gui = assert(cutsceneGui, "Missing hunt UI"),
+			char = char,
+			root = root,
+			enemy = targetModel,
+			camera = cam,
+			weapon = swCfg,
+			target = targetPos,
+			contact = contact,
+			land = landPos,
+			axis = approachDir,
+			side = closeSide,
+			maid = cutsceneMaid,
+			audio = AudioController,
+			fx = VFXController,
+			monsters = MonsterAnimatorController,
+			alive = function()
+				return isTokenAlive(token) and not skipRevealRequested
+			end,
+		})
+	else
+		-- Step 11: Close-up Melee Weapon Slash with Tweened Slow-Mo on Hit Frame + Camera Push-In!
+		setState("Slash")
+		local slashCfg = CutsceneTimings.SLASH_SLOW
+		local midPoint = landPos:Lerp(contact, 0.42)
+		local impactFocus = contact + Vector3.new(0, 1.0, 0)
+		local function shotPosition(offset: Vector3): Vector3
+			return midPoint
+				+ closeSide * offset.X
+				+ Vector3.yAxis * offset.Y
+				+ approachDir * math.max(offset.Z, math.abs(offset.X) * SLASH_FRONT_BIAS + separation * 0.58)
 		end
-		local push = math.clamp(slashPushAlpha.Value, 0, 1)
-		shotElapsed += dt * slashTimeScale.Value
-		if not drawStarted and shotElapsed >= drawAt and not skipRevealRequested then
-			drawStarted = true
-			VFXController:SetWeaponTrailEnabled(char, true)
-			AudioController:PlayBlade(swCfg.Id, "Draw")
-		end
-		local progress = math.clamp(shotElapsed / (duration * WeaponMotion.HuntRelease), 0, 1)
-		local orbit = progress * progress * (3 - 2 * progress)
-		local offset = shot.Opening:Lerp(shot.Impact, orbit)
-		local arc = math.sin(math.pi * orbit)
-		local goalPos = shotPosition(offset) + Vector3.yAxis * (shot.Curve * arc)
-		-- Bow out around wide sweeps. Long thrusts stay on the shaft's axis.
-		goalPos += closeSide * math.sign(offset.X) * arc * (shot.Span / 180) ^ 2 * 1.6
-		local lift = if heavy then 1.25 else 0.6
-		-- Frame the bevel at the apex of the draw, then hand the focus to the hit.
-		-- Sample only before contact to keep the camera off the fast moving tip.
-		local focus = midPoint + Vector3.yAxis * lift
-		local draw = math.min(shotElapsed / drawAt, 1)
-		local rack = math.sin(math.pi * draw * 0.66)
-			* math.clamp((duration * WeaponMotion.HuntHit - shotElapsed) / (duration * shot.Hunt.Draw), 0, 1)
-		if bladeMid and bladeMid:IsA("Attachment") and bladeMid.Parent and rack > 0 then
-			local delta = bladeMid.WorldPosition - focus
-			focus += delta * math.min(0.56, 1.9 / math.max(0.01, delta.Magnitude)) * rack
-		end
-		local goalLook = focus:Lerp(impactFocus, push * 0.68)
-		local view = goalPos - goalLook
-		local aspect = cam.ViewportSize.X / math.max(cam.ViewportSize.Y, 1)
-		local minimum = math.max(5.5, (separation + 1.6) / math.max(aspect, 0.55))
-		goalPos = goalLook + view.Unit * math.max(minimum, view.Magnitude - slashCfg.PushInDistance * push - rack * 1.3)
-		local goalCF = CFrame.lookAt(goalPos, goalLook)
-			* CFrame.Angles(0, 0, math.rad(shot.Roll) * math.sin(progress * math.pi))
-		local goalFOV = slashCfg.BaseFOV + (slashCfg.PushInFOV - slashCfg.BaseFOV) * push - rack * 5
+		local bladeMid = equipped and equipped:FindFirstChild("BladeMidAttachment", true)
+		local shotElapsed = 0
+		local duration = shot.Duration * math.max(0.6, rush.scale)
+		local drawStarted = false
+		local drawAt = duration * (WeaponMotion.HuntHit - shot.Hunt.Draw)
+		local heavy = shot.Action == "Crush" or shot.Action == "Chop"
 
-		cam.CFrame = cam.CFrame:Lerp(goalCF, 1 - math.exp(-dt * 14))
-		cam.Focus = CFrame.new(goalLook)
-		cam.FieldOfView = cam.FieldOfView + (goalFOV - cam.FieldOfView) * (1 - math.exp(-dt * 12))
-		animControl.SetSpeed(slashTimeScale.Value)
-	end)
-	cutsceneMaid:GiveTask(slashCamConn)
+		local slashTimeScale = Instance.new("NumberValue")
+		slashTimeScale.Name = "SlashTimeScale"
+		slashTimeScale.Value = 1.0
+		cutsceneMaid:GiveTask(slashTimeScale)
 
-	local slashDone = false
+		local slashPushAlpha = Instance.new("NumberValue")
+		slashPushAlpha.Name = "SlashPushAlpha"
+		slashPushAlpha.Value = 0.0
+		cutsceneMaid:GiveTask(slashPushAlpha)
 
-	local function handleHitMarker()
-		if not isTokenAlive(token) or skipRevealRequested then
-			return
-		end
-		-- "Hit": weapon trail, slash arc VFX, spark particles + shockwave, tweened slow-mo + camera push-in!
-		local vfx = swCfg.Vfx
-		VFXController:SetWeaponTrailEnabled(char, true)
-		huntSwingIndex += 1
-		VFXController:SpawnWeaponSlash(
-			faceAnimalCF * CFrame.new(0, 0.5, -separation * 0.52),
-			swCfg,
-			huntSwingIndex,
-			1.35,
-			false,
-			true
-		)
-		if targetModel then
-			AnimalAnimatorController:ReactToHit(targetModel)
-		end
-		VFXController:SpawnWeaponImpact(targetModel, targetPos + Vector3.new(0, 1.2, 0), swCfg, false, true)
-		rush.impact()
-		if rush.shake then
-			VFXController:ShakeCamera(0.85, 0.19)
-		end
-		AudioController:PlayBlade(swCfg.Id, "Hunt")
+		local animControl: { SetSpeed: (number) -> () } = { SetSpeed = function() end }
 
-		-- Tweened slow-motion on hit frame + dramatic camera push-in
-		local holdDur = math.clamp(if vfx then vfx.Impact.HitStop else HIT_STOP_TIME, 0.055, 0.10)
-		TweenService:Create(
-			slashTimeScale,
-			TweenInfo.new(slashCfg.SlowInDuration, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
-			{ Value = slashCfg.HitTimeScale }
-		):Play()
-		TweenService:Create(
-			slashPushAlpha,
-			TweenInfo.new(slashCfg.SlowInDuration + holdDur * 0.45, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
-			{ Value = 1.0 }
-		):Play()
-
-		task.delay(slashCfg.SlowInDuration + holdDur, function()
-			if isTokenAlive(token) and state == "Slash" and not skipRevealRequested then
-				TweenService:Create(
-					slashTimeScale,
-					TweenInfo.new(slashCfg.SlowOutDuration, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut),
-					{ Value = 1.0 }
-				):Play()
-				TweenService:Create(
-					slashPushAlpha,
-					TweenInfo.new(slashCfg.SlowOutDuration, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
-					{ Value = 0.0 }
-				):Play()
+		local slashCamConn = RunService.RenderStepped:Connect(function(dt: number)
+			if not isTokenAlive(token) then
+				return
 			end
+			if cam.CameraType ~= Enum.CameraType.Scriptable then
+				cam.CameraType = Enum.CameraType.Scriptable
+			end
+			local push = math.clamp(slashPushAlpha.Value, 0, 1)
+			shotElapsed += dt * slashTimeScale.Value
+			if not drawStarted and shotElapsed >= drawAt and not skipRevealRequested then
+				drawStarted = true
+				VFXController:SetWeaponTrailEnabled(char, true)
+				AudioController:PlayBlade(swCfg.Id, "Draw")
+			end
+			local progress = math.clamp(shotElapsed / (duration * WeaponMotion.HuntRelease), 0, 1)
+			local orbit = progress * progress * (3 - 2 * progress)
+			local offset = shot.Opening:Lerp(shot.Impact, orbit)
+			local arc = math.sin(math.pi * orbit)
+			local goalPos = shotPosition(offset) + Vector3.yAxis * (shot.Curve * arc)
+			-- Bow out around wide sweeps. Long thrusts stay on the shaft's axis.
+			goalPos += closeSide * math.sign(offset.X) * arc * (shot.Span / 180) ^ 2 * 1.6
+			local lift = if heavy then 1.25 else 0.6
+			-- Frame the bevel at the apex of the draw, then hand the focus to the hit.
+			-- Sample only before contact to keep the camera off the fast moving tip.
+			local focus = midPoint + Vector3.yAxis * lift
+			local draw = math.min(shotElapsed / drawAt, 1)
+			local rack = math.sin(math.pi * draw * 0.66)
+				* math.clamp((duration * WeaponMotion.HuntHit - shotElapsed) / (duration * shot.Hunt.Draw), 0, 1)
+			if bladeMid and bladeMid:IsA("Attachment") and bladeMid.Parent and rack > 0 then
+				local delta = bladeMid.WorldPosition - focus
+				focus += delta * math.min(0.56, 1.9 / math.max(0.01, delta.Magnitude)) * rack
+			end
+			local goalLook = focus:Lerp(impactFocus, push * 0.28)
+			local view = goalPos - goalLook
+			local aspect = cam.ViewportSize.X / math.max(cam.ViewportSize.Y, 1)
+			local goalFOV = slashCfg.BaseFOV + (slashCfg.PushInFOV - slashCfg.BaseFOV) * push - rack * 5
+			local halfFov = math.tan(math.rad(goalFOV * 0.5))
+			local heroOffset = landPos - goalLook
+			local heroDepth = heroOffset:Dot(view.Unit)
+			local minimum = math.max(
+				5.5,
+				heroDepth
+					+ math.max(
+							3.6,
+							(math.abs(heroOffset:Dot(Vector3.yAxis)) + 3.1),
+							(math.abs(heroOffset:Dot(approachDir)) + 1.65) / math.max(aspect, 0.4)
+						)
+						/ halfFov
+			)
+			goalPos = goalLook
+				+ view.Unit * math.max(minimum, view.Magnitude - slashCfg.PushInDistance * push - rack * 1.3)
+			local goalCF = CFrame.lookAt(goalPos, goalLook)
+				* CFrame.Angles(0, 0, math.rad(shot.Roll) * math.sin(progress * math.pi))
+
+			cam.CFrame = cam.CFrame:Lerp(goalCF, 1 - math.exp(-dt * 14))
+			cam.Focus = CFrame.new(goalLook)
+			cam.FieldOfView = cam.FieldOfView + (goalFOV - cam.FieldOfView) * (1 - math.exp(-dt * 12))
+			animControl.SetSpeed(slashTimeScale.Value)
 		end)
-	end
+		cutsceneMaid:GiveTask(slashCamConn)
 
-	local function handleKillMarker()
-		if not isTokenAlive(token) or skipRevealRequested then
-			return
+		local slashDone = false
+		local hitHandled = false
+
+		local function handleHitMarker()
+			if slashDone or hitHandled or not isTokenAlive(token) or skipRevealRequested then
+				return
+			end
+			hitHandled = true
+			local vfx = swCfg.Vfx
+			VFXController:SetWeaponTrailEnabled(char, true)
+			rush.close()
+			if targetModel then
+				MonsterAnimatorController:ReactToHit(targetModel)
+			end
+			if rush.shake then
+				VFXController:ShakeCamera(0.85, 0.19)
+			end
+			AudioController:PlayBlade(swCfg.Id, "Hunt")
+
+			-- Tweened slow-motion on hit frame + dramatic camera push-in
+			local holdDur = slashCfg.SlowHoldDuration + (if vfx then vfx.Impact.HitStop else 0)
+			TweenService:Create(
+				slashTimeScale,
+				TweenInfo.new(slashCfg.SlowInDuration, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+				{ Value = slashCfg.HitTimeScale }
+			):Play()
+			TweenService
+				:Create(
+					slashPushAlpha,
+					TweenInfo.new(
+						slashCfg.SlowInDuration + holdDur * 0.45,
+						Enum.EasingStyle.Quad,
+						Enum.EasingDirection.Out
+					),
+					{ Value = 1.0 }
+				)
+				:Play()
+
+			task.delay(slashCfg.SlowInDuration + holdDur, function()
+				if isTokenAlive(token) and state == "Slash" and not skipRevealRequested then
+					TweenService:Create(
+						slashTimeScale,
+						TweenInfo.new(slashCfg.SlowOutDuration, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut),
+						{ Value = 1.0 }
+					):Play()
+					TweenService:Create(
+						slashPushAlpha,
+						TweenInfo.new(slashCfg.SlowOutDuration, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+						{ Value = 0.0 }
+					):Play()
+				end
+			end)
 		end
-		-- "Kill" marker: immediately hand off to EggHatchCutscene (animal collapses into crumpled form + white flash!)
-		VFXController:SpawnWeaponKillBurst(targetPos + Vector3.new(0, 1.2, 0), swCfg, false)
+
+		local function handleKillMarker()
+			if not isTokenAlive(token) or skipRevealRequested then
+				return
+			end
+			-- "Kill" marker: immediately hand off to EggHatchCutscene (monster collapses into crumpled form + white flash!)
+			VFXController:SpawnWeaponKillBurst(contact + Vector3.new(0, 1.2, 0), swCfg, false)
+			slashDone = true
+		end
+
+		if not skipRevealRequested then
+			local animator = hum:FindFirstChildOfClass("Animator")
+			if SLASH_ANIM_ID ~= "" and SLASH_ANIM_ID ~= "rbxassetid://0" and animator then
+				local anim = Instance.new("Animation")
+				anim.AnimationId = SLASH_ANIM_ID
+				local track = animator:LoadAnimation(anim)
+				track.Looped = false
+				track.Priority = Enum.AnimationPriority.Action4
+				animControl.SetSpeed = function(spd: number)
+					track:AdjustSpeed(spd)
+				end
+				cutsceneMaid:Connect(track:GetMarkerReachedSignal("Hit"), handleHitMarker)
+				cutsceneMaid:Connect(track:GetMarkerReachedSignal("Kill"), handleKillMarker)
+				cutsceneMaid:Connect(track.Stopped, function()
+					slashDone = true
+				end)
+				cutsceneMaid:GiveTask(anim)
+				cutsceneMaid:GiveTask(function()
+					track:Stop(0)
+					track:Destroy()
+				end)
+				track:Play(0.08)
+			else
+				local proc = ProceduralAnim.PlayOneShotSlash(
+					char,
+					duration,
+					handleHitMarker,
+					handleKillMarker,
+					function()
+						slashDone = true
+					end,
+					swCfg.Id
+				)
+				animControl.SetSpeed = function(spd: number)
+					proc:SetSpeed(spd)
+				end
+				cutsceneMaid:GiveTask(function()
+					proc:Stop()
+				end)
+			end
+
+			local slashGuard = os.clock() + 4.0
+			while not slashDone and not skipRevealRequested and os.clock() < slashGuard and isTokenAlive(token) do
+				RunService.RenderStepped:Wait()
+			end
+		end
+
 		slashDone = true
+		slashCamConn:Disconnect()
 	end
-
-	if not skipRevealRequested then
-		local animator = hum:FindFirstChildOfClass("Animator")
-		if SLASH_ANIM_ID ~= "" and SLASH_ANIM_ID ~= "rbxassetid://0" and animator then
-			local anim = Instance.new("Animation")
-			anim.AnimationId = SLASH_ANIM_ID
-			local track = animator:LoadAnimation(anim)
-			track.Looped = false
-			track.Priority = Enum.AnimationPriority.Action4
-			animControl.SetSpeed = function(spd: number)
-				track:AdjustSpeed(spd)
-			end
-			cutsceneMaid:Connect(track:GetMarkerReachedSignal("Hit"), handleHitMarker)
-			cutsceneMaid:Connect(track:GetMarkerReachedSignal("Kill"), handleKillMarker)
-			cutsceneMaid:Connect(track.Stopped, function()
-				slashDone = true
-			end)
-			cutsceneMaid:GiveTask(anim)
-			cutsceneMaid:GiveTask(function()
-				track:Stop(0)
-				track:Destroy()
-			end)
-			track:Play(0.08)
-		else
-			local proc = ProceduralAnim.PlayOneShotSlash(char, duration, handleHitMarker, handleKillMarker, function()
-				slashDone = true
-			end, swCfg.Id)
-			animControl.SetSpeed = function(spd: number)
-				proc:SetSpeed(spd)
-			end
-			cutsceneMaid:GiveTask(function()
-				proc:Stop()
-			end)
-		end
-
-		local slashGuard = os.clock() + 4.0
-		while not slashDone and not skipRevealRequested and os.clock() < slashGuard and isTokenAlive(token) do
-			RunService.RenderStepped:Wait()
-		end
-	end
-
-	slashCamConn:Disconnect()
 	VFXController:SetWeaponTrailEnabled(char, false)
 	if not isTokenAlive(token) then
 		return
@@ -1497,6 +1593,13 @@ local function runJumpDownAndSlash(token: number, result: Types.HuntResultPayloa
 					`❄ +{NumberFormat.Abbreviate(result.BlizzardGemsReward or 0)} Blizzard Gems!`,
 					Color3.fromRGB(115, 236, 255)
 				)
+			elseif result.IsMystery then
+				StateController.ToastReceived:Fire(
+					`★ MYSTERY CAUGHT! {string.upper(result.SpeciesName)} [1/500] (+{NumberFormat.CashPerSec(
+						result.IncomePerSec
+					)})`,
+					Color3.fromRGB(196, 118, 255)
+				)
 			else
 				local mutCfg = SizesConfig.GetMutation(result.MutationId)
 				local szCfg = SizesConfig.Get(result.SizeId)
@@ -1509,6 +1612,20 @@ local function runJumpDownAndSlash(token: number, result: Types.HuntResultPayloa
 				)
 			end
 		end
+	elseif cutsceneGui and result.IsMystery then
+		setState("Reward")
+		local spotPos = Vector3.new(targetPos.X, groundY, targetPos.Z)
+		local normalComplete = MysteryCutscene.Play({
+			Result = result,
+			SpotPosition = spotPos,
+			GroundY = groundY,
+			TargetModel = targetModel,
+			Character = char,
+			ParentGui = cutsceneGui,
+			OnCommitResult = ensureKillCommitted,
+			SavedFOV = savedFOV,
+		})
+		alreadyFaded = normalComplete
 	elseif cutsceneGui and result.IsBlizzardSpecial then
 		setState("Reward")
 		local spotPos = Vector3.new(targetPos.X, groundY, targetPos.Z)
@@ -1531,7 +1648,6 @@ local function runJumpDownAndSlash(token: number, result: Types.HuntResultPayloa
 			ParentGui = cutsceneGui,
 			OnCommitResult = ensureKillCommitted,
 			SavedFOV = savedFOV,
-			RepeatScale = rush.scale,
 		})
 		alreadyFaded = normalComplete
 	else
@@ -1543,7 +1659,7 @@ local function runJumpDownAndSlash(token: number, result: Types.HuntResultPayloa
 		return
 	end
 
-	-- Step 16: Outro & return to lobby entrance (animal awaits on plot/backpack!)
+	-- Step 16: Outro & return to lobby entrance (monster awaits on plot/backpack!)
 	runOutro(token, false, alreadyFaded)
 	if not result.IsBlizzardSpecial and StateController:IsHUDVisible() then
 		StateController.CatchReceived:Fire(result)
@@ -1551,7 +1667,7 @@ local function runJumpDownAndSlash(token: number, result: Types.HuntResultPayloa
 end
 
 -- =============================================================================
--- STEPS 6-8: SELECTING (Free Flight over Connected Unlocked Biomes: WASD, Mouse Look, Space/Shift, Click Animal)
+-- STEPS 6-8: SELECTING (Free Flight over Connected Unlocked Biomes: WASD, Mouse Look, Space/Ctrl, Click Monster)
 -- =============================================================================
 local FREE_FLY_SPEED = 68
 local ALT_FLY_SPEED = 28
@@ -1623,6 +1739,79 @@ local function enterSelectingState(token: number, startOrder: number, snapToStar
 	local velocity = Vector3.zero
 	local draggingLook = false
 	local lastMousePos = UserInputService:GetMouseLocation()
+	local function aimPoint(): Vector2
+		return if shiftLocked then cam.ViewportSize * 0.5 else UserInputService:GetMouseLocation()
+	end
+	local touchLock = false
+	local lookFinger: InputObject? = nil
+	local lastTouch = Vector2.zero
+	local swiping = false
+	local lockLabel: TextLabel? = nil
+	local function toggleFlightLock(fromTouch: boolean)
+		draggingLook = false
+		if shiftLocked then
+			releaseFlightLock()
+			return
+		end
+		local previous = UserInputService.MouseBehavior
+		local showIcon = UserInputService.MouseIconEnabled or lockedCursorActive
+		shiftLocked = true
+		touchLock = fromTouch
+		if lockLabel then
+			lockLabel.Text = "LOCK ON"
+		end
+		if not fromTouch then
+			UserInputService.MouseBehavior = Enum.MouseBehavior.LockCenter
+			UserInputService.MouseIconEnabled = false
+		end
+		cutsceneMaid:Set("FlightLock", function()
+			shiftLocked = false
+			touchLock = false
+			if lockLabel then
+				lockLabel.Text = "LOCK OFF"
+			end
+			if not fromTouch then
+				UserInputService.MouseBehavior = previous
+				UserInputService.MouseIconEnabled = showIcon and not lockedCursorActive
+			end
+		end)
+	end
+	if UserInputService.TouchEnabled and selectHud then
+		local button, label = UITheme.CreateGlossyButton(selectHud, {
+			Name = "FlightShiftLock",
+			Text = "LOCK OFF",
+			Size = UDim2.fromOffset(96, 44),
+			Position = UDim2.new(1, -20, 0.5, 74),
+			AnchorPoint = Vector2.new(1, 0.5),
+			TopColor = UITheme.Colors.CyanLight,
+			BottomColor = UITheme.Colors.CyanDark,
+			CornerRadius = 12,
+		})
+		lockLabel = label
+		cutsceneMaid:GiveTask(button)
+		cutsceneMaid:Connect(button.Activated, function()
+			if state == "Selecting" and isTokenAlive(token) then
+				toggleFlightLock(true)
+			end
+		end)
+	end
+	cutsceneMaid:Connect(UserInputService.WindowFocusReleased, function()
+		lookFinger = nil
+		draggingLook = false
+		releaseFlightLock()
+	end)
+	local reticle = Instance.new("Frame")
+	reticle.Name = "FlightReticle"
+	reticle.AnchorPoint = Vector2.new(0.5, 0.5)
+	reticle.Position = UDim2.fromScale(0.5, 0.5)
+	reticle.Size = UDim2.fromOffset(8, 8)
+	reticle.BackgroundColor3 = Color3.new(1, 1, 1)
+	reticle.ZIndex = 50
+	reticle.Visible = false
+	UITheme.AddCorner(reticle, 8)
+	UITheme.AddStroke(reticle, UITheme.Colors.NearBlack, 2)
+	reticle.Parent = selectHud
+	cutsceneMaid:GiveTask(reticle)
 	local reg = RemotesRegistry.Get()
 
 	local function isCurrentTarget(model: Model): boolean
@@ -1631,8 +1820,8 @@ local function enterSelectingState(token: number, startOrder: number, snapToStar
 		return id ~= nil and model:GetAttribute("BiomeId") == id
 	end
 
-	local function raycastAnimalAtScreen(screenPos: Vector2): Model?
-		local activeFolder = Workspace:FindFirstChild("ActiveAnimals")
+	local function raycastMonsterAtScreen(screenPos: Vector2): Model?
+		local activeFolder = Workspace:FindFirstChild("ActiveMonsters")
 		if not activeFolder then
 			return nil
 		end
@@ -1651,7 +1840,7 @@ local function enterSelectingState(token: number, startOrder: number, snapToStar
 			end
 		end
 
-		-- Generous 56px screen-space proximity snap so roaming animals are effortless to hover & click
+		-- Generous 56px screen-space proximity snap so roaming monsters are effortless to hover & click
 		local bestModel: Model? = nil
 		local bestPxDist = 56
 		for _, child in activeFolder:GetChildren() do
@@ -1669,12 +1858,12 @@ local function enterSelectingState(token: number, startOrder: number, snapToStar
 		return bestModel
 	end
 
-	local function tryClickAnimal(animalModel: Model?)
-		if waitingServerApproval or not animalModel or not activeSessionId or not isCurrentTarget(animalModel) then
+	local function tryClickMonster(monsterModel: Model?)
+		if waitingServerApproval or not monsterModel or not activeSessionId or not isCurrentTarget(monsterModel) then
 			return
 		end
 		local liveRange = getLivePlayerRange()
-		local biomeId = animalModel:GetAttribute("BiomeId") :: string?
+		local biomeId = monsterModel:GetAttribute("BiomeId") :: string?
 		local biomeCfg = if biomeId then BiomesConfig.Get(biomeId) else nil
 		if biomeCfg and liveRange < biomeCfg.UnlockRange then
 			AudioController:Play2D("ErrorBuzz")
@@ -1685,10 +1874,10 @@ local function enterSelectingState(token: number, startOrder: number, snapToStar
 			)
 			return
 		end
-		local primary = animalModel.PrimaryPart
-		local animalPos = if primary then primary.Position else animalModel:GetPivot().Position
+		local primary = monsterModel.PrimaryPart
+		local monsterPos = if primary then primary.Position else monsterModel:GetPivot().Position
 		local minAllowedZ = BiomesConfig.GetMinAllowedZ(liveRange)
-		if animalPos.Z < minAllowedZ - 6 then
+		if monsterPos.Z < minAllowedZ - 6 then
 			local edge = BiomesConfig.GetSlidingEdgeState(liveRange)
 			local reqNext = if edge then edge.NextRange else (if biomeCfg then biomeCfg.FullRange else 0)
 			AudioController:Play2D("ErrorBuzz")
@@ -1700,58 +1889,116 @@ local function enterSelectingState(token: number, startOrder: number, snapToStar
 			)
 			return
 		end
-		local animalInstanceId = animalModel:GetAttribute("AnimalInstanceId")
-		if typeof(animalInstanceId) ~= "string" then
+		local monsterInstanceId = monsterModel:GetAttribute("MonsterInstanceId")
+		if typeof(monsterInstanceId) ~= "string" then
 			return
 		end
 
 		AudioController:Play2D("UIClick")
 		waitingServerApproval = true
-		reg.Events.SelectAnimal:FireServer({
+		reg.Events.SelectMonster:FireServer({
 			SessionId = activeSessionId,
-			AnimalInstanceId = animalInstanceId,
-			ClaimedPosition = animalPos,
-			UseLucky = useLuckySelected,
+			MonsterInstanceId = monsterInstanceId,
+			ClaimedPosition = monsterPos,
+			UseLucky = StateController:IsLuckySelected(),
 		})
 	end
 
-	-- Input bindings for Free-Flight Selecting state (mouse look + click animal)
+	-- Input bindings for Free-Flight Selecting state (mouse look + click monster)
 	cutsceneMaid:Connect(UserInputService.InputBegan, function(inp: InputObject, gameProcessed: boolean)
-		if state ~= "Selecting" or gameProcessed then
+		if state ~= "Selecting" or not isTokenAlive(token) or UserInputService:GetFocusedTextBox() then
 			return
 		end
-		if inp.UserInputType == Enum.UserInputType.MouseButton2 then
+		if
+			UserInputService.MouseEnabled
+			and (inp.KeyCode == Enum.KeyCode.LeftShift or inp.KeyCode == Enum.KeyCode.RightShift)
+		then
+			toggleFlightLock(false)
+			return
+		end
+		if gameProcessed then
+			return
+		end
+		if inp.KeyCode == Enum.KeyCode.L and not StateController:GetActiveModal() then
+			StateController:ToggleLucky()
+			updateSelectBiomeBanner()
+		elseif inp.UserInputType == Enum.UserInputType.MouseButton2 then
 			draggingLook = true
 			lastMousePos = UserInputService:GetMouseLocation()
-		elseif
-			inp.UserInputType == Enum.UserInputType.MouseButton1 or inp.UserInputType == Enum.UserInputType.Touch
-		then
-			local clickPos = UserInputService:GetMouseLocation()
-			local target = raycastAnimalAtScreen(clickPos)
+		elseif inp.UserInputType == Enum.UserInputType.Touch and not lookFinger then
+			lookFinger = inp
+			lastTouch = Vector2.new(inp.Position.X, inp.Position.Y)
+			swiping = false
+		elseif inp.UserInputType == Enum.UserInputType.MouseButton1 then
+			local clickPos = aimPoint()
+			local target = raycastMonsterAtScreen(clickPos)
 			if target then
-				tryClickAnimal(target)
+				tryClickMonster(target)
 			end
 		end
 	end)
 
+	cutsceneMaid:Connect(UserInputService.TouchMoved, function(inp: InputObject)
+		if inp ~= lookFinger or state ~= "Selecting" or not isTokenAlive(token) then
+			return
+		end
+		local point = Vector2.new(inp.Position.X, inp.Position.Y)
+		local delta = point - lastTouch
+		if not swiping and delta.Magnitude < 10 then
+			return
+		end
+		swiping = true
+		lastTouch = point
+		local sensitivity = math.pi / math.max(320, cam.ViewportSize.X * 0.55)
+		lookYaw -= delta.X * sensitivity
+		lookPitch = math.clamp(lookPitch - delta.Y * sensitivity, math.rad(-75), math.rad(-22))
+	end)
 	cutsceneMaid:Connect(UserInputService.InputEnded, function(inp: InputObject)
+		if inp == lookFinger then
+			lookFinger = nil
+			local point = Vector2.new(inp.Position.X, inp.Position.Y)
+			if
+				state == "Selecting"
+				and isTokenAlive(token)
+				and inp.UserInputState == Enum.UserInputState.End
+				and not swiping
+				and (point - lastTouch).Magnitude < 10
+			then
+				local target = raycastMonsterAtScreen(if shiftLocked then aimPoint() else point)
+				if target then
+					tryClickMonster(target)
+				end
+			end
+		end
 		if inp.UserInputType == Enum.UserInputType.MouseButton2 then
 			draggingLook = false
 		end
 	end)
 
-	-- Free-flight movement, Space/Shift altitude, mouse look, energy-wall barrier, smooth camera follow & hover
+	local flightHumanoid = char:FindFirstChildOfClass("Humanoid")
+	-- Free-flight movement, Space/Ctrl altitude, mouse look, energy-wall barrier, smooth camera follow & hover
+	local prompt = selectHud and selectHud:FindFirstChild("SlashPrompt")
+	local floatTime = 0
 	local selectConn = RunService.RenderStepped:Connect(function(dt: number)
 		if state ~= "Selecting" or not isTokenAlive(token) then
 			return
 		end
 
+		if prompt and prompt:IsA("TextLabel") then
+			floatTime += dt
+			local offset = 5 * (1 - math.cos(math.pi * floatTime))
+			prompt.Position = UDim2.new(0.5, 0, 0, 74 + offset)
+		end
+
 		local platPos = currentFreePlatPos or startPos
 
 		-- Smooth 360-degree mouse-look via right-drag (plus optional Q/E yaw keys)
-		local mousePos = UserInputService:GetMouseLocation()
-		if draggingLook then
-			local delta = mousePos - lastMousePos
+		if shiftLocked and not touchLock then
+			UserInputService.MouseBehavior = Enum.MouseBehavior.LockCenter
+		end
+		local mousePos = aimPoint()
+		if (shiftLocked and not touchLock) or draggingLook then
+			local delta = if shiftLocked then UserInputService:GetMouseDelta() else mousePos - lastMousePos
 			lookYaw -= delta.X * 0.0045
 			lookPitch = math.clamp(lookPitch - delta.Y * 0.0045, math.rad(-75), math.rad(-22))
 			lastMousePos = mousePos
@@ -1778,12 +2025,13 @@ local function enterSelectingState(token: number, startOrder: number, snapToStar
 			moveRight -= 1
 		end
 
-		-- Space / LeftShift (or on-screen ALT+ / ALT-) for smooth altitude control
+		-- Space / Ctrl (or on-screen ALT+ / ALT-) for smooth altitude control
 		local altInput = altHoldDir
 		if UserInputService:IsKeyDown(Enum.KeyCode.Space) then
 			altInput = 1
 		elseif
-			UserInputService:IsKeyDown(Enum.KeyCode.LeftShift) or UserInputService:IsKeyDown(Enum.KeyCode.LeftControl)
+			UserInputService:IsKeyDown(Enum.KeyCode.RightControl)
+			or UserInputService:IsKeyDown(Enum.KeyCode.LeftControl)
 		then
 			altInput = -1
 		end
@@ -1791,8 +2039,15 @@ local function enterSelectingState(token: number, startOrder: number, snapToStar
 		local forwardVec = Vector3.new(-math.sin(lookYaw), 0, -math.cos(lookYaw))
 		local rightVec = Vector3.new(math.cos(lookYaw), 0, -math.sin(lookYaw))
 		local horizDir = forwardVec * moveForward + rightVec * moveRight
-		if horizDir.Magnitude > 0.01 then
+		if moveForward ~= 0 or moveRight ~= 0 then
 			horizDir = horizDir.Unit
+		elseif UserInputService.TouchEnabled and flightHumanoid then
+			-- The Roblox thumbstick already supplies a world-space direction.
+			local move = flightHumanoid.MoveDirection
+			horizDir = Vector3.new(move.X, 0, move.Z)
+			if horizDir.Magnitude > 1 then
+				horizDir = horizDir.Unit
+			end
 		end
 
 		local desiredVel = horizDir * FREE_FLY_SPEED + Vector3.new(0, altInput * ALT_FLY_SPEED, 0)
@@ -1871,7 +2126,9 @@ local function enterSelectingState(token: number, startOrder: number, snapToStar
 
 		-- High downward-angle camera behind & above platform in Selection mode
 		local rotCF = CFrame.Angles(0, lookYaw, 0) * CFrame.Angles(lookPitch, 0, 0)
-		local camPos = platCF.Position + (CFrame.Angles(0, lookYaw, 0) * Vector3.new(0, 26, 26))
+		-- Keep the reticle clear of the rider while the camera eases over the shoulder.
+		local camPos = platCF.Position
+			+ (CFrame.Angles(0, lookYaw, 0) * Vector3.new(if shiftLocked then 10 else 0, 26, 26))
 		local lookTarget = platCF.Position + (rotCF.LookVector * 78)
 		if cam.CameraType ~= Enum.CameraType.Scriptable then
 			cam.CameraType = Enum.CameraType.Scriptable
@@ -1880,13 +2137,14 @@ local function enterSelectingState(token: number, startOrder: number, snapToStar
 		local targetFOV = 70 + math.clamp(horizSpeed / FREE_FLY_SPEED, 0, 1) * 7
 		cam.FieldOfView = cam.FieldOfView + (targetFOV - cam.FieldOfView) * (1 - math.exp(-dt * 6))
 
-		-- Live Hover Highlight + minimal name label on open animals; locked cursor only on locked animals
-		local hovered = raycastAnimalAtScreen(mousePos)
+		-- Live Hover Highlight + minimal name label on open monsters; locked cursor only on locked monsters
+		local hovered = raycastMonsterAtScreen(mousePos)
 		if hovered then
 			applyHoverDecor(hovered, liveRange, mousePos)
 		else
 			clearHoverDecor()
 		end
+		reticle.Visible = shiftLocked and not lockedCursorActive
 	end)
 	cutsceneMaid:GiveTask(selectConn)
 end
@@ -1941,7 +2199,7 @@ local function startHuntSequence(payload: Types.EnterHuntPayload)
 		end)
 	end
 	savedFOV = cam.FieldOfView
-	savedCameraType = cam.CameraType
+	savedCameraType = if cam.CameraType == Enum.CameraType.Scriptable then Enum.CameraType.Custom else cam.CameraType
 	savedSubject = cam.CameraSubject
 	savedCameraFrame = cam.CFrame
 	savedFocus = cam.Focus
@@ -2263,6 +2521,7 @@ local function buildCutsceneUI(gui: ScreenGui)
 				skipRevealRequested = true
 			elseif state == "Reward" then
 				EggHatchCutscene.RequestSkip()
+				MysteryCutscene.RequestSkip()
 			end
 		end,
 	})
@@ -2320,7 +2579,7 @@ local function buildCutsceneUI(gui: ScreenGui)
 	fHintTxt.ZIndex = 26
 	flightHintLbl = fHintTxt
 
-	-- Custom Locked Cursor (mini vector padlock + red ring shown when hovering animals in locked areas)
+	-- Custom Locked Cursor (mini vector padlock + red ring shown when hovering monsters in locked areas)
 	local lCur = Instance.new("Frame")
 	lCur.Name = "LockedCursor"
 	lCur.Size = UDim2.fromOffset(30, 30)
@@ -2393,7 +2652,17 @@ local function buildCutsceneUI(gui: ScreenGui)
 	selTitle.ZIndex = 26
 	selectBiomeTitle = selTitle
 
-	-- Touch / Mouse Altitude controls on right edge (Space / Shift also supported on desktop)
+	local prompt =
+		UITheme.CreateChunkyLabel(sel, "SlashPrompt", "SLASH A MONSTER!", UITheme.Colors.White, Color3.new(), 3)
+	prompt.AnchorPoint = Vector2.new(0.5, 0)
+	prompt.Position = UDim2.new(0.5, 0, 0, 74)
+	prompt.Size = UDim2.fromScale(0.86, 0.08)
+	prompt.ZIndex = 26
+	local promptLimit = Instance.new("UISizeConstraint")
+	promptLimit.MaxSize = Vector2.new(440, 42)
+	promptLimit.Parent = prompt
+
+	-- Touch / Mouse Altitude controls on right edge (Space / Ctrl also supported on desktop)
 	local altUpBtn = UITheme.CreateGlossyButton(sel, {
 		Name = "AltUpBtn",
 		Text = "ALT +",
@@ -2441,7 +2710,10 @@ local function buildCutsceneUI(gui: ScreenGui)
 	-- Bottom Selecting Controls Bar (Exit Hunt + Lucky Hunt)
 	local botBar = Instance.new("Frame")
 	botBar.Name = "BottomControlsBar"
-	botBar.Size = UDim2.fromOffset(440, 50)
+	botBar.Size = UDim2.new(1, -16, 0, 50)
+	local barLimit = Instance.new("UISizeConstraint")
+	barLimit.MaxSize = Vector2.new(388, 50)
+	barLimit.Parent = botBar
 	botBar.Position = UDim2.new(0.5, 0, 1, -42)
 	botBar.AnchorPoint = Vector2.new(0.5, 1)
 	botBar.BackgroundTransparency = 1
@@ -2457,7 +2729,7 @@ local function buildCutsceneUI(gui: ScreenGui)
 	UITheme.CreateGlossyButton(botBar, {
 		Name = "ExitHuntBtn",
 		Text = "EXIT HUNT",
-		Size = UDim2.fromOffset(152, 46),
+		Size = UDim2.new(0.4, -6, 0, 46),
 		TopColor = UITheme.Colors.RedLight,
 		BottomColor = UITheme.Colors.RedDark,
 		CornerRadius = 14,
@@ -2471,7 +2743,7 @@ local function buildCutsceneUI(gui: ScreenGui)
 		Name = "LuckyToggleBtn",
 		IconKey = "lucky_hunt",
 		Text = "LUCKY HUNT: OFF (0)",
-		Size = UDim2.fromOffset(224, 46),
+		Size = UDim2.new(0.6, -6, 0, 46),
 		TopColor = UITheme.Colors.PurpleLight,
 		BottomColor = UITheme.Colors.PurpleDark,
 		StrokeColor = UITheme.Colors.GoldLight,
@@ -2480,11 +2752,16 @@ local function buildCutsceneUI(gui: ScreenGui)
 			AudioController:Play2D("UIClick")
 			local data = StateController:GetData()
 			if data and data.LuckyHunts.Charges > 0 then
-				useLuckySelected = not useLuckySelected
+				StateController:ToggleLucky()
 				updateSelectBiomeBanner()
 			else
+				local offer = ShopConfig.NextLucky(if data then data.LuckyHunts.Purchases else nil)
+				if data and offer.Id > 0 then
+					StateController:OpenModal("LuckyDetails")
+					return
+				end
 				AudioController:Play2D("ErrorBuzz")
-				StateController.ToastReceived:Fire("No Lucky Hunt charges ready!", UITheme.Colors.RedLight)
+				StateController.ToastReceived:Fire("Earn Lucky Hunts from the Event Pass!", UITheme.Colors.RedLight)
 			end
 		end,
 	})
@@ -2506,7 +2783,7 @@ local function buildCutsceneUI(gui: ScreenGui)
 	local hintLbl = UITheme.CreateChunkyLabel(
 		hintPill,
 		"ControlHint",
-		"WASD: Fly  •  RMB: Look  •  Space/Shift: Altitude  •  Click: Hunt",
+		"WASD: Fly • Shift: Lock • RMB: Look • Space/Ctrl: Height • Click: Hunt",
 		Color3.fromRGB(224, 236, 252),
 		UITheme.Colors.DarkOutline,
 		1.6
@@ -2516,7 +2793,7 @@ local function buildCutsceneUI(gui: ScreenGui)
 	hintLbl.AnchorPoint = Vector2.new(0.5, 0.5)
 	hintLbl.ZIndex = 26
 
-	-- Minimal projected hover name label (small text in rarity color, short fade-in, no card covering the animal)
+	-- Minimal projected hover name label (small text in rarity color, short fade-in, no card covering the monster)
 	local hLbl = Instance.new("TextLabel")
 	hLbl.Name = "HuntHoverLabel"
 	hLbl.AnchorPoint = Vector2.new(0.5, 1)
@@ -2618,7 +2895,7 @@ function HuntCutsceneController:Start()
 		end
 		waitingServerApproval = false
 		AudioController:Play2D("ErrorBuzz")
-		StateController.ToastReceived:Fire(payload.Reason or "Cannot select that animal!", UITheme.Colors.RedLight)
+		StateController.ToastReceived:Fire(payload.Reason or "Cannot select that monster!", UITheme.Colors.RedLight)
 	end)
 
 	persistentMaid:Connect(reg.Events.HuntPositionCorrect.OnClientEvent, function(payload: any)
@@ -2650,23 +2927,23 @@ function HuntCutsceneController:Start()
 		wallsInitialized = true
 	end
 
-	-- Keep newly spawned & roaming wild animals' dimmed/outline lock states synced continuously (4Hz)
+	-- Keep newly spawned & roaming wild monsters' dimmed/outline lock states synced continuously (4Hz)
 	task.spawn(function()
-		local activeFolder = Workspace:WaitForChild("ActiveAnimals", 15)
+		local activeFolder = Workspace:WaitForChild("ActiveMonsters", 15)
 		if not activeFolder then
 			return
 		end
-		syncLockedAnimalOutlines(getLivePlayerRange())
+		syncLockedMonsterOutlines(getLivePlayerRange())
 		persistentMaid:Connect(activeFolder.ChildAdded, function(child: Instance)
 			task.defer(function()
-				if child.Parent then
-					updateAnimalOutlineForLock(child, getLivePlayerRange())
+				if child.Parent == activeFolder then
+					updateMonsterOutlineForLock(child, getLivePlayerRange())
 				end
 			end)
 		end)
 		while activeFolder.Parent do
 			task.wait(0.25)
-			syncLockedAnimalOutlines(getLivePlayerRange())
+			syncLockedMonsterOutlines(getLivePlayerRange())
 		end
 	end)
 end
@@ -2687,6 +2964,7 @@ end
 function HuntCutsceneController:ForceSkipReveal()
 	skipRevealRequested = true
 	EggHatchCutscene.RequestSkip()
+	MysteryCutscene.RequestSkip()
 end
 
 function HuntCutsceneController:GetCutsceneGui(): ScreenGui?

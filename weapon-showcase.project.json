@@ -1,0 +1,86 @@
+{
+  "name": "WeaponShowcase",
+  "tree": {
+    "$className": "DataModel",
+    "Workspace": {
+      "$className": "Workspace",
+      "Spawn": {
+        "$className": "SpawnLocation",
+        "$properties": {
+          "Anchored": true,
+          "Size": [
+            100,
+            1,
+            100
+          ]
+        }
+      }
+    },
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "Config": {
+        "$className": "Folder",
+        "Balance": {
+          "$path": "src/replicated/Config/Balance.luau"
+        },
+        "Sizes": {
+          "$path": "src/replicated/Config/Sizes.luau"
+        },
+        "WeaponAuras": {
+          "$path": "src/replicated/Config/WeaponAuras.luau"
+        },
+        "Weapons": {
+          "$path": "src/replicated/Config/Weapons.luau"
+        },
+        "Assets": {
+          "$path": "src/replicated/Config/Assets.luau"
+        },
+        "WeaponAudio": {
+          "$path": "src/replicated/Config/WeaponAudio.luau"
+        },
+        "WeaponMotion": {
+          "$path": "src/replicated/Config/WeaponMotion.luau"
+        }
+      },
+      "Shared": {
+        "$className": "Folder",
+        "Maid": {
+          "$path": "src/replicated/Shared/Maid.luau"
+        },
+        "Types": {
+          "$path": "src/replicated/Shared/Types.luau"
+        },
+        "Voxels": {
+          "$className": "Folder",
+          "BladeGeometry": {
+            "$path": "src/replicated/Shared/Voxels/BladeGeometry.luau"
+          },
+          "VoxelCore": {
+            "$path": "src/replicated/Shared/Voxels/VoxelCore.luau"
+          },
+          "VoxelWeapons": {
+            "$path": "src/replicated/Shared/Voxels/VoxelWeapons.luau"
+          }
+        }
+      }
+    },
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "StarterPlayerScripts": {
+        "$className": "StarterPlayerScripts",
+        "Showcase": {
+          "$path": "tools/WeaponShowcase.client.luau"
+        },
+        "WeaponAuraController": {
+          "$path": "src/client/Controllers/WeaponAuraController.luau"
+        },
+        "AudioController": {
+          "$path": "src/client/Controllers/AudioController.luau"
+        },
+        "WeaponPreview": {
+          "$path": "src/client/Modules/WeaponPreview.luau"
+        }
+      }
+    }
+  }
+}

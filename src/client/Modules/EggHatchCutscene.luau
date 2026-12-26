@@ -4,7 +4,7 @@
 -- EGG HATCH CUTSCENE CONFIG (All timings, scales, slow-mo & ray settings)
 -- =============================================================================
 local CONFIG = {
-	TIER_STEP_TIME = 0.38,
+	TIER_STEP_TIME = 1.65, -- Seconds per tier climb step (1.5-2.0s in slow motion)
 	SLOW_MO_SCALE = 0.36, -- Shared timeScale applied to tweens, rays, and animation speed
 	EGG_SCALE = {
 		Normal = 0.72,
@@ -13,6 +13,8 @@ local CONFIG = {
 		Huge = 1.56,
 		Gigantic = 1.94,
 		Massive = 2.38,
+		Colossal = 2.38,
+		Titanic = 2.38,
 	},
 	RAY_SPEED = 42, -- Degrees/sec base rotation speed of sunburst behind egg
 	BUILDUP_EXTRA = {
@@ -22,6 +24,8 @@ local CONFIG = {
 		Huge = 1.15,
 		Gigantic = 1.65,
 		Massive = 2.20,
+		Colossal = 2.20,
+		Titanic = 2.20,
 	},
 	RARITY_BUILDUP_MULT = {
 		Common = 1.0,
@@ -33,13 +37,13 @@ local CONFIG = {
 		Secret = 1.78,
 	},
 	ALLOW_SCREEN_SHAKE = false, -- No screen shake unless this config flag allows it
-	COLLAPSE_DURATION = 0.24,
-	EGG_DROP_DURATION = 0.34,
-	NORMAL_SHAKE_DURATION = 0.31,
-	FINAL_BASE_SHAKE_DURATION = 0.22,
+	COLLAPSE_DURATION = 0.55,
+	EGG_DROP_DURATION = 0.75,
+	NORMAL_SHAKE_DURATION = 0.85,
+	FINAL_BASE_SHAKE_DURATION = 0.75,
 	HATCH_FLASH_DURATION = 0.52,
-	HATCH_SETTLE_DELAY = 0.32,
-	FADE_OUT_DURATION = 0.22,
+	HATCH_SETTLE_DELAY = 0.65,
+	FADE_OUT_DURATION = 0.40,
 	SUNBURST_RAY_COUNT = 16,
 }
 
@@ -63,7 +67,7 @@ local Workspace = game:GetService("Workspace")
 
 local ConfigFolder = ReplicatedStorage:WaitForChild("Config")
 local SharedFolder = ReplicatedStorage:WaitForChild("Shared")
-local AnimalsConfig = require(ConfigFolder:WaitForChild("Animals"))
+local MonstersConfig = require(ConfigFolder:WaitForChild("Monsters"))
 local AssetsConfig = require(ConfigFolder:WaitForChild("Assets"))
 local BiomesConfig = require(ConfigFolder:WaitForChild("Biomes"))
 local RaritiesConfig = require(ConfigFolder:WaitForChild("Rarities"))
@@ -71,7 +75,7 @@ local SizesConfig = require(ConfigFolder:WaitForChild("Sizes"))
 local Maid = require(SharedFolder:WaitForChild("Maid"))
 local NumberFormat = require(SharedFolder:WaitForChild("NumberFormat"))
 local Types = require(SharedFolder:WaitForChild("Types"))
-local AnimalFactory = require(SharedFolder:WaitForChild("Voxels"):WaitForChild("AnimalFactory"))
+local MonsterFactory = require(SharedFolder:WaitForChild("Voxels"):WaitForChild("MonsterFactory"))
 local VoxelCore = require(SharedFolder:WaitForChild("Voxels"):WaitForChild("VoxelCore"))
 local VoxelEggs = require(SharedFolder:WaitForChild("Voxels"):WaitForChild("VoxelEggs"))
 
@@ -82,6 +86,7 @@ local StateController = require(ControllersFolder:WaitForChild("StateController"
 local VFXController = require(ControllersFolder:WaitForChild("VFXController"))
 
 export type PlayOptions = {
+	PenEgg: string?,
 	Result: Types.HuntResultPayload,
 	SpotPosition: Vector3,
 	GroundY: number,
@@ -91,7 +96,6 @@ export type PlayOptions = {
 	OnCommitResult: () -> (),
 	OnHideLuckBanner: (() -> ())?,
 	SavedFOV: number?,
-	RepeatScale: number?,
 }
 
 type TimelineStep = {
@@ -126,8 +130,9 @@ type SunburstRig = {
 }
 
 type CutsceneContext = {
+	PenEgg: string?,
 	Result: Types.HuntResultPayload,
-	Species: Types.AnimalSpeciesConfig,
+	Species: Types.MonsterSpeciesConfig,
 	Rarity: Types.RarityConfig,
 	FinalSize: Types.SizeTierConfig,
 	Mutation: Types.MutationConfig,
@@ -168,7 +173,7 @@ type CutsceneContext = {
 	EggGlowAlpha: number,
 	EggCrackAlpha: number,
 	-- Camera rig state
-	CamMode: "Hold" | "Egg" | "Animal",
+	CamMode: "Hold" | "Egg" | "Monster",
 	CamOrbitYaw: number,
 	CamDollyAlpha: number,
 	CamTargetRadius: number,
@@ -177,8 +182,6 @@ type CutsceneContext = {
 	-- UI elements
 	BiomePill: Frame,
 	BiomeLabel: TextLabel,
-	OddsLabel: TextLabel,
-	OddsScale: UIScale,
 	TierLabel: TextLabel,
 	TierScale: UIScale,
 	SideWordLeft: TextLabel,
@@ -269,7 +272,7 @@ local function popUIScale(ctx: CutsceneContext, sc: UIScale, fromScale: number, 
 end
 
 -- =============================================================================
--- 3D SUNBURST RIG (Camera-Facing Radial Beams Behind Egg / Animal)
+-- 3D SUNBURST RIG (Camera-Facing Radial Beams Behind Egg / Monster)
 -- =============================================================================
 
 local function createSunburstRig(parent: Folder, centerPos: Vector3): SunburstRig
@@ -321,7 +324,7 @@ local function createSunburstRig(parent: Folder, centerPos: Vector3): SunburstRi
 		table.insert(beams, beam)
 	end
 
-	-- Soft bright center glow behind the egg/animal
+	-- Soft bright center glow behind the egg/monster
 	local coreGlow = Instance.new("ParticleEmitter")
 	coreGlow.Name = "SunburstCoreGlow"
 	coreGlow.Texture = AssetsConfig.VFX.SoftGlow
@@ -377,18 +380,18 @@ local function updateSunburst(ctx: CutsceneContext, dt: number, cam: Camera)
 	local speedBoost = 1.0 + sb.Intensity * 0.65
 	sb.AngleDeg = (sb.AngleDeg + dt * CONFIG.RAY_SPEED * speedBoost * ctx.TimeScale) % 360
 
-	-- Position sunburst directly behind the egg or hatched animal along camera look vector
-	local subjectHeight = if ctx.CamMode == "Animal"
+	-- Position sunburst directly behind the egg or hatched monster along camera look vector
+	local subjectHeight = if ctx.CamMode == "Monster"
 		then math.max(2.2, ctx.CamTargetHeight)
 		else math.max(2.0, (if ctx.EggRig then ctx.EggRig.BaseHeight * ctx.EggScaleY else 3.5))
-	local subjectRadius = if ctx.CamMode == "Animal"
+	local subjectRadius = if ctx.CamMode == "Monster"
 		then math.max(1.8, ctx.CamTargetRadius)
 		else math.max(1.4, (if ctx.EggRig then ctx.EggRig.BaseRadius * ctx.EggScaleXZ else 1.8))
 
 	local subjectCenter = Vector3.new(ctx.Spot.X, ctx.GroundY + subjectHeight * 0.48 + ctx.EggOffsetY, ctx.Spot.Z)
 	local toSubject = subjectCenter - cam.CFrame.Position
 	local lookDir = if toSubject.Magnitude > 0.01 then toSubject.Unit else cam.CFrame.LookVector
-	-- Push cleanly behind the model so depth-testing ALWAYS renders the egg & animal in front!
+	-- Push cleanly behind the model so depth-testing ALWAYS renders the egg & monster in front!
 	local backOffset = math.max(1.4, subjectRadius * 0.95)
 	local burstCenter = subjectCenter + lookDir * backOffset
 	burstCenter = Vector3.new(burstCenter.X, math.max(burstCenter.Y, ctx.GroundY + 1.0), burstCenter.Z)
@@ -585,7 +588,7 @@ local function spawnHatchConfetti(ctx: CutsceneContext, heroHeight: number)
 		Color3.fromRGB(255, 255, 255),
 	}
 
-	-- 1. 3D fluttering confetti cubes & sparkle shower in the world around the animal
+	-- 1. 3D fluttering confetti cubes & sparkle shower in the world around the monster
 	local anchor = Instance.new("Part")
 	anchor.Name = "HatchConfettiAnchor"
 	anchor.Size = Vector3.new(math.max(4, heroHeight * 1.4), 0.5, math.max(4, heroHeight * 1.4))
@@ -688,7 +691,7 @@ local function updateBurstCubes(ctx: CutsceneContext, dt: number)
 end
 
 -- =============================================================================
--- BUILD CUTSCENE UI LAYER (Biome Top, Odds Top, Tier Bottom, Side Pops, Result)
+-- BUILD CUTSCENE UI LAYER (Biome Top, Tier Bottom, Side Pops, Result)
 -- =============================================================================
 
 local function buildCutsceneOverlay(
@@ -736,24 +739,6 @@ local function buildCutsceneOverlay(
 	biomeLbl.Position = UDim2.fromScale(0.5, 0.5)
 	biomeLbl.AnchorPoint = Vector2.new(0.5, 0.5)
 	biomeLbl.ZIndex = 36
-
-	-- Odds "[1 in X]" label above the egg (Frames 3-6)
-	local oddsLbl = UITheme.CreateChunkyLabel(
-		rootLayer,
-		"EggOddsLabel",
-		"",
-		Color3.fromRGB(214, 244, 255),
-		UITheme.Colors.DarkOutline,
-		4.5
-	)
-	oddsLbl.Size = UDim2.fromOffset(480, 62)
-	oddsLbl.Position = UDim2.fromScale(0.5, 0.22)
-	oddsLbl.AnchorPoint = Vector2.new(0.5, 0.5)
-	oddsLbl.Visible = false
-	oddsLbl.ZIndex = 36
-	local oddsScale = Instance.new("UIScale")
-	oddsScale.Scale = 1
-	oddsScale.Parent = oddsLbl
 
 	-- Tier name at the bottom ("BIG", "LARGE", "HUGE"...) (Frames 4-6)
 	local tierLbl = UITheme.CreateChunkyLabel(
@@ -843,7 +828,7 @@ local function buildCutsceneOverlay(
 
 	local resName = UITheme.CreateChunkyLabel(
 		resContainer,
-		"ResultAnimalName",
+		"ResultMonsterName",
 		"GOLD ACID REX",
 		UITheme.Colors.GoldLight,
 		UITheme.Colors.DarkOutline,
@@ -936,8 +921,6 @@ local function buildCutsceneOverlay(
 		RootLayer = rootLayer,
 		BiomePill = biomePill,
 		BiomeLabel = biomeLbl,
-		OddsLabel = oddsLbl,
-		OddsScale = oddsScale,
 		TierLabel = tierLbl,
 		TierScale = tierScale,
 		SideWordLeft = sideLeft,
@@ -966,26 +949,8 @@ local function buildTimelineSteps(ctx: CutsceneContext, targetModel: Model?): { 
 	local result = ctx.Result
 	local finalOrder = ctx.FinalSize.Order
 
-	-- Resolve authoritative climb tiers (server SizeSteps -> fallback to SizesConfig)
-	local oddsByTier: { [Types.SizeTierId]: number } = {}
-	if result.SizeSteps then
-		for _, entry in result.SizeSteps do
-			oddsByTier[entry.SizeId] = entry.OddsDenom
-		end
-	end
-	local function getTierOddsText(sizeId: Types.SizeTierId): string
-		local denom = oddsByTier[sizeId] or SizesConfig.Get(sizeId).BaseOddsDenom
-		if denom <= 0 then
-			return "[0%]"
-		end
-		if denom < 100 and denom % 1 ~= 0 then
-			return string.format("[1 in %.1f]", denom)
-		end
-		return "[1 in " .. NumberFormat.Commas(denom) .. "]"
-	end
-
 	-- =========================================================================
-	-- STEP 1: SLASH "KILL" -> ANIMAL COLLAPSES INTO CRUMPLED FORM + WHITE FLASH
+	-- STEP 1: SLASH "KILL" -> MONSTER COLLAPSES INTO CRUMPLED FORM + WHITE FLASH
 	-- =========================================================================
 	table.insert(steps, {
 		Name = "Collapse",
@@ -994,7 +959,7 @@ local function buildTimelineSteps(ctx: CutsceneContext, targetModel: Model?): { 
 			c.TimeScale = CONFIG.SLOW_MO_SCALE
 			c.CamMode = "Hold"
 
-			-- Hide live world animal immediately so our local collapse clone animates cleanly
+			-- Hide live world monster immediately so our local collapse clone animates cleanly
 			if targetModel and targetModel.Parent then
 				for _, d in targetModel:GetDescendants() do
 					if d:IsA("BasePart") then
@@ -1006,8 +971,8 @@ local function buildTimelineSteps(ctx: CutsceneContext, targetModel: Model?): { 
 			-- Commit server kill immediately (server already rolled result before cutscene)
 			c.CommitResult()
 
-			-- Local animal proxy built via AnimalFactory at Normal scale right at the kill spot
-			local proxy = AnimalFactory.Create(result.SpeciesId, "Normal", "Normal", {
+			-- Local monster proxy built via MonsterFactory at Normal scale right at the kill spot
+			local proxy = MonsterFactory.Create(result.SpeciesId, "Normal", "Normal", {
 				AddOutline = true,
 				IncludeMutationVFX = false,
 				IncludeTierDetail = false,
@@ -1095,7 +1060,7 @@ local function buildTimelineSteps(ctx: CutsceneContext, targetModel: Model?): { 
 				elapsed += dt
 				local u = math.clamp(elapsed / dur, 0, 1)
 				local ease = u * u * (3 - 2 * u)
-				-- Crumple animal inward and flat onto the floor
+				-- Crumple monster inward and flat onto the floor
 				local squashScale = math.max(0.18, 1 - ease * 0.72)
 				local ySquash = math.max(0.14, 1 - ease * 0.84)
 				for _, snap in partSnapshots do
@@ -1168,7 +1133,7 @@ local function buildTimelineSteps(ctx: CutsceneContext, targetModel: Model?): { 
 				)
 			)
 
-			-- Create striped tapered voxel egg using animal's palette + mutation glow tint
+			-- Create striped tapered voxel egg using monster's palette + mutation glow tint
 			local eggRig = VoxelEggs.CreateStripedCutsceneEgg(
 				c.Species.PrimaryColor,
 				c.Species.SecondaryColor,
@@ -1201,10 +1166,7 @@ local function buildTimelineSteps(ctx: CutsceneContext, targetModel: Model?): { 
 			c.CamDollyAlpha = 0
 			c.CamTargetFOV = 58
 
-			-- Show initial tier & odds on top/bottom
-			c.OddsLabel.Visible = true
-			c.OddsLabel.Text = getTierOddsText("Normal")
-			popUIScale(c, c.OddsScale, 0.35, 1.0, 0.25)
+			-- Show initial size tier
 
 			c.TierLabel.Visible = true
 			c.TierLabel.Text = getCleanTierName("Normal")
@@ -1214,7 +1176,7 @@ local function buildTimelineSteps(ctx: CutsceneContext, targetModel: Model?): { 
 			-- Park anchored hero high outside camera frustum at the white-flash transition into EggDrop
 			local heroChar = localPlayer.Character
 			local heroRoot = heroChar and heroChar:FindFirstChild("HumanoidRootPart")
-			if heroRoot and heroRoot:IsA("BasePart") then
+			if not c.PenEgg and heroRoot and heroRoot:IsA("BasePart") then
 				heroRoot.Anchored = true
 				heroRoot.CFrame = CFrame.new(c.Spot + Vector3.new(0, 190, 0))
 				heroRoot.AssemblyLinearVelocity = Vector3.zero
@@ -1303,12 +1265,6 @@ local function buildTimelineSteps(ctx: CutsceneContext, targetModel: Model?): { 
 				Run = function(c: CutsceneContext)
 					c.TimeScale = CONFIG.SLOW_MO_SCALE
 					c.CamMode = "Egg"
-
-					-- Update top odds "[1 in X]" from server/Lucky Hunt odds config + bottom tier name!
-					c.OddsLabel.Visible = true
-					c.OddsLabel.Text = getTierOddsText(tierCfg.Id)
-					c.OddsLabel.TextColor3 = tierCfg.Color:Lerp(Color3.new(1, 1, 1), 0.55)
-					popUIScale(c, c.OddsScale, 1.45, 1.0, 0.28)
 
 					c.TierLabel.Visible = true
 					c.TierLabel.Text = getCleanTierName(tierCfg.Id)
@@ -1437,7 +1393,7 @@ local function buildTimelineSteps(ctx: CutsceneContext, targetModel: Model?): { 
 	local rarityMult = (CONFIG.RARITY_BUILDUP_MULT :: { [string]: number })[result.Rarity] or 1.0
 	local buildupDuration = if finalOrder == 1
 		then CONFIG.NORMAL_SHAKE_DURATION
-		else (CONFIG.FINAL_BASE_SHAKE_DURATION + math.min(0.26, extraTime * rarityMult))
+		else (CONFIG.FINAL_BASE_SHAKE_DURATION + extraTime * rarityMult)
 
 	table.insert(steps, {
 		Name = "FinalBuildup",
@@ -1445,8 +1401,7 @@ local function buildTimelineSteps(ctx: CutsceneContext, targetModel: Model?): { 
 		Run = function(c: CutsceneContext)
 			c.TimeScale = CONFIG.SLOW_MO_SCALE * 0.85
 			c.CamMode = "Egg"
-			c.OddsLabel.Visible = true
-			c.OddsLabel.Text = getTierOddsText(result.SizeId)
+
 			c.TierLabel.Visible = true
 			c.TierLabel.Text = getCleanTierName(result.SizeId)
 			c.TierLabel.TextColor3 = c.FinalSize.Color
@@ -1499,7 +1454,7 @@ local function buildTimelineSteps(ctx: CutsceneContext, targetModel: Model?): { 
 	})
 
 	-- =========================================================================
-	-- STEP 5: HATCH! (White flash, egg bursts into cubes, TRUE-scale animal + confetti)
+	-- STEP 5: HATCH! (White flash, egg bursts into cubes, TRUE-scale monster + confetti)
 	-- =========================================================================
 	table.insert(steps, {
 		Name = "Hatch",
@@ -1507,7 +1462,7 @@ local function buildTimelineSteps(ctx: CutsceneContext, targetModel: Model?): { 
 		Run = function(c: CutsceneContext)
 			c.TimeScale = 1.0
 			c.SkipButton.Visible = false
-			c.OddsLabel.Visible = false
+
 			c.TierLabel.Visible = false
 			c.SideWordLeft.Visible = false
 			c.SideWordRight.Visible = false
@@ -1532,40 +1487,40 @@ local function buildTimelineSteps(ctx: CutsceneContext, targetModel: Model?): { 
 			end
 			c.EggRig = nil
 
-			-- 3. Spawn animal at its TRUE scale via AnimalFactory!
-			local animal = AnimalFactory.Create(result.SpeciesId, result.SizeId, result.MutationId, {
+			-- 3. Spawn monster at its TRUE scale via MonsterFactory!
+			local monster = MonsterFactory.Create(result.SpeciesId, result.SizeId, result.MutationId, {
 				AddOutline = true,
 				IncludeMutationVFX = true,
 				IncludeTierDetail = true,
 			})
-			local hip = (animal:GetAttribute("HipHeight") :: number?) or 2.0
-			local bounds, ext = animal:GetBoundingBox()
-			c.HatchedCenter = animal:GetPivot():PointToObjectSpace(bounds.Position)
+			local hip = (monster:GetAttribute("HipHeight") :: number?) or 2.0
+			local bounds, ext = monster:GetBoundingBox()
+			c.HatchedCenter = monster:GetPivot():PointToObjectSpace(bounds.Position)
 			local heroHeight = math.max(2.2, ext.Y)
 			local heroRadius = math.max(1.8, math.max(ext.X, ext.Z) * 0.5)
 
-			-- Face the animal's FRONT directly toward the low-angle camera (VoxelAnimals face -Z)!
+			-- Face the monster's FRONT directly toward the low-angle camera (VoxelMonsters face -Z)!
 			local faceYaw = c.CamOrbitYaw + math.pi
-			local animalBaseY = c.GroundY + hip
-			animal:PivotTo(CFrame.new(c.Spot.X, animalBaseY, c.Spot.Z) * CFrame.Angles(0, faceYaw, 0))
-			for _, desc in animal:GetDescendants() do
+			local monsterBaseY = c.GroundY + hip
+			monster:PivotTo(CFrame.new(c.Spot.X, monsterBaseY, c.Spot.Z) * CFrame.Angles(0, faceYaw, 0))
+			for _, desc in monster:GetDescendants() do
 				if desc:IsA("BasePart") then
 					desc.CanCollide = false
 					desc.CanQuery = false
 					desc.CanTouch = false
 				end
 			end
-			if animal.PrimaryPart then
-				animal.PrimaryPart.Anchored = true
+			if monster.PrimaryPart then
+				monster.PrimaryPart.Anchored = true
 			end
-			animal.Parent = c.WorldFolder
-			c.HatchedModel = animal
-			c.HatchedBaseY = animalBaseY
+			monster.Parent = c.WorldFolder
+			c.HatchedModel = monster
+			c.HatchedBaseY = monsterBaseY
 			c.HatchedSize = ext
 			c.HatchedBornAt = os.clock()
 
-			-- 4. Update camera framing & sunburst for the animal's TRUE scale!
-			c.CamMode = "Animal"
+			-- 4. Update camera framing & sunburst for the monster's TRUE scale!
+			c.CamMode = "Monster"
 			c.CamTargetHeight = heroHeight
 			c.CamTargetRadius = heroRadius
 			c.CamTargetFOV = 60
@@ -1595,7 +1550,7 @@ local function buildTimelineSteps(ctx: CutsceneContext, targetModel: Model?): { 
 	-- =========================================================================
 	table.insert(steps, {
 		Name = "Result",
-		Duration = 1.22,
+		Duration = 0, -- Wait for player input without scheduling a timer.
 		Run = function(c: CutsceneContext, finishStep: () -> ())
 			c.TimeScale = 1.0
 			c.SkipButton.Visible = false
@@ -1610,7 +1565,7 @@ local function buildTimelineSteps(ctx: CutsceneContext, targetModel: Model?): { 
 			c.ResultNameLabel.TextColor3 = if mutDisp ~= "" then c.Mutation.Color else c.Rarity.PrimaryColor
 
 			-- Rarity directly under name
-			c.ResultRarityLabel.Text = getTierOddsText(result.SizeId)
+			c.ResultRarityLabel.Text = c.Rarity.DisplayName
 			c.ResultRarityLabel.TextColor3 = c.Rarity.LightColor
 
 			-- Optional crisp NEW INDEX pill
@@ -1855,8 +1810,8 @@ local function startMasterRenderLoop(ctx: CutsceneContext)
 
 		-- Keep the orbit inside the arena walls.
 		local hatched = ctx.HatchedModel
-		local safeMinX = BiomesConfig.MapMinX + 6
-		local safeMaxX = BiomesConfig.MapMaxX - 6
+		local safeMinX = if ctx.PenEgg then -math.huge else BiomesConfig.MapMinX + 6
+		local safeMaxX = if ctx.PenEgg then math.huge else BiomesConfig.MapMaxX - 6
 		if ctx.CamMode == "Egg" then
 			if cam.CameraType ~= Enum.CameraType.Scriptable then
 				cam.CameraType = Enum.CameraType.Scriptable
@@ -1879,7 +1834,7 @@ local function startMasterRenderLoop(ctx: CutsceneContext)
 			local lerpAlpha = 1 - math.exp(-dt * 6.5)
 			cam.CFrame = cam.CFrame:Lerp(CFrame.lookAt(desiredPos, lookTarget), lerpAlpha)
 			cam.FieldOfView += (ctx.CamTargetFOV - cam.FieldOfView) * (1 - math.exp(-dt * 6))
-		elseif ctx.CamMode == "Animal" and hatched and hatched.Parent and hatched.PrimaryPart then
+		elseif ctx.CamMode == "Monster" and hatched and hatched.Parent and hatched.PrimaryPart then
 			if cam.CameraType ~= Enum.CameraType.Scriptable then
 				cam.CameraType = Enum.CameraType.Scriptable
 			end
@@ -1915,7 +1870,7 @@ local function startMasterRenderLoop(ctx: CutsceneContext)
 			cam.CFrame = base * CFrame.new(offset.X, center.Y + hop * 0.5, offset.Z)
 		end
 
-		-- 4. Update 3D sunburst rays behind egg / animal (with mutation tint!)
+		-- 4. Update 3D sunburst rays behind egg / monster (with mutation tint!)
 		if ctx.Sunburst then
 			ctx.Sunburst.Color = getMutationGlowColor(ctx.Result.MutationId, ctx.Rarity, ctx.HueClock)
 			updateSunburst(ctx, dt, cam)
@@ -1966,7 +1921,7 @@ function EggHatchCutscene.Play(options: PlayOptions): boolean
 	activeIsRunning = true
 
 	local result = options.Result
-	local species = AnimalsConfig.Get(result.SpeciesId) or AnimalsConfig.List[1]
+	local species = MonstersConfig.Get(result.SpeciesId) or MonstersConfig.List[1]
 	local rarity = RaritiesConfig.Get(result.Rarity)
 	local finalSize = SizesConfig.Get(result.SizeId)
 	local mutation = SizesConfig.GetMutation(result.MutationId)
@@ -2016,6 +1971,7 @@ function EggHatchCutscene.Play(options: PlayOptions): boolean
 	masterMaid:GiveTask(ui.RootLayer)
 
 	local ctx: CutsceneContext = {
+		PenEgg = options.PenEgg,
 		Result = result,
 		Species = species,
 		Rarity = rarity,
@@ -2063,8 +2019,6 @@ function EggHatchCutscene.Play(options: PlayOptions): boolean
 		CamTargetFOV = 58,
 		BiomePill = ui.BiomePill,
 		BiomeLabel = ui.BiomeLabel,
-		OddsLabel = ui.OddsLabel,
-		OddsScale = ui.OddsScale,
 		TierLabel = ui.TierLabel,
 		TierScale = ui.TierScale,
 		SideWordLeft = ui.SideWordLeft,
@@ -2090,7 +2044,15 @@ function EggHatchCutscene.Play(options: PlayOptions): boolean
 	-- Temporarily hide local hero overhead BillboardGuis (name/$/s badge) during close-up reveal; always restore!
 	if char then
 		for _, desc in char:GetDescendants() do
-			if desc:IsA("BillboardGui") and desc.Enabled then
+			if options.PenEgg and desc:IsA("BasePart") then
+				local previous = desc.LocalTransparencyModifier
+				desc.LocalTransparencyModifier = 1
+				masterMaid:GiveTask(function()
+					if desc.Parent then
+						desc.LocalTransparencyModifier = previous
+					end
+				end)
+			elseif desc:IsA("BillboardGui") and desc.Enabled then
 				desc.Enabled = false
 				masterMaid:GiveTask(function()
 					if desc.Parent then
@@ -2121,9 +2083,11 @@ function EggHatchCutscene.Play(options: PlayOptions): boolean
 	end)
 
 	local steps = buildTimelineSteps(ctx, options.TargetModel)
-	if options.RepeatScale and options.RepeatScale < 1 then
-		for _, step in steps do
-			step.Duration *= if step.Name == "Result" then 0.72 else 0.58
+	if options.PenEgg then
+		table.remove(steps, 1)
+		local title = ui.BiomePill:FindFirstChild("BiomeName")
+		if title and title:IsA("TextLabel") then
+			title.Text = string.upper(options.PenEgg)
 		end
 	end
 	startMasterRenderLoop(ctx)
@@ -2155,7 +2119,7 @@ function EggHatchCutscene.Play(options: PlayOptions): boolean
 	masterMaid:DoCleaning()
 
 	-- Restore camera subject & FOV cleanly on abort (HuntCutsceneController also restores on Outro)
-	if ctx.Aborted then
+	if ctx.Aborted and not options.PenEgg then
 		local curCam = Workspace.CurrentCamera
 		if curCam then
 			curCam.CameraType = Enum.CameraType.Custom

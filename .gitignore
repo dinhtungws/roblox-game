@@ -1,0 +1,42 @@
+# --- Roblox / Rojo / Tooling ---
+build.rbxl
+build.rbxlx
+*.rbxl
+*.rbxlx
+*.rbxl.lock
+*.rbxlx.lock
+sourcemap.json
+roblox.yml
+Packages/
+ServerPackages/
+DevPackages/
+
+# --- Blender ---
+*.blend1
+*.blend2
+*.blend@
+*.bphys
+blender_cache/
+textures_tmp/
+
+# --- Python (Asset & Texture Generators) ---
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# --- Environment, Logs & Secrets ---
+.env
+.env.local
+*.log
+*.tmp
+
+# --- OS & IDE ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*.log

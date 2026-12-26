@@ -1,0 +1,33 @@
+{
+  "name": "AnimalShowcase",
+  "tree": {
+    "$className": "DataModel",
+    "Players": {
+      "$className": "Players",
+      "$properties": {
+        "CharacterAutoLoads": false
+      }
+    },
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "Config": {
+        "$path": "../../src/replicated/Config"
+      },
+      "Shared": {
+        "$path": "../../src/replicated/Shared"
+      }
+    },
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "StarterPlayerScripts": {
+        "$className": "StarterPlayerScripts",
+        "AnimalAnimatorController": {
+          "$path": "../../src/client/Controllers/AnimalAnimatorController.luau"
+        },
+        "Showcase": {
+          "$path": "Showcase.client.luau"
+        }
+      }
+    }
+  }
+}

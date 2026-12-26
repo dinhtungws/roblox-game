@@ -251,6 +251,8 @@ local function assemble(weaponId: string, anchored: boolean, options: CreateOpti
 	local mirror = if options and options.MirrorOffhand then -1 else 1
 	if options and options.HandleOnly then
 		model:SetAttribute("ClientBlade", true)
+		-- Grip.mount needs the variant before the client attaches the visible mesh.
+		model:SetAttribute("PilotVariant", variants[weaponId])
 	else
 		local pair = anchored and VoxelWeapons.IsDualWield(styleId) and not (options and options.SingleBlade)
 		if not mountPilot(weaponId, model, handle, anchored, mirror < 0, pair) then
