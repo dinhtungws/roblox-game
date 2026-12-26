@@ -1,0 +1,72 @@
+  bm.to_mesh(o.data);bm.free()
+def material(name,alpha=False):
+ m=b.data.materials.new(name);m.use_nodes=True
+ nt=m.node_tree;bs=nt.nodes.get('Principled BSDF')
+ tex=nt.nodes.new('ShaderNodeTexImage');tex.image=b.data.images.load(str(p/(name+'.png')));tex.image.pack()
+ tex.location=(-420,200);nt.links.new(tex.outputs[0],bs.inputs['Base Color'])
+ if alpha:nt.links.new(tex.outputs[1],bs.inputs['Alpha'])
+ bs.inputs['Roughness'].default_value=.75
+ return m
+wood=material('Bark');leaves=material('Canopy',True)
+for j,o in parts.items():
+ if j.startswith('Light'):continue
+ me=o.data;uv=me.uv_layers.new()
+ for i,m in enumerate(me.materials):
+  if m.name.endswith(('_A','_P')) or m.name.startswith('Cedar'):me.materials[i]=wood
+ for f in me.polygons:
+  for l in f.loop_indices:
+   x,y,z=me.vertices[me.loops[l].vertex_index].co
+   uv.data[l].uv=((x+.52*y+.18*z)*2.4+.5,z*1.35+.37*y)
+ if not j.startswith(('Arm','Leg')):continue
+ side=1 if j.endswith('R') else -1
+ idx=len(me.materials);me.materials.append(wood);me.materials.append(leaves)
+ bm=bmesh.new();bm.from_mesh(me);layer=bm.loops.layers.uv.active
+ def join(a,c,mat,reverse=False):
+  for k in range(len(a)-1):
+   for tri in [(a[k],c[k],c[k+1]),(a[k],c[k+1],a[k+1])]:
+    if (side<0)!=reverse:tri=tri[::-1]
+    f=bm.faces.new([pt for pt,uv in tri]);f.material_index=idx+mat;f.smooth=True
+    for loop,(_,uv) in zip(f.loops,tri):loop[layer].uv=uv
+ def point(pt,u,v):
+  return bm.verts.new((side*pt.x,pt.y,pt.z)),(u,v)
+ def leaf(origin,d,w,length,drop,hue,tilt):
+  tangent=V((-d.y,d.x,0));curl=rng.uniform(-.038,.038);roll=rng.uniform(-.6,.6)
+  for i in range(5):
+   t=i/4;theta=tilt+roll*t
+   mid=origin+length*t*d+tangent*curl*t*t+V((0,0,.046*sin(pi*t)-drop*t*t))
+   row=[]
+   for k in (-1,0,1):
+    pt=mid+k*w*(tangent*cos(theta)+V((0,0,sin(theta))))+V((0,0,.014*(1-abs(k))*sin(pi*t)))
+    row.append(point(pt,((hue%2)+.5+k*.499)/2,(1-hue//2+.001+.998*t)/2))
+   if i:join(prev,row,1)
+   prev=row
+ if j.startswith('Arm'):
+  for tier,n in enumerate([10,9,7]):
+   for k in range(n):
+    a=(k/(n-1)-.5)*4.24+rng.uniform(-.11,.11)+tier*.08
+    d=V((cos(a),sin(a),0))
+    base=V((.246,-.009,.67+.017*tier))+d*.035
+    leaf(base,d,rng.uniform(.051,.072),(.325-.038*tier)*rng.uniform(.91,1.07)*(1-.34*abs(d.y)),.142-.066*tier+rng.uniform(-.03,.028),rng.choice([[2,3,2],[1,2,1],[0,0,1]][tier]),rng.uniform(-.38,.38))
+ else:
+  for q,(steps,num,thick) in enumerate([(20,5,.037),(20,5,.028),(12,4,.016),(12,4,.013)]):
+   def path(t):
+    angle=[-2.96,.08,-.6,-2.4][q]+[5.96,-6.35,-3.8,3.85][q]*t+.19*sin(9*t+q)+side*.33
+    z=.044+.162*t+.021*sin(t*8+q+side*.43)+(.027 if q==2 else 0)
+    r=.076+.023*sin(pi*t)+.013*sin(9*t+q)+(.013 if q>1 else 0)
+    return V((.228-.043*t+r*cos(angle),-.029+r*sin(angle),z))
+   for i in range(steps+1):
+    t=i/steps;pt=path(t);axis=(path(t+.001)-path(t-.001)).normalized()
+    u=axis.cross(V((0,0,1))).normalized();v=axis.cross(u)
+    radius=thick*(.36+.7*sin(pi*t)**.5)*(.95+.12*sin(14*t+q))
+    row=[]
+    for k in range(num):
+     a=k*2*pi/num+1.57*t
+     row.append(point(pt+radius*(cos(a)*u+sin(a)*v),k/num*.54,t*1.19+q*.22))
+    row.append((row[0][0],(.54,t*1.19+q*.22)))
+    if i:join(prev,row,0,True)
+    prev=row
+  for k in range(4):
+   a=-2.1+.54*k;d=V((cos(a),sin(a),0))
+   leaf(V((.203,-.029,.1+.043*(k%2)))+d*.087,d,.012,.041,-.009,1+k%3,.28)
+ bm.to_mesh(me);bm.free()
+

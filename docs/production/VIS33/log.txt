@@ -1,0 +1,254 @@
+00:00.610  blend            | Read blend: "D:\projects\roblox-game\assets\models\eclipse\monsters\SlashForMonster.blend"
+D:\projects\roblox-game\docs\production\VIS33\build.py:25: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m=b.data.materials.new(name);m.diffuse_color=(*rgb,1);m.use_nodes=True;m.node_tree.nodes.get("Principled BSDF").inputs["Base Color"].default_value=m.diffuse_color;o.data.materials.append(m)
+BlenderMCP addon registered
+Body [(-0.215, -0.177, 0.314), (0.215, 0.164, 0.627)]
+Light_Body [(-0.137, -0.188, 0.34), (0.137, 0.101, 0.637)]
+Head [(-0.211, -0.138, 0.58), (0.211, 0.043, 0.947)]
+Leg_L [(-0.208, -0.137, 0.0), (0.003, 0.072, 0.38)]
+Arm_L [(-0.392, -0.123, 0.201), (-0.128, 0.1, 0.738)]
+Light_Arm_L [(-0.341, -0.132, 0.176), (-0.221, 0.033, 0.593)]
+Light_Head [(-0.135, -0.132, 0.633), (0.135, 0.042, 0.897)]
+Leg_R [(-0.006, -0.137, 0.0), (0.203, 0.071, 0.381)]
+Arm_R [(0.122, -0.123, 0.201), (0.392, 0.1, 0.738)]
+Light_Arm_R [(0.221, -0.132, 0.176), (0.339, 0.032, 0.592)]
+Wing_L [(-0.434, 0.02, 0.295), (-0.03, 0.135, 0.737)]
+Wing_R [(0.032, 0.02, 0.295), (0.434, 0.135, 0.737)]
+TRIS 7862
+
+FBX export starting... 'D:\\projects\\roblox-game\\docs\\production\\VIS33\\RootColossus.fbx'
+(bpy.data.armatures['Root Colossus'], 'POSE')
+(bpy.data.armatures['Root Colossus'], 'POSE')
+(bpy.data.armatures['Root Colossus'], 'POSE')
+(bpy.data.armatures['Root Colossus'], 'POSE')
+(bpy.data.armatures['Root Colossus'], 'POSE')
+(bpy.data.armatures['Root Colossus'], 'POSE')
+(bpy.data.armatures['Root Colossus'], 'POSE')
+(bpy.data.armatures['Root Colossus'], 'POSE')
+(bpy.data.armatures['Root Colossus'], 'POSE')
+(bpy.data.armatures['Root Colossus'], 'POSE')
+(bpy.data.armatures['Root Colossus'], 'POSE')
+(bpy.data.armatures['Root Colossus'], 'POSE')
+export finished in 0.1979 sec.
+INFO Draco is available, use library at D:\Tools\Blender\blender-5.3.1-windows-x64\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at D:\Tools\Blender\blender-5.3.1-windows-x64\blender.shared\bf_intern_meshopt_bridge.dll
+12:02:43 | INFO: Starting glTF 2.0 export
+12:02:43 | INFO: Extracting primitive: Arm_L
+12:02:43 | INFO: Primitives created: 18
+12:02:43 | INFO: Extracting primitive: Arm_R
+12:02:43 | INFO: Primitives created: 18
+12:02:43 | INFO: Extracting primitive: Body
+12:02:43 | INFO: Primitives created: 10
+12:02:43 | INFO: Extracting primitive: Head
+12:02:43 | INFO: Primitives created: 12
+12:02:43 | INFO: Extracting primitive: Leg_L
+12:02:43 | INFO: Primitives created: 12
+12:02:43 | INFO: Extracting primitive: Leg_R
+12:02:43 | INFO: Primitives created: 12
+12:02:43 | INFO: Extracting primitive: Light_Arm_L
+12:02:43 | INFO: Primitives created: 1
+12:02:43 | INFO: Extracting primitive: Light_Arm_R
+12:02:43 | INFO: Primitives created: 1
+12:02:43 | INFO: Extracting primitive: Light_Body
+12:02:43 | INFO: Primitives created: 1
+12:02:43 | INFO: Extracting primitive: Light_Head
+12:02:43 | INFO: Primitives created: 1
+12:02:43 | INFO: Extracting primitive: Wing_L
+12:02:43 | INFO: Primitives created: 5
+12:02:43 | INFO: Extracting primitive: Wing_R
+12:02:43 | INFO: Primitives created: 5
+12:02:43 | INFO: Finished glTF 2.0 export in 0.4310290813446045 s
+00:02.328  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\Front.png'
+00:02.438  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\Hero.png'
+D:\projects\roblox-game\docs\production\VIS33\build.py:130: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat=b.data.materials.new('Slate');mat.diffuse_color=(.016,.045,.044,1);mat.use_nodes=True;mat.node_tree.nodes.get("Principled BSDF").inputs["Base Color"].default_value=mat.diffuse_color;ground.data.materials.append(mat)
+00:05.860  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\Preview.png'
+00:21.063  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\Angle0.png'
+00:34.938  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\Angle1.png'
+00:51.094  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\Angle2.png'
+00:51.469  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\000.png'
+00:51.782  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\001.png'
+00:52.032  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\002.png'
+00:52.297  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\003.png'
+00:52.594  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\004.png'
+00:52.813  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\005.png'
+00:53.016  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\006.png'
+00:53.203  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\007.png'
+00:53.453  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\008.png'
+00:53.828  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\009.png'
+00:54.094  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\010.png'
+00:54.313  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\011.png'
+00:54.532  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\012.png'
+00:54.782  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\013.png'
+00:55.032  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\014.png'
+00:55.266  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\015.png'
+00:55.547  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\016.png'
+00:55.813  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\017.png'
+00:56.125  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\018.png'
+00:56.485  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\019.png'
+00:56.735  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\020.png'
+00:56.985  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\021.png'
+00:57.297  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\022.png'
+00:57.625  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\023.png'
+00:57.938  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\024.png'
+00:58.219  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\025.png'
+00:58.594  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\026.png'
+00:58.969  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\027.png'
+00:59.282  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\028.png'
+00:59.563  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\029.png'
+00:59.828  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\030.png'
+01:00.063  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\031.png'
+01:00.297  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\032.png'
+01:00.532  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\033.png'
+01:00.735  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\034.png'
+01:00.938  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\035.png'
+01:01.125  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\036.png'
+01:01.407  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\037.png'
+01:01.641  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\038.png'
+01:01.875  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\039.png'
+01:02.063  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\040.png'
+01:02.250  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\041.png'
+01:02.453  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\042.png'
+01:02.688  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\043.png'
+01:02.922  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\044.png'
+01:03.172  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\045.png'
+01:03.360  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\046.png'
+01:03.563  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\047.png'
+01:03.766  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\048.png'
+01:04.000  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\049.png'
+01:04.250  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\050.png'
+01:04.469  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\051.png'
+01:04.672  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\052.png'
+01:05.000  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\053.png'
+01:05.328  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\054.png'
+01:05.641  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\055.png'
+01:05.907  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\056.png'
+01:06.125  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\057.png'
+01:06.344  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\058.png'
+01:06.594  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\059.png'
+01:06.860  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\060.png'
+01:07.094  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\061.png'
+01:07.297  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\062.png'
+01:07.500  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\063.png'
+01:07.719  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\064.png'
+01:07.969  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\065.png'
+01:08.203  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\066.png'
+01:08.407  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\067.png'
+01:08.610  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\068.png'
+01:08.797  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\069.png'
+01:09.016  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\070.png'
+01:09.250  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\071.png'
+01:09.500  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\072.png'
+01:09.703  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\073.png'
+01:09.907  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\074.png'
+01:10.110  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\075.png'
+01:10.344  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\076.png'
+01:10.578  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\077.png'
+01:10.813  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\078.png'
+01:11.032  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\079.png'
+01:11.219  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\080.png'
+01:11.407  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\081.png'
+01:11.641  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\082.png'
+01:11.875  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\083.png'
+01:12.110  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\084.png'
+01:12.313  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\085.png'
+01:12.516  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\086.png'
+01:12.703  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\087.png'
+01:13.000  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\088.png'
+01:13.297  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\089.png'
+01:13.563  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\090.png'
+01:13.828  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\091.png'
+01:14.047  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\092.png'
+01:14.313  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\093.png'
+01:14.547  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\094.png'
+01:14.766  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\095.png'
+01:14.969  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\096.png'
+01:15.157  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\097.png'
+01:15.360  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\098.png'
+01:15.594  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\099.png'
+01:15.813  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\100.png'
+01:16.032  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\101.png'
+01:16.219  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\102.png'
+01:16.407  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\103.png'
+01:16.594  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\104.png'
+01:16.844  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\105.png'
+01:17.063  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\106.png'
+01:17.297  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\107.png'
+01:17.485  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\108.png'
+01:17.688  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\109.png'
+01:17.907  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\110.png'
+01:18.157  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\111.png'
+01:18.391  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\112.png'
+01:18.610  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\113.png'
+01:18.797  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\114.png'
+01:18.985  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\115.png'
+01:19.188  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\116.png'
+01:19.422  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\117.png'
+01:19.657  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\118.png'
+01:19.860  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\119.png'
+01:20.063  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\120.png'
+01:20.250  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\121.png'
+01:20.453  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\122.png'
+01:20.688  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\123.png'
+01:20.938  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\124.png'
+01:21.141  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\125.png'
+01:21.344  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\126.png'
+01:21.532  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\127.png'
+01:21.782  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\128.png'
+01:22.094  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\129.png'
+01:22.407  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\130.png'
+01:22.719  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\131.png'
+01:23.063  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\132.png'
+01:23.375  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\133.png'
+01:23.641  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\134.png'
+01:23.891  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\135.png'
+01:24.094  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\136.png'
+01:24.297  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\137.png'
+01:24.532  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\138.png'
+01:24.750  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\139.png'
+01:24.985  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\140.png'
+01:25.188  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\141.png'
+01:25.375  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\142.png'
+01:25.578  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\143.png'
+01:25.797  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\144.png'
+01:26.032  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\145.png'
+01:26.250  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\146.png'
+01:26.453  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\147.png'
+01:26.657  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\148.png'
+01:27.016  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\149.png'
+01:27.266  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\150.png'
+01:27.532  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\151.png'
+01:27.766  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\152.png'
+01:28.000  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\153.png'
+01:28.219  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\154.png'
+01:28.453  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\155.png'
+01:28.688  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\156.png'
+01:28.891  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\157.png'
+01:29.094  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\158.png'
+01:29.297  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\159.png'
+01:29.500  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\160.png'
+01:29.735  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\161.png'
+01:29.985  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\162.png'
+01:30.188  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\163.png'
+01:30.391  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\164.png'
+01:30.578  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\165.png'
+01:30.782  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\166.png'
+01:31.032  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\167.png'
+01:31.266  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\168.png'
+01:31.485  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\169.png'
+01:31.688  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\170.png'
+01:31.891  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\171.png'
+01:32.188  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\172.png'
+01:32.516  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\173.png'
+01:32.797  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\174.png'
+01:33.032  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\175.png'
+01:33.250  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\176.png'
+01:33.500  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\177.png'
+01:33.735  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\178.png'
+01:33.969  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS33\frames\179.png'
+
+Info: Saved as "RootColossus.blend"
+BlenderMCP addon unregistered
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

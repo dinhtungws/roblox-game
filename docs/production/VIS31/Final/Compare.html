@@ -1,0 +1,7 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rồng trắng · VIS31</title>
+<style>body{background:#0b1026;color:white;margin:3vw auto;max-width:1200px;font:16px system-ui}section{position:relative;aspect-ratio:16/9;overflow:hidden}img{width:100%;display:block}#source{position:absolute;width:206.279%;left:-53.14%;top:-27.1%}#overlay{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}input{width:100%;accent-color:cyan}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,470px),1fr));gap:14px}p{color:#bdceff}</style>
+<h1>Rồng trắng · VIS31</h1><p>Ảnh gốc bên trái · Blender bên phải. Kéo thanh trượt để đối chiếu đường viền.</p>
+<section><img src="Front.png"><div id="overlay"><img id="source" src="Source.png"></div></section>
+<input type="range" aria-label="So sánh" oninput="document.getElementById('overlay').style.clipPath='inset(0 '+(100-this.value)+'% 0 0)'">
+<p>Các góc khuất được tự dựng từ ảnh chính diện. Ánh sáng và quầng sáng thuộc cảnh Blender.</p>
+<main><img src="ThreeQuarter.png"><img src="Side.png"><img src="Back.png"><img src="Top.png"></main>

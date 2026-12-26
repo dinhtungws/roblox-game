@@ -1,0 +1,72 @@
+00:00.672  blend            | Read blend: "D:\projects\roblox-game\assets\models\eclipse\monsters\SlashForMonster.blend"
+D:\projects\roblox-game\docs\production\VIS34\build.py:25: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m=b.data.materials.new(name);m.diffuse_color=(*rgb,1);m.use_nodes=True;m.node_tree.nodes.get("Principled BSDF").inputs["Base Color"].default_value=m.diffuse_color;o.data.materials.append(m)
+D:\projects\roblox-game\docs\production\VIS34\build.py:44: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m=b.data.materials.new(name);m.use_nodes=True
+BlenderMCP addon registered
+Body [(-0.215, -0.177, 0.314), (0.215, 0.164, 0.627)]
+Light_Body [(-0.137, -0.188, 0.34), (0.137, 0.101, 0.637)]
+Head [(-0.211, -0.138, 0.58), (0.211, 0.043, 0.947)]
+Leg_L [(-0.208, -0.137, 0.0), (0.003, 0.072, 0.38)]
+Arm_L [(-0.392, -0.123, 0.201), (-0.128, 0.1, 0.738)]
+Light_Arm_L [(-0.341, -0.132, 0.176), (-0.221, 0.033, 0.593)]
+Light_Head [(-0.135, -0.132, 0.633), (0.135, 0.042, 0.897)]
+Leg_R [(-0.006, -0.137, 0.0), (0.203, 0.071, 0.381)]
+Arm_R [(0.122, -0.123, 0.201), (0.392, 0.1, 0.738)]
+Light_Arm_R [(0.221, -0.132, 0.176), (0.339, 0.032, 0.592)]
+Wing_L [(-0.434, 0.02, 0.295), (-0.03, 0.135, 0.737)]
+Wing_R [(0.032, 0.02, 0.295), (0.434, 0.135, 0.737)]
+TRIS 7882
+
+FBX export starting... 'D:\\projects\\roblox-game\\docs\\production\\VIS34\\RootColossus.fbx'
+(bpy.data.armatures['Root Colossus'], 'POSE')
+(bpy.data.armatures['Root Colossus'], 'POSE')
+(bpy.data.armatures['Root Colossus'], 'POSE')
+(bpy.data.armatures['Root Colossus'], 'POSE')
+(bpy.data.armatures['Root Colossus'], 'POSE')
+(bpy.data.armatures['Root Colossus'], 'POSE')
+(bpy.data.armatures['Root Colossus'], 'POSE')
+(bpy.data.armatures['Root Colossus'], 'POSE')
+(bpy.data.armatures['Root Colossus'], 'POSE')
+(bpy.data.armatures['Root Colossus'], 'POSE')
+(bpy.data.armatures['Root Colossus'], 'POSE')
+(bpy.data.armatures['Root Colossus'], 'POSE')
+export finished in 0.1509 sec.
+INFO Draco is available, use library at D:\Tools\Blender\blender-5.3.1-windows-x64\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at D:\Tools\Blender\blender-5.3.1-windows-x64\blender.shared\bf_intern_meshopt_bridge.dll
+12:08:08 | INFO: Starting glTF 2.0 export
+12:08:08 | INFO: Extracting primitive: Arm_L
+12:08:08 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+12:08:08 | INFO: Primitives created: 15
+12:08:08 | INFO: Extracting primitive: Arm_R
+12:08:08 | INFO: Primitives created: 15
+12:08:08 | INFO: Extracting primitive: Body
+12:08:08 | INFO: Primitives created: 10
+12:08:08 | INFO: Extracting primitive: Head
+12:08:08 | INFO: Primitives created: 12
+12:08:08 | INFO: Extracting primitive: Leg_L
+12:08:08 | INFO: Primitives created: 12
+12:08:08 | INFO: Extracting primitive: Leg_R
+12:08:08 | INFO: Primitives created: 12
+12:08:08 | INFO: Extracting primitive: Light_Arm_L
+12:08:08 | INFO: Primitives created: 1
+12:08:08 | INFO: Extracting primitive: Light_Arm_R
+12:08:08 | INFO: Primitives created: 1
+12:08:08 | INFO: Extracting primitive: Light_Body
+12:08:08 | INFO: Primitives created: 1
+12:08:08 | INFO: Extracting primitive: Light_Head
+12:08:08 | INFO: Primitives created: 1
+12:08:08 | INFO: Extracting primitive: Wing_L
+12:08:08 | INFO: Primitives created: 5
+12:08:08 | INFO: Extracting primitive: Wing_R
+12:08:08 | INFO: Primitives created: 5
+12:08:09 | INFO: Finished glTF 2.0 export in 0.3999505043029785 s
+<string>:10: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+00:36.391  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS34\Test.png'
+00:39.406  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS34\TestB.png'
+
+Info: Saved as "RootColossus.blend"
+BlenderMCP addon unregistered
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
