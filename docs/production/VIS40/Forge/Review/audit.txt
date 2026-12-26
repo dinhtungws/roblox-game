@@ -1,0 +1,15 @@
+01_Dawn Katana.glb 2900
+02_Moonfang Dagger.glb 2900
+03_Gale Rapier.glb 2900
+04_Dusk Claymore.glb 2900
+05_Sunfire Axe.glb 2900
+06_Tidal Cutlass.glb 2900
+07_Frostfang.glb 2900
+08_Rime Fangs.glb 2900
+09_Storm Maul.glb 2900
+10_Rift Reaver.glb 2900
+11_Dragon Cleaver.glb 2900
+12_Phoenix Flamberge.glb 2900
+13_Astral Chakram.glb 2900
+14_Emerald Seraph.glb 2900
+15_Glacial Sovereign.glb 2899

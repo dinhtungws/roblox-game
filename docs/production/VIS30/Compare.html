@@ -1,0 +1,41 @@
+<!doctype html><html lang=vi><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Blade Hunt · Xưởng quái</title>
+<style>
+body{background:#080f20;color:#effaff;font:16px system-ui;margin:auto;padding:3vw;max-width:1300px}small{color:#72eddb;letter-spacing:3px}h1{margin:8px 0 20px}button,select,a{background:#1e304c;color:white;font:inherit;border:0;padding:10px 14px;border-radius:10px;cursor:pointer;display:inline-block;margin:3px}button:hover,a:hover{background:#356088}canvas{display:block;width:100%;height:min(56vw,65vh);background:radial-gradient(ellipse at 50% 56%,#394674,#131d36);touch-action:none;cursor:grab;border-radius:20px}section{display:flex;text-align:center}b{flex:1;padding:12px}b+b{color:#72eddb}img{width:100%;border-radius:12px}p{color:#b9c8df}input{vertical-align:middle}article{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+</style><small>BLADE HUNT　/　VIS 30</small><h1>Đối chiếu tạo hình 3D</h1>
+<button onclick="step(-1)">‹</button><select id=pick onchange="show()"></select><button onclick="step(1)">›</button>
+<button onclick="ref=!ref;show()">Rồng mẫu ⇄ Bản cũ</button><span id=views></span><button onclick="spin=!spin">Xoay / Dừng</button>
+<section><b id=old></b><b id=fresh></b></section>
+<canvas id=c></canvas><p>Kéo để xoay hai mẫu · Thu phóng <input id=zoom type=range min=40 max=280 value=100 oninput="draw()"> · Mesh Blender ở tư thế gốc, căn vừa từng khung. Các mặt khuất trong ảnh mẫu do nhóm tự thiết kế.</p>
+<h2>Roblox Studio · Play</h2><p id=group></p><article><a id=left><img id=l>Trước ↗</a><a id=right><img id=r>Sau ↗</a></article>
+<script src=dragon.js></script><script src=models.js></script><script>
+const names={"blizzard_yeti":"Blizzard Oni","aurora_stag":"Aurora Oracle","chick":"Root Colossus","wild_rabbit":"Bloom Golem","red_fox":"Sprite Druid","meadow_boar":"Fungal Spore","forest_stag":"Leaf Wyrm","emerald_drake":"Treant Guardian","sand_viper":"Sand Sphinx","dune_coyote":"Cactus Brute","canyon_ram":"Sand Scorpion","obsidian_scorpion":"Dune Wraith","sunfire_condor":"Pyramid Sentinel","pharaoh_sphinx":"Bone-Dust Titan","frost_penguin":"Frost King","arctic_wolf":"Wendigo Frost","ice_grizzly":"Ice Crystal","frost_mammoth":"Snow Yeti","celestial_kitsune":"Avalanche Golem","crystal_wyrm":"Glacier Wyrm","robo_pup":"Forge Mech","drill_mole":"Cyber Sentry","neon_mantis":"Clockwork Titan","mecha_gorilla":"Tread Tanker","mecha_rex":"Drone Overlord","overclock_dragon":"Scrap Juggernaut","star_hopper":"Void Horror","void_panther":"Xeno Behemoth","cosmos_stag":"Nebula Archon","crystal_golem":"Meteorite Golem","cosmic_drake":"Bio-Parasite","nebula_leviathan":"Abyssal Lord"};const keys=Object.keys(models[0]),gl=c.getContext('webgl',{antialias:true}),P=gl.createProgram()
+function shader(t,s){let h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(h));gl.attachShader(P,h)}
+shader(gl.VERTEX_SHADER,`attribute vec3 pos,col,n;uniform vec4 angle;uniform vec2 scale;varying vec3 rgb;
+vec3 rot(vec3 p){float x=p.x*angle.x+p.z*angle.y,z=p.z*angle.x-p.x*angle.y;return vec3(x,p.y*angle.z-z*angle.w,z*angle.z+p.y*angle.w);}
+void main(){vec3 p=rot(pos);gl_Position=vec4(p.xy*scale,p.z*.3,1.);vec3 N=rot(n);rgb=col*(.66+.45*abs(dot(N,normalize(vec3(-.45,.85,-.6)))))+vec3(.07,.1,.16)*pow(1.-abs(N.z),3.);}`)
+shader(gl.FRAGMENT_SHADER,'precision mediump float;varying vec3 rgb;void main(){gl_FragColor=vec4(rgb,1.);}')
+gl.linkProgram(P);gl.useProgram(P);gl.enable(gl.DEPTH_TEST)
+let ref=false;let yaw=-.5,pitch=.17,spin=false,parts=[]
+function mesh(rows){
+let arr=[],lo=[Infinity,Infinity,Infinity],hi=lo.map(x=>-x)
+for(let [,v,f] of rows){for(let i=0;i<f.length;i+=4){
+let t=f.slice(i+1,i+4).map(j=>v.slice(j*3-3,j*3)),[a,b,d]=t,u=b.map((x,k)=>x-a[k]),w=d.map((x,k)=>x-a[k]),n=u.map((x,k)=>u[(k+1)%3]*w[(k+2)%3]-u[(k+2)%3]*w[(k+1)%3]),len=Math.hypot(...n)||1,h=f[i]<0?-1-f[i]:f[i]
+for(let p of t){p.forEach((x,k)=>{lo[k]=Math.min(x,lo[k]);hi[k]=Math.max(x,hi[k])});arr.push(...p,...[16,8,0].map(s=>((h>>s)&255)/255),...n.map(x=>x/len))}}}
+let size=Math.max(...hi.map((x,k)=>x-lo[k]))
+for(let i=0;i<arr.length;i+=9)for(let j=0;j<3;j++)arr[i+j]=(arr[i+j]-(lo[j]+hi[j])/2)*1.7/size
+let buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.STATIC_DRAW);return {buffer,count:arr.length/9}}
+function draw(){
+let W=c.width=Math.floor(c.clientWidth*devicePixelRatio/2)*2,H=c.height=c.clientHeight*devicePixelRatio
+gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
+gl.uniform4f(gl.getUniformLocation(P,'angle'),Math.cos(yaw),Math.sin(yaw),Math.cos(pitch),Math.sin(pitch))
+let s=Math.min(W/2,H)*zoom.value/100
+gl.uniform2f(gl.getUniformLocation(P,'scale'),2*s/W,s/H)
+parts.forEach(({buffer,count},i)=>{gl.viewport(i*W/2,0,W/2,H);gl.enable(gl.SCISSOR_TEST);gl.scissor(i*W/2,0,W/2,H);gl.bindBuffer(gl.ARRAY_BUFFER,buffer);['pos','col','n'].forEach((name,j)=>{let a=gl.getAttribLocation(P,name);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,36,12*j)});gl.drawArrays(gl.TRIANGLES,0,count);gl.disable(gl.SCISSOR_TEST)})}
+function show(){parts.forEach(p=>gl.deleteBuffer(p.buffer));parts=models.map((m,i)=>mesh(ref&&!i?dragon():m[pick.value]));old.textContent=(ref?'Rồng trắng · phác thảo · ':'Trước · ')+parts[0].count/3+' tris';fresh.textContent='Sau · '+parts[1].count/3+' tris';let k=Math.floor(pick.selectedIndex/4);group.textContent=keys.slice(4*k,4*k+4).map(id=>names[id]).join('　/　');left.href=l.src='Old'+(k+1)+'.jpg';right.href=r.src='New'+(k+1)+'.jpg';draw()}
+function step(n){pick.selectedIndex=(pick.selectedIndex+n+32)%32;show()}
+keys.forEach((k,i)=>pick.add(new Option((i+1)+' · '+names[k],k)))
+for(let [label,y,p] of [['Trước',0,0],['¾',-.65,.2],['Bên',1.57,0],['Sau',3.142,0],['Trên',0,1.57],['Dưới',0,-1.57]]){let b=document.createElement('button');b.textContent=label;b.onclick=()=>{spin=false;yaw=y;pitch=p;draw()};views.append(b)}
+let x,y;c.onpointerdown=e=>{spin=false;c.setPointerCapture(e.pointerId);x=e.clientX;y=e.clientY};c.onpointermove=e=>{if(c.hasPointerCapture(e.pointerId)){yaw-=(e.clientX-x)*.01;pitch+=(e.clientY-y)*.01;x=e.clientX;y=e.clientY;draw()}}
+window.onresize=draw;show();function animate(){if(spin){yaw+=.012;draw()}requestAnimationFrame(animate)}animate()
+</script></html>
+

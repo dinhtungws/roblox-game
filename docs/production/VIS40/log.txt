@@ -1,0 +1,66 @@
+00:00.203  reports          | WARNING Unable to open 'C:\Users\ADMIN\AppData\Roaming\Blender Foundation\Blender\5.3\config\userpref.blend': Permission denied
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+Extensions: writing cache failed ([WinError 183] Cannot create a file when that file already exists: 'C:\\Users\\ADMIN\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\extensions\\.cache').
+FBX version: 7400
+Dawn Katana <Vector (0.4762, 0.1014, 1.5966)> ['wooden_katana0', 'wooden_katana1', 'wooden_katana2', 'wooden_katana3', 'wooden_katana4', 'wooden_katana5']
+D:\projects\roblox-game\docs\production\VIS40\refs.py:18: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes=True;t=m.node_tree;t.nodes.clear();N=t.nodes.new;L=t.links.new
+00:24.203  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS40\01_Dawn Katana.png'
+Extensions: writing cache failed ([WinError 183] Cannot create a file when that file already exists: 'C:\\Users\\ADMIN\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\extensions\\.cache').
+FBX version: 7400
+Moonfang Dagger <Vector (0.5266, 0.1014, 1.1933)> ['iron_kunai_blade0', 'iron_kunai_blade1', 'iron_kunai_blade2', 'iron_kunai_blade3', 'iron_kunai_blade4', 'iron_kunai_blade5']
+00:48.657  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS40\02_Moonfang Dagger.png'
+Extensions: writing cache failed ([WinError 183] Cannot create a file when that file already exists: 'C:\\Users\\ADMIN\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\extensions\\.cache').
+FBX version: 7400
+Gale Rapier <Vector (0.5770, 0.1014, 1.5966)> ['gale_wind_katana0', 'gale_wind_katana1', 'gale_wind_katana2', 'gale_wind_katana3', 'gale_wind_katana4', 'gale_wind_katana5']
+01:08.578  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS40\03_Gale Rapier.png'
+Extensions: writing cache failed ([WinError 183] Cannot create a file when that file already exists: 'C:\\Users\\ADMIN\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\extensions\\.cache').
+FBX version: 7400
+Dusk Claymore <Vector (0.6667, 0.1014, 1.7059)> ['dusk_mace0', 'dusk_mace1', 'dusk_mace2', 'dusk_mace3', 'dusk_mace4', 'dusk_mace5']
+01:32.797  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS40\04_Dusk Claymore.png'
+Extensions: writing cache failed ([WinError 183] Cannot create a file when that file already exists: 'C:\\Users\\ADMIN\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\extensions\\.cache').
+FBX version: 7400
+Sunfire Axe <Vector (0.7166, 0.1014, 1.3221)> ['sunstone_cleaver0', 'sunstone_cleaver1', 'sunstone_cleaver2', 'sunstone_cleaver3', 'sunstone_cleaver4', 'sunstone_cleaver5']
+02:11.969  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS40\05_Sunfire Axe.png'
+Extensions: writing cache failed ([WinError 183] Cannot create a file when that file already exists: 'C:\\Users\\ADMIN\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\extensions\\.cache').
+FBX version: 7400
+Tidal Cutlass <Vector (0.6203, 0.1014, 1.4174)> ['coral_fan0', 'coral_fan1', 'coral_fan2', 'coral_fan3', 'coral_fan4', 'coral_fan5']
+02:41.188  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS40\06_Tidal Cutlass.png'
+Extensions: writing cache failed ([WinError 183] Cannot create a file when that file already exists: 'C:\\Users\\ADMIN\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\extensions\\.cache').
+FBX version: 7400
+Frostfang <Vector (0.7171, 0.1014, 1.7367)> ['frostbite_greatsword0', 'frostbite_greatsword1', 'frostbite_greatsword2', 'frostbite_greatsword3', 'frostbite_greatsword4', 'frostbite_greatsword5']
+03:05.032  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS40\07_Frostfang.png'
+Extensions: writing cache failed ([WinError 183] Cannot create a file when that file already exists: 'C:\\Users\\ADMIN\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\extensions\\.cache').
+FBX version: 7400
+Rime Fangs <Vector (0.3978, 0.1014, 1.5070)> ['twin_fang_blades0', 'twin_fang_blades1', 'twin_fang_blades2', 'twin_fang_blades3', 'twin_fang_blades4', 'twin_fang_blades5']
+03:21.297  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS40\08_Rime Fangs.png'
+Extensions: writing cache failed ([WinError 183] Cannot create a file when that file already exists: 'C:\\Users\\ADMIN\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\extensions\\.cache').
+FBX version: 7400
+Storm Maul <Vector (0.9468, 0.1429, 1.1812)> ['stormbreaker_odachi0', 'stormbreaker_odachi1', 'stormbreaker_odachi2', 'stormbreaker_odachi3', 'stormbreaker_odachi4', 'stormbreaker_odachi5']
+04:01.641  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS40\09_Storm Maul.png'
+Extensions: writing cache failed ([WinError 183] Cannot create a file when that file already exists: 'C:\\Users\\ADMIN\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\extensions\\.cache').
+FBX version: 7400
+Rift Reaver <Vector (0.6835, 0.1014, 1.6134)> ['void_rift_katana0', 'void_rift_katana1', 'void_rift_katana2', 'void_rift_katana3', 'void_rift_katana4', 'void_rift_katana5']
+04:21.828  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS40\10_Rift Reaver.png'
+Extensions: writing cache failed ([WinError 183] Cannot create a file when that file already exists: 'C:\\Users\\ADMIN\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\extensions\\.cache').
+FBX version: 7400
+Dragon Cleaver <Vector (0.6639, 0.1064, 1.5322)> ['dragon_halberd0', 'dragon_halberd1', 'dragon_halberd2', 'dragon_halberd3', 'dragon_halberd4', 'dragon_halberd5']
+04:45.047  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS40\11_Dragon Cleaver.png'
+Extensions: writing cache failed ([WinError 183] Cannot create a file when that file already exists: 'C:\\Users\\ADMIN\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\extensions\\.cache').
+FBX version: 7400
+Phoenix Flamberge <Vector (0.9244, 0.1014, 1.6134)> ['crimson_demon_blade0', 'crimson_demon_blade1', 'crimson_demon_blade2', 'crimson_demon_blade3', 'crimson_demon_blade4', 'crimson_demon_blade5']
+05:11.407  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS40\12_Phoenix Flamberge.png'
+Extensions: writing cache failed ([WinError 183] Cannot create a file when that file already exists: 'C:\\Users\\ADMIN\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\extensions\\.cache').
+FBX version: 7400
+Astral Chakram <Vector (1.1469, 0.1014, 1.0971)> ['astral_chakram0', 'astral_chakram1', 'astral_chakram2', 'astral_chakram3', 'astral_chakram4', 'astral_chakram5']
+06:23.516  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS40\13_Astral Chakram.png'
+Extensions: writing cache failed ([WinError 183] Cannot create a file when that file already exists: 'C:\\Users\\ADMIN\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\extensions\\.cache').
+FBX version: 7400
+Emerald Seraph <Vector (0.8235, 0.1014, 1.8204)> ['celestial_rail_blade0', 'celestial_rail_blade1', 'celestial_rail_blade2', 'celestial_rail_blade3', 'celestial_rail_blade4', 'celestial_rail_blade5']
+06:47.094  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS40\14_Emerald Seraph.png'
+Extensions: writing cache failed ([WinError 183] Cannot create a file when that file already exists: 'C:\\Users\\ADMIN\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\extensions\\.cache').
+FBX version: 7400
+Glacial Sovereign <Vector (0.7451, 0.1014, 1.8543)> ['glacial_sovereign0', 'glacial_sovereign1', 'glacial_sovereign2', 'glacial_sovereign3', 'glacial_sovereign4', 'glacial_sovereign5']
+07:12.125  render           | Saved: 'D:\projects\roblox-game\docs\production\VIS40\15_Glacial Sovereign.png'
+
+Blender quit
