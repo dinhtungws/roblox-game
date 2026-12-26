@@ -1,0 +1,21 @@
+{
+  "id": "spirit_kitsune",
+  "mesh_count": 11,
+  "parts": [
+    "Body",
+    "Head",
+    "Leg_FL",
+    "Leg_FR",
+    "Leg_BL",
+    "Leg_BR",
+    "Tail_1",
+    "Tail_2",
+    "Tail_3",
+    "Tail_4",
+    "Tail_5"
+  ],
+  "triangles": 132,
+  "height_meters": 1.486,
+  "expected_studs_height": 5.31,
+  "fbx": "assets/models/animals/spirit_kitsune.fbx"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "iron_kunai_blade",
+  "mesh_count": 1,
+  "triangles": 892,
+  "extents_meters": {
+    "x": 0.5266,
+    "y": 0.1064,
+    "z": 1.1933
+  },
+  "expected_studs_length": 4.26,
+  "fbx": "assets/models/eclipse/weapons/iron_kunai_blade.fbx"
+}

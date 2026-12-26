@@ -1,0 +1,107 @@
+{
+  "task_id": "SECRET10",
+  "blade_pair_id": 132,
+  "scene": "S08",
+  "title": "Aftermath & Chiburi Recovery — Dissipating Clouds, Ash & Settling Reflection",
+  "timing_source": "src/client/Modules/SecretDuel.luau",
+  "start_s": 8.74,
+  "end_s": 10.0,
+  "beat_timestamps_s": [
+    8.74,
+    8.85,
+    9.32,
+    10.0
+  ],
+  "center_safe_zone": "45% clear center preserved for Hero & Monster silhouette readability",
+  "reduced_flash_supported": true,
+  "palette": {
+    "arena": [
+      "#0D061A",
+      "#26104A",
+      "#9148EB",
+      "#DABCFF",
+      "#F5BC66"
+    ],
+    "attacks": [
+      "#050007",
+      "#820416",
+      "#FF1630",
+      "#FF3A4C",
+      "#FFF4F6",
+      "#FFFFFF"
+    ]
+  },
+  "origin_and_license": {
+    "author": "Antigravity (Role 06 - VFX Artist)",
+    "tools": "Blender 5.3.1 (BLENDER_EEVEE) + Python (NumPy, SciPy, Pillow) — 100% free local tools; optional AI concept refs in S02/S04 from built-in free image-generator",
+    "particlefx_mcp_note": "MCP particlefx unavailable in active MCP servers; generated via free local procedural/Blender pipeline per AGENTS.md",
+    "license": "100% Original Project Asset (Blade Hunt / FrostbladeWilds) — No third-party copyrighted content"
+  },
+  "preview_sheet": "assets/vfx/SECRET10/S08/S08_Preview_Sheet.png",
+  "assets": [
+    {
+      "file": "assets/vfx/SECRET10/S08/FB_S08_AftermathAshSettle_4x4.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "size_bytes": 282208,
+      "role": "flipbook_4x4",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_ratio": 0.8759,
+      "grid": "4x4",
+      "frames": 16,
+      "fps": 16,
+      "loop": true
+    },
+    {
+      "file": "assets/vfx/SECRET10/S08/S08_BG_AftermathSky_Clean.png",
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGB",
+      "size_bytes": 170270,
+      "role": "background_clean"
+    },
+    {
+      "file": "assets/vfx/SECRET10/S08/S08_Keyframe_AftermathChiburi_16x9.png",
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGB",
+      "size_bytes": 1799120,
+      "role": "keyframe_16x9"
+    },
+    {
+      "file": "assets/vfx/SECRET10/S08/VFX_S08_DissipatingClouds.png",
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGBA",
+      "size_bytes": 1340568,
+      "role": "vfx_overlay_rgba",
+      "alpha_min": 0,
+      "alpha_max": 223,
+      "transparent_ratio": 0.523
+    },
+    {
+      "file": "assets/vfx/SECRET10/S08/VFX_S08_FallingAsh_Embers.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "size_bytes": 106979,
+      "role": "vfx_overlay_rgba",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_ratio": 0.9046
+    },
+    {
+      "file": "assets/vfx/SECRET10/S08/VFX_S08_SettlingReflection.png",
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGBA",
+      "size_bytes": 804252,
+      "role": "vfx_overlay_rgba",
+      "alpha_min": 0,
+      "alpha_max": 229,
+      "transparent_ratio": 0.583
+    }
+  ]
+}

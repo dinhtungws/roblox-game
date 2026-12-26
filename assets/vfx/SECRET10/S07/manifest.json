@@ -1,0 +1,186 @@
+{
+  "task_id": "SECRET10",
+  "blade_pair_id": 132,
+  "scene": "S07",
+  "title": "3-Stage Delayed Black Flash Detonations & Impact Frames",
+  "timing_source": "src/client/Modules/SecretDuel.luau",
+  "start_s": 7.62,
+  "end_s": 8.74,
+  "beat_timestamps_s": [
+    7.62,
+    7.98,
+    8.32
+  ],
+  "center_safe_zone": "45% clear center preserved for Hero & Monster silhouette readability",
+  "reduced_flash_supported": true,
+  "palette": {
+    "arena": [
+      "#0D061A",
+      "#26104A",
+      "#9148EB",
+      "#DABCFF",
+      "#F5BC66"
+    ],
+    "attacks": [
+      "#050007",
+      "#820416",
+      "#FF1630",
+      "#FF3A4C",
+      "#FFF4F6",
+      "#FFFFFF"
+    ]
+  },
+  "origin_and_license": {
+    "author": "Antigravity (Role 06 - VFX Artist)",
+    "tools": "Blender 5.3.1 (BLENDER_EEVEE) + Python (NumPy, SciPy, Pillow) — 100% free local tools; optional AI concept refs in S02/S04 from built-in free image-generator",
+    "particlefx_mcp_note": "MCP particlefx unavailable in active MCP servers; generated via free local procedural/Blender pipeline per AGENTS.md",
+    "license": "100% Original Project Asset (Blade Hunt / FrostbladeWilds) — No third-party copyrighted content"
+  },
+  "preview_sheet": "assets/vfx/SECRET10/S07/S07_Preview_Sheet.png",
+  "assets": [
+    {
+      "file": "assets/vfx/SECRET10/S07/FB_S07_BlackFlashDetonation_4x4.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "size_bytes": 1042087,
+      "role": "flipbook_4x4",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_ratio": 0.4572,
+      "grid": "4x4",
+      "frames": 16,
+      "fps": 24,
+      "loop": false
+    },
+    {
+      "file": "assets/vfx/SECRET10/S07/S07_BG_DetonationArena_Clean.png",
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGBA",
+      "size_bytes": 3196490,
+      "role": "background_clean",
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparent_ratio": 0.0
+    },
+    {
+      "file": "assets/vfx/SECRET10/S07/S07_Keyframe_DelayedDetonation_16x9.png",
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGB",
+      "size_bytes": 2113587,
+      "role": "keyframe_16x9"
+    },
+    {
+      "file": "assets/vfx/SECRET10/S07/S07_Keyframe_ReducedFlash_16x9.png",
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGB",
+      "size_bytes": 2151535,
+      "role": "keyframe_reduced_flash"
+    },
+    {
+      "file": "assets/vfx/SECRET10/S07/VFX_S07_ExplosionDome_ForceField.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "size_bytes": 385586,
+      "role": "vfx_overlay_rgba",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_ratio": 0.3321
+    },
+    {
+      "file": "assets/vfx/SECRET10/S07/VFX_S07_ImpactFrame_Hit1_762_BW_Bisect.png",
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGBA",
+      "size_bytes": 241717,
+      "role": "impact_frame_overlay",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_ratio": 0.1368
+    },
+    {
+      "file": "assets/vfx/SECRET10/S07/VFX_S07_ImpactFrame_Hit2_798_CrimsonInvert.png",
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGBA",
+      "size_bytes": 160750,
+      "role": "impact_frame_overlay",
+      "alpha_min": 0,
+      "alpha_max": 252,
+      "transparent_ratio": 0.1548,
+      "center45_mean_alpha": 1.27
+    },
+    {
+      "file": "assets/vfx/SECRET10/S07/VFX_S07_ImpactFrame_Hit3_832_Climax.png",
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGBA",
+      "size_bytes": 234425,
+      "role": "impact_frame_overlay",
+      "alpha_min": 0,
+      "alpha_max": 252,
+      "transparent_ratio": 0.1556,
+      "center45_mean_alpha": 1.27
+    },
+    {
+      "file": "assets/vfx/SECRET10/S07/VFX_S07_ImpactFrame_ReducedFlash.png",
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGBA",
+      "size_bytes": 209023,
+      "role": "impact_frame_reduced_flash",
+      "alpha_min": 0,
+      "alpha_max": 145,
+      "transparent_ratio": 0.1605,
+      "center45_mean_alpha": 0.52
+    },
+    {
+      "file": "assets/vfx/SECRET10/S07/VFX_S07_ImplodingVoidCore.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "size_bytes": 486942,
+      "role": "vfx_overlay_rgba",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_ratio": 0.3917
+    },
+    {
+      "file": "assets/vfx/SECRET10/S07/VFX_S07_RazorShards_Debris.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "size_bytes": 202482,
+      "role": "vfx_overlay_rgba",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_ratio": 0.8385
+    },
+    {
+      "file": "assets/vfx/SECRET10/S07/VFX_S07_RupturePillar_Vertical.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "size_bytes": 249830,
+      "role": "vfx_overlay_rgba",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_ratio": 0.3999
+    },
+    {
+      "file": "assets/vfx/SECRET10/S07/VFX_S07_ShockwaveRing.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "size_bytes": 335196,
+      "role": "vfx_overlay_rgba",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_ratio": 0.6167
+    }
+  ]
+}

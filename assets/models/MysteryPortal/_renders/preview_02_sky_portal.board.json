@@ -1,0 +1,19 @@
+{
+  "title": "3D ASSET 1  \u2022  Prop_Mystery_SkyPortal_01 (Overhead Celestial Rift Portal)",
+  "subtitle": "Total: 1906 tris  \u2022  Diameter: ~22 studs  \u2022  Independent spinning GyroRingA + GyroRingB + VortexCore",
+  "panels": [
+    [
+      "D:\\projects\\roblox-game\\assets\\models\\MysteryPortal\\_renders\\sky_34.png",
+      "Hero 3/4 Elevated View"
+    ],
+    [
+      "D:\\projects\\roblox-game\\assets\\models\\MysteryPortal\\_renders\\sky_under.png",
+      "Worm's-Eye View (Act 1 RiftOpen)"
+    ],
+    [
+      "D:\\projects\\roblox-game\\assets\\models\\MysteryPortal\\_renders\\sky_top.png",
+      "Top Orthographic Silhouette"
+    ]
+  ],
+  "out_path": "D:\\projects\\roblox-game\\assets\\models\\MysteryPortal\\preview_02_sky_portal.png"
+}

@@ -1,0 +1,122 @@
+{
+  "pack_id": "SECRET10",
+  "blade_pair_task": 132,
+  "role": "06 VFX Artist",
+  "total_duration_s": 10.0,
+  "timing_reference": "src/client/Modules/SecretDuel.luau",
+  "cadence_reference": "D:/Downloads/0307f0fb-bdf1-4470-a2eb-21664e93695e.mp4 (original stylized redesign)",
+  "master_storyboard": "assets/vfx/SECRET10/SECRET10_Master_Storyboard_16x9.png",
+  "scene_count": 8,
+  "total_asset_files": 65,
+  "scenes": [
+    {
+      "scene": "S01",
+      "title": "Wide Opening — Night Sky, Swirling Moon & Mirror Arena",
+      "start_s": 0.0,
+      "end_s": 0.62,
+      "beats": [
+        0.0,
+        0.35
+      ],
+      "manifest": "assets/vfx/SECRET10/S01/manifest.json",
+      "preview": "assets/vfx/SECRET10/S01/S01_Preview_Sheet.png",
+      "asset_count": 7
+    },
+    {
+      "scene": "S02",
+      "title": "Blitz Twin Cross-Cleave & Clash Sparks",
+      "start_s": 0.62,
+      "end_s": 1.57,
+      "beats": [
+        0.85,
+        1.45
+      ],
+      "manifest": "assets/vfx/SECRET10/S02/manifest.json",
+      "preview": "assets/vfx/SECRET10/S02/S02_Preview_Sheet.png",
+      "asset_count": 7
+    },
+    {
+      "scene": "S03",
+      "title": "Counter-Slam, Root Colossus Vines, Floating Pillars & Orbital Ring",
+      "start_s": 1.57,
+      "end_s": 2.85,
+      "beats": [
+        2.15
+      ],
+      "manifest": "assets/vfx/SECRET10/S03/manifest.json",
+      "preview": "assets/vfx/SECRET10/S03/S03_Preview_Sheet.png",
+      "asset_count": 7
+    },
+    {
+      "scene": "S04",
+      "title": "Act 2 Triple Combo — Vertical, Horizontal, Rising & Speed Streaks",
+      "start_s": 2.85,
+      "end_s": 5.65,
+      "beats": [
+        3.55,
+        4.2,
+        4.85
+      ],
+      "manifest": "assets/vfx/SECRET10/S04/manifest.json",
+      "preview": "assets/vfx/SECRET10/S04/S04_Preview_Sheet.png",
+      "asset_count": 7
+    },
+    {
+      "scene": "S05",
+      "title": "Deep Iaido Charge — Inward Suction, Void Core Eclipse & Blade Glint",
+      "start_s": 5.65,
+      "end_s": 6.92,
+      "beats": [
+        5.65,
+        6.65,
+        6.92
+      ],
+      "manifest": "assets/vfx/SECRET10/S05/manifest.json",
+      "preview": "assets/vfx/SECRET10/S05/S05_Preview_Sheet.png",
+      "asset_count": 8
+    },
+    {
+      "scene": "S06",
+      "title": "Pass-Through Slice — Afterimage, Spatial Tear, Lightning & 3 Impact Frames",
+      "start_s": 6.65,
+      "end_s": 7.62,
+      "beats": [
+        6.92,
+        6.953,
+        6.987
+      ],
+      "manifest": "assets/vfx/SECRET10/S06/manifest.json",
+      "preview": "assets/vfx/SECRET10/S06/S06_Preview_Sheet.png",
+      "asset_count": 10
+    },
+    {
+      "scene": "S07",
+      "title": "3-Stage Delayed Black Flash Detonations & Impact Frames",
+      "start_s": 7.62,
+      "end_s": 8.74,
+      "beats": [
+        7.62,
+        7.98,
+        8.32
+      ],
+      "manifest": "assets/vfx/SECRET10/S07/manifest.json",
+      "preview": "assets/vfx/SECRET10/S07/S07_Preview_Sheet.png",
+      "asset_count": 13
+    },
+    {
+      "scene": "S08",
+      "title": "Aftermath & Chiburi Recovery — Dissipating Clouds, Ash & Settling Reflection",
+      "start_s": 8.74,
+      "end_s": 10.0,
+      "beats": [
+        8.74,
+        8.85,
+        9.32,
+        10.0
+      ],
+      "manifest": "assets/vfx/SECRET10/S08/manifest.json",
+      "preview": "assets/vfx/SECRET10/S08/S08_Preview_Sheet.png",
+      "asset_count": 6
+    }
+  ]
+}

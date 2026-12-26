@@ -1,0 +1,12 @@
+{
+  "id": "dusk_mace",
+  "mesh_count": 1,
+  "triangles": 1436,
+  "extents_meters": {
+    "x": 0.6667,
+    "y": 0.1064,
+    "z": 1.7059
+  },
+  "expected_studs_length": 6.09,
+  "fbx": "assets/models/eclipse/weapons/dusk_mace.fbx"
+}

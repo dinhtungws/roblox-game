@@ -1,0 +1,19 @@
+{
+  "id": "golden_boar",
+  "mesh_count": 9,
+  "parts": [
+    "Body",
+    "Head",
+    "Leg_FL",
+    "Leg_FR",
+    "Leg_BL",
+    "Leg_BR",
+    "Tail",
+    "Tusk_L",
+    "Tusk_R"
+  ],
+  "triangles": 108,
+  "height_meters": 0.982,
+  "expected_studs_height": 3.51,
+  "fbx": "assets/models/animals/golden_boar.fbx"
+}

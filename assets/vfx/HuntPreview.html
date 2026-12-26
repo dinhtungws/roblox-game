@@ -1,0 +1,89 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Blade Hunt • VFX</title>
+<style>
+body{background:#090d16;color:#edf7ff;font:16px system-ui;margin:4vh auto;width:min(96%,1060px)}
+header,footer,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}
+small,a{color:#88ccef}h1{font-size:25px}canvas{width:100%;border-radius:14px;display:block;margin:15px 0}
+button,select{background:#1a2437;color:white;border:1px solid #38445c;padding:12px;border-radius:9px;cursor:pointer}
+button.on{background:#a6ecff;color:#091827}input{width:100%;accent-color:#87e7ff}footer{margin-top:24px;font-size:14px}
+</style>
+<header><div><small>BLADE HUNT　 /　 VFX 01</small><h1>Uy áp & nhát chém</h1></div>
+<nav><button class="on">Phối hợp</button><button>Kiếm</button><button>Haki</button></nav></header>
+<canvas width="1200" height="640"></canvas>
+<input type="range" min="0" max="2200" value="0" aria-label="Tua">
+<header><nav><button id="play">Tạm dừng</button><button id="hit">Xem lúc chạm</button>
+<select aria-label="Tốc độ"><option value=".5">0,5×</option><option value="1">1×</option><option value=".25">0,25×</option></select></nav><output></output></header>
+<footer>Mẫu tham chiếu trong ParticleFX Studio
+<a href="https://www.particlefx.studio/studio?preset=anime-combat%2FanimeThunderSlash" target="_blank" rel="noopener">Thunder Slash ↗</a>
+<a href="https://www.particlefx.studio/studio?preset=anime-combat%2FanimeRedRageAura" target="_blank" rel="noopener">Red Rage Aura ↗</a></footer>
+<script>
+const $=s=>document.querySelector(s),c=$('canvas').getContext('2d'),bar=$('input'),P=Math.PI,M=Math,cl=x=>M.max(0,M.min(1,x)),rand=i=> (M.sin(i*431.1)*3573%1+1)%1
+let t=0,last=0,run=true,mode=0
+function pause(v){run=!v;$('#play').textContent=v?'Phát':'Tạm dừng'}
+$('#play').onclick=()=>pause(run)
+$('#hit').onclick=()=>{t=1.06;pause(true)}
+bar.oninput=()=>{pause(true);t=bar.value/1000}
+document.querySelectorAll('header:first-of-type button').forEach((b,i,a)=>b.onclick=()=>{mode=i;a.forEach(x=>x.classList.toggle('on',x===b));t=0;pause(false)})
+function line(pts,color,w=0,glow=0){
+c.beginPath();for(let p of pts)c.lineTo(...p)
+c.shadowColor=color;c.shadowBlur=glow
+if(w){c.lineWidth=w;c.strokeStyle=color;c.stroke()}else{c.fillStyle=color;c.fill()}c.shadowBlur=0}
+function halo(x,y,r,col){let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,col+'00');c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)}
+function ring(x,y,r,h,col,w){c.beginPath();c.ellipse(x,y,r,r*h,0,0,2*P);c.strokeStyle=col;c.lineWidth=w;c.stroke()}
+function draw(now){
+if(run)t=(t+M.min(50,now-last)*$('select').value/1000)%2.2
+last=now;bar.value=t*1000
+let d=t-1,q=t-.48,s=cl((t-.81)/.24),angle=-2.2+2.95*s*s
+$('output').textContent=(t<.48?'Tụ lực':t<.81?'Bùng uy áp':d<0?'Vung kiếm':d<.14?'Chạm đích':'Dư âm')+'　'+t.toFixed(2)+' s'
+c.fillStyle='#101525';c.fillRect(0,0,1200,640);halo(630,330,595,'#39536c')
+for(let j=0;j<3;j++){let pts=[[0,510]];for(let i=0;i<=40;i++)pts.push([30*i,180+87*j+125*rand(i+j*20)+68*M.sin(i*.4)]);line([...pts,[1200,520]],['#23374e','#18293e','#111c2b'][j])}
+c.fillStyle='#0c1421';c.fillRect(0,485,1200,155)
+for(let i=0;i<75;i++)line([[rand(i)*1200,490+rand(i+2)*150],[rand(i)*1200+80*rand(i+1),490+rand(i+2)*150]],'#223347',1)
+c.save();c.translate(510,335)
+if(mode!==1){
+let a=cl(t*3)*cl((1.36-t)*3)
+c.globalAlpha=a;halo(0,0,170+110*cl(q*6),'#d6093f')
+if(q>0){
+c.globalAlpha=a*cl(1-q*1.55)
+for(let k=0;k<3;k++)ring(0,131,30+550*(1-M.exp(-5*q))-k*12,.18,k?'#ac173d':'#ff6680',4-k)
+for(let i=0;i<11;i++){
+let b=i*.571+.2,seed=M.floor(q*12)+i*91,L=(250+rand(i)*220)*cl(q*9),pts=[]
+for(let k=0;k<=15;k++){let r=45+L*k/15,v=(rand(seed+k)-.5)*64
+pts.push([r*M.cos(b)-v*M.sin(b),.64*r*M.sin(b)+v*M.cos(b)])}
+for(let k=0;k<3;k++){let p=k?pts.slice(4*k,4*k+5).map(([x,y],j)=>[x+j*9,y-j*18]):pts
+line(p,'#ff0038',k?4:11,14);line(p,'#100516',k?2:6)}
+}}
+c.globalAlpha=a
+for(let i=1;i<80;i++){let f=(t*1.3+rand(i))%1,x=(rand(i+5)-.5)*(180+f*250),y=150-f*350
+line([[x,y],[x+3,y+rand(i+2)*21]],'#ff3657',2,6)}
+c.globalAlpha=1}
+// Hunter silhouette and blade pivot
+line([[-75,151],[-28,34],[-57,70],[-39,-46],[-18,-62],[-25,-99],[7,-111],[26,-94],[20,-60],[43,-41],[30,28],[77,153],[38,153],[0,68],[-39,153]],'#070b16')
+line([[-28,-56],[-130,-78],[-190,-49],[-142,-60],[-38,-32]],'#cf274c')
+line([[3,-85],[20,-88]],'#fc6071',3,6)
+c.translate(22,-18)
+c.save();c.rotate(angle);line([[-24,0],[64,0]],'#060c14',19)
+line([[61,-26],[61,26]],'#dfbc78',7)
+line([[66,-7],[251,-5],[280,0],[251,6],[66,7]],mode===2?'#9eaab7':'#96eaff',0,mode===2?0:16)
+c.restore()
+if(mode!==2){
+let a=cl((1.44-t)*3.5)*cl(s*4)
+c.globalAlpha=a
+for(let j=0;j<5;j++){
+let pts=[],end=angle-.05*j,start=M.max(-2.2,end-2.45),R=275-j*13+cl(d*4)*44
+for(let k=0;k<=90;k++){let u=k/90,b=start+(end-start)*u,r=R*(.78+.22*u);pts.push([r*M.cos(b),r*M.sin(b)])}
+for(let k=90;k>=0;k--){let u=k/90,b=start+(end-start)*u,r=R*(.78+.22*u)-(j?4:43)*M.sin(u*P);pts.push([r*M.cos(b),r*M.sin(b)])}
+line(pts,['#40aaff','#f6ffff','#b1fdff','#508cff','#6ddfff'][j],0,14)}
+if(d>=0){
+c.translate(239,-72);let f=1-M.exp(-6*d)
+c.globalAlpha=cl(1-d*2);ring(0,0,12+163*f,.93,'#77dfff',3)
+for(let i=1;i<=56;i++){let b=i*2.4,r=(55+rand(i)*262)*f,x=M.cos(b)*r,y=M.sin(b)*r
+line([[x,y],[x*.83,y*.83]],i%4?'#86eaff':'#fff5cf',1+rand(i)*3,5)}
+c.globalAlpha=cl(1-d*5);halo(0,0,126,'#97f4ff')
+for(let j=0;j<4;j++){c.rotate(P/2);line([[-9,0],[0,-(j%2?62:158)],[9,0]],'#ffffff',0,16)}
+}}
+c.restore();requestAnimationFrame(draw)}
+if(location.hash==='#hit')$('#hit').click()
+if(location.hash==='#haki'){t=.65;pause(true)}
+requestAnimationFrame(draw)
+</script></html>

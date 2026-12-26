@@ -1,0 +1,15 @@
+{
+  "title": "3D ASSET 3  \u2022  Prop_Mystery_AltarRing_01 (3D Ground Magic Circle Frame)",
+  "subtitle": "Total: 1282 tris  \u2022  Diameter: ~19 studs  \u2022  Obsidian-Gold Beveled Ring + 8 Rune Pylons + Layered Magic Circle",
+  "panels": [
+    [
+      "D:\\projects\\roblox-game\\assets\\models\\MysteryPortal\\_renders\\altar_34.png",
+      "3/4 Perspective with Glowing Magic Circle"
+    ],
+    [
+      "D:\\projects\\roblox-game\\assets\\models\\MysteryPortal\\_renders\\altar_top.png",
+      "Top-Down Alignment Check"
+    ]
+  ],
+  "out_path": "D:\\projects\\roblox-game\\assets\\models\\MysteryPortal\\preview_04_altar_ring.png"
+}

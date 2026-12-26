@@ -1,0 +1,12 @@
+{
+  "id": "glacial_sovereign",
+  "mesh_count": 1,
+  "triangles": 828,
+  "extents_meters": {
+    "x": 0.5938,
+    "y": 0.0913,
+    "z": 1.6541
+  },
+  "expected_studs_length": 5.905,
+  "fbx": "assets/models/swords/glacial_sovereign.fbx"
+}

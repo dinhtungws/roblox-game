@@ -1,0 +1,12 @@
+{
+  "id": "thunder_odachi",
+  "mesh_count": 4,
+  "triangles": 82,
+  "extents_meters": {
+    "x": 0.18,
+    "y": 0.061,
+    "z": 1.984
+  },
+  "expected_studs_length": 7.09,
+  "fbx": "assets/models/swords/thunder_odachi.fbx"
+}

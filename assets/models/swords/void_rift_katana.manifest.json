@@ -1,0 +1,12 @@
+{
+  "id": "void_rift_katana",
+  "mesh_count": 1,
+  "triangles": 684,
+  "extents_meters": {
+    "x": 0.4706,
+    "y": 0.0913,
+    "z": 1.5504
+  },
+  "expected_studs_length": 5.535,
+  "fbx": "assets/models/swords/void_rift_katana.fbx"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "twin_fang_blades",
+  "mesh_count": 1,
+  "triangles": 576,
+  "extents_meters": {
+    "x": 0.3857,
+    "y": 0.0913,
+    "z": 1.2237
+  },
+  "expected_studs_length": 4.368,
+  "fbx": "assets/models/swords/twin_fang_blades.fbx"
+}

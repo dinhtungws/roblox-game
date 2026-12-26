@@ -1,0 +1,19 @@
+{
+  "title": "3D ASSET 2  \u2022  Prop_Mystery_SummonGate_01 (Standing Mystery Summoning Gate)",
+  "subtitle": "Total: 1362 tris  \u2022  Size: 21 x 23 studs  \u2022  Monumental Obsidian-Gold Arch + Floating Runestones",
+  "panels": [
+    [
+      "D:\\projects\\roblox-game\\assets\\models\\MysteryPortal\\_renders\\gate_front.png",
+      "Front Hero Silhouette"
+    ],
+    [
+      "D:\\projects\\roblox-game\\assets\\models\\MysteryPortal\\_renders\\gate_34.png",
+      "Dramatic 3/4 Angle"
+    ],
+    [
+      "D:\\projects\\roblox-game\\assets\\models\\MysteryPortal\\_renders\\gate_low.png",
+      "Low-Angle Player Scale"
+    ]
+  ],
+  "out_path": "D:\\projects\\roblox-game\\assets\\models\\MysteryPortal\\preview_03_standing_gate.png"
+}

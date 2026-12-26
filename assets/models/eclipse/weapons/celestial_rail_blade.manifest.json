@@ -1,0 +1,12 @@
+{
+  "id": "celestial_rail_blade",
+  "mesh_count": 1,
+  "triangles": 1352,
+  "extents_meters": {
+    "x": 0.8235,
+    "y": 0.1064,
+    "z": 1.8204
+  },
+  "expected_studs_length": 6.499,
+  "fbx": "assets/models/eclipse/weapons/celestial_rail_blade.fbx"
+}

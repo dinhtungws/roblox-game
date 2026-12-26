@@ -1,0 +1,3474 @@
+[
+  {
+    "first": "Bloom Golem",
+    "second": "Cactus Brute",
+    "front": 0.8239,
+    "side": 0.885,
+    "mean": 0.8544
+  },
+  {
+    "first": "Snow Yeti",
+    "second": "Scrap Juggernaut",
+    "front": 0.791,
+    "side": 0.913,
+    "mean": 0.852
+  },
+  {
+    "first": "Forge Mech",
+    "second": "Clockwork Titan",
+    "front": 0.8164,
+    "side": 0.8661,
+    "mean": 0.8413
+  },
+  {
+    "first": "Cactus Brute",
+    "second": "Snow Yeti",
+    "front": 0.8427,
+    "side": 0.8253,
+    "mean": 0.834
+  },
+  {
+    "first": "Snow Yeti",
+    "second": "Forge Mech",
+    "front": 0.8109,
+    "side": 0.8551,
+    "mean": 0.833
+  },
+  {
+    "first": "Forge Mech",
+    "second": "Scrap Juggernaut",
+    "front": 0.8287,
+    "side": 0.8127,
+    "mean": 0.8207
+  },
+  {
+    "first": "Avalanche Golem",
+    "second": "Meteorite Golem",
+    "front": 0.8438,
+    "side": 0.7907,
+    "mean": 0.8173
+  },
+  {
+    "first": "Bloom Golem",
+    "second": "Snow Yeti",
+    "front": 0.8459,
+    "side": 0.7823,
+    "mean": 0.8141
+  },
+  {
+    "first": "Snow Yeti",
+    "second": "Clockwork Titan",
+    "front": 0.791,
+    "side": 0.8263,
+    "mean": 0.8087
+  },
+  {
+    "first": "Snow Yeti",
+    "second": "Avalanche Golem",
+    "front": 0.8639,
+    "side": 0.7404,
+    "mean": 0.8021
+  },
+  {
+    "first": "Clockwork Titan",
+    "second": "Scrap Juggernaut",
+    "front": 0.8132,
+    "side": 0.7905,
+    "mean": 0.8019
+  },
+  {
+    "first": "Bloom Golem",
+    "second": "Avalanche Golem",
+    "front": 0.8242,
+    "side": 0.7773,
+    "mean": 0.8007
+  },
+  {
+    "first": "Avalanche Golem",
+    "second": "Clockwork Titan",
+    "front": 0.8374,
+    "side": 0.7499,
+    "mean": 0.7936
+  },
+  {
+    "first": "Bloom Golem",
+    "second": "Meteorite Golem",
+    "front": 0.7632,
+    "side": 0.8223,
+    "mean": 0.7927
+  },
+  {
+    "first": "Bloom Golem",
+    "second": "Scrap Juggernaut",
+    "front": 0.8016,
+    "side": 0.7825,
+    "mean": 0.792
+  },
+  {
+    "first": "Forge Mech",
+    "second": "Meteorite Golem",
+    "front": 0.865,
+    "side": 0.719,
+    "mean": 0.792
+  },
+  {
+    "first": "Snow Yeti",
+    "second": "Tread Tanker",
+    "front": 0.7872,
+    "side": 0.7906,
+    "mean": 0.7889
+  },
+  {
+    "first": "Avalanche Golem",
+    "second": "Forge Mech",
+    "front": 0.8391,
+    "side": 0.7331,
+    "mean": 0.7861
+  },
+  {
+    "first": "Cactus Brute",
+    "second": "Avalanche Golem",
+    "front": 0.7787,
+    "side": 0.7862,
+    "mean": 0.7824
+  },
+  {
+    "first": "Forge Mech",
+    "second": "Blizzard Oni",
+    "front": 0.7011,
+    "side": 0.8617,
+    "mean": 0.7814
+  },
+  {
+    "first": "Cactus Brute",
+    "second": "Meteorite Golem",
+    "front": 0.7544,
+    "side": 0.8033,
+    "mean": 0.7789
+  },
+  {
+    "first": "Cactus Brute",
+    "second": "Scrap Juggernaut",
+    "front": 0.7531,
+    "side": 0.8044,
+    "mean": 0.7788
+  },
+  {
+    "first": "Bone-Dust Titan",
+    "second": "Frost King",
+    "front": 0.7095,
+    "side": 0.8468,
+    "mean": 0.7782
+  },
+  {
+    "first": "Forge Mech",
+    "second": "Tread Tanker",
+    "front": 0.7713,
+    "side": 0.7804,
+    "mean": 0.7759
+  },
+  {
+    "first": "Cactus Brute",
+    "second": "Pyramid Sentinel",
+    "front": 0.7502,
+    "side": 0.7989,
+    "mean": 0.7746
+  },
+  {
+    "first": "Snow Yeti",
+    "second": "Blizzard Oni",
+    "front": 0.7215,
+    "side": 0.8167,
+    "mean": 0.7691
+  },
+  {
+    "first": "Avalanche Golem",
+    "second": "Scrap Juggernaut",
+    "front": 0.8063,
+    "side": 0.7266,
+    "mean": 0.7664
+  },
+  {
+    "first": "Cactus Brute",
+    "second": "Dune Wraith",
+    "front": 0.7582,
+    "side": 0.7724,
+    "mean": 0.7653
+  },
+  {
+    "first": "Snow Yeti",
+    "second": "Meteorite Golem",
+    "front": 0.8056,
+    "side": 0.7214,
+    "mean": 0.7635
+  },
+  {
+    "first": "Cactus Brute",
+    "second": "Forge Mech",
+    "front": 0.7694,
+    "side": 0.7519,
+    "mean": 0.7606
+  },
+  {
+    "first": "Pyramid Sentinel",
+    "second": "Frost King",
+    "front": 0.7341,
+    "side": 0.7859,
+    "mean": 0.76
+  },
+  {
+    "first": "Frost King",
+    "second": "Snow Yeti",
+    "front": 0.7863,
+    "side": 0.7333,
+    "mean": 0.7598
+  },
+  {
+    "first": "Tread Tanker",
+    "second": "Scrap Juggernaut",
+    "front": 0.7625,
+    "side": 0.7559,
+    "mean": 0.7592
+  },
+  {
+    "first": "Frost King",
+    "second": "Scrap Juggernaut",
+    "front": 0.7398,
+    "side": 0.7729,
+    "mean": 0.7564
+  },
+  {
+    "first": "Treant Guardian",
+    "second": "Cactus Brute",
+    "front": 0.706,
+    "side": 0.8026,
+    "mean": 0.7543
+  },
+  {
+    "first": "Clockwork Titan",
+    "second": "Meteorite Golem",
+    "front": 0.7972,
+    "side": 0.6995,
+    "mean": 0.7483
+  },
+  {
+    "first": "Scrap Juggernaut",
+    "second": "Meteorite Golem",
+    "front": 0.7975,
+    "side": 0.6954,
+    "mean": 0.7464
+  },
+  {
+    "first": "Cactus Brute",
+    "second": "Frost King",
+    "front": 0.8034,
+    "side": 0.6881,
+    "mean": 0.7458
+  },
+  {
+    "first": "Bloom Golem",
+    "second": "Forge Mech",
+    "front": 0.7808,
+    "side": 0.7106,
+    "mean": 0.7457
+  },
+  {
+    "first": "Pyramid Sentinel",
+    "second": "Snow Yeti",
+    "front": 0.6766,
+    "side": 0.8128,
+    "mean": 0.7447
+  },
+  {
+    "first": "Scrap Juggernaut",
+    "second": "Blizzard Oni",
+    "front": 0.6868,
+    "side": 0.8024,
+    "mean": 0.7446
+  },
+  {
+    "first": "Bloom Golem",
+    "second": "Clockwork Titan",
+    "front": 0.7894,
+    "side": 0.6968,
+    "mean": 0.7431
+  },
+  {
+    "first": "Cactus Brute",
+    "second": "Clockwork Titan",
+    "front": 0.7464,
+    "side": 0.7391,
+    "mean": 0.7427
+  },
+  {
+    "first": "Treant Guardian",
+    "second": "Snow Yeti",
+    "front": 0.6858,
+    "side": 0.7986,
+    "mean": 0.7422
+  },
+  {
+    "first": "Clockwork Titan",
+    "second": "Blizzard Oni",
+    "front": 0.6918,
+    "side": 0.7908,
+    "mean": 0.7413
+  },
+  {
+    "first": "Dune Wraith",
+    "second": "Snow Yeti",
+    "front": 0.6954,
+    "side": 0.7778,
+    "mean": 0.7366
+  },
+  {
+    "first": "Bloom Golem",
+    "second": "Pyramid Sentinel",
+    "front": 0.688,
+    "side": 0.7846,
+    "mean": 0.7363
+  },
+  {
+    "first": "Avalanche Golem",
+    "second": "Blizzard Oni",
+    "front": 0.724,
+    "side": 0.746,
+    "mean": 0.735
+  },
+  {
+    "first": "Clockwork Titan",
+    "second": "Tread Tanker",
+    "front": 0.7368,
+    "side": 0.7315,
+    "mean": 0.7342
+  },
+  {
+    "first": "Pyramid Sentinel",
+    "second": "Scrap Juggernaut",
+    "front": 0.655,
+    "side": 0.8123,
+    "mean": 0.7336
+  },
+  {
+    "first": "Fungal Spore",
+    "second": "Snow Yeti",
+    "front": 0.669,
+    "side": 0.7975,
+    "mean": 0.7332
+  },
+  {
+    "first": "Cactus Brute",
+    "second": "Ice Crystal",
+    "front": 0.6457,
+    "side": 0.815,
+    "mean": 0.7303
+  },
+  {
+    "first": "Ice Crystal",
+    "second": "Snow Yeti",
+    "front": 0.6326,
+    "side": 0.8279,
+    "mean": 0.7302
+  },
+  {
+    "first": "Cactus Brute",
+    "second": "Tread Tanker",
+    "front": 0.7684,
+    "side": 0.6895,
+    "mean": 0.729
+  },
+  {
+    "first": "Cactus Brute",
+    "second": "Void Horror",
+    "front": 0.6401,
+    "side": 0.8144,
+    "mean": 0.7272
+  },
+  {
+    "first": "Treant Guardian",
+    "second": "Forge Mech",
+    "front": 0.6607,
+    "side": 0.792,
+    "mean": 0.7263
+  },
+  {
+    "first": "Dune Wraith",
+    "second": "Pyramid Sentinel",
+    "front": 0.7138,
+    "side": 0.7384,
+    "mean": 0.7261
+  },
+  {
+    "first": "Treant Guardian",
+    "second": "Scrap Juggernaut",
+    "front": 0.6597,
+    "side": 0.7892,
+    "mean": 0.7245
+  },
+  {
+    "first": "Dune Wraith",
+    "second": "Frost King",
+    "front": 0.6605,
+    "side": 0.7836,
+    "mean": 0.722
+  },
+  {
+    "first": "Bloom Golem",
+    "second": "Frost King",
+    "front": 0.7756,
+    "side": 0.665,
+    "mean": 0.7203
+  },
+  {
+    "first": "Avalanche Golem",
+    "second": "Void Horror",
+    "front": 0.5653,
+    "side": 0.8717,
+    "mean": 0.7185
+  },
+  {
+    "first": "Bloom Golem",
+    "second": "Treant Guardian",
+    "front": 0.689,
+    "side": 0.747,
+    "mean": 0.718
+  },
+  {
+    "first": "Fungal Spore",
+    "second": "Cactus Brute",
+    "front": 0.6585,
+    "side": 0.7768,
+    "mean": 0.7177
+  },
+  {
+    "first": "Fungal Spore",
+    "second": "Scrap Juggernaut",
+    "front": 0.6371,
+    "side": 0.7968,
+    "mean": 0.717
+  },
+  {
+    "first": "Bone-Dust Titan",
+    "second": "Scrap Juggernaut",
+    "front": 0.6842,
+    "side": 0.7471,
+    "mean": 0.7157
+  },
+  {
+    "first": "Tread Tanker",
+    "second": "Blizzard Oni",
+    "front": 0.6663,
+    "side": 0.7605,
+    "mean": 0.7134
+  },
+  {
+    "first": "Bloom Golem",
+    "second": "Tread Tanker",
+    "front": 0.7644,
+    "side": 0.6593,
+    "mean": 0.7119
+  },
+  {
+    "first": "Fungal Spore",
+    "second": "Avalanche Golem",
+    "front": 0.655,
+    "side": 0.7646,
+    "mean": 0.7098
+  },
+  {
+    "first": "Dune Wraith",
+    "second": "Scrap Juggernaut",
+    "front": 0.644,
+    "side": 0.7726,
+    "mean": 0.7083
+  },
+  {
+    "first": "Bone-Dust Titan",
+    "second": "Snow Yeti",
+    "front": 0.6864,
+    "side": 0.7276,
+    "mean": 0.707
+  },
+  {
+    "first": "Bloom Golem",
+    "second": "Fungal Spore",
+    "front": 0.6503,
+    "side": 0.7633,
+    "mean": 0.7068
+  },
+  {
+    "first": "Treant Guardian",
+    "second": "Dune Wraith",
+    "front": 0.6689,
+    "side": 0.742,
+    "mean": 0.7054
+  },
+  {
+    "first": "Leaf Wyrm",
+    "second": "Glacier Wyrm",
+    "front": 0.6424,
+    "side": 0.7681,
+    "mean": 0.7052
+  },
+  {
+    "first": "Pyramid Sentinel",
+    "second": "Bone-Dust Titan",
+    "front": 0.6567,
+    "side": 0.7522,
+    "mean": 0.7044
+  },
+  {
+    "first": "Meteorite Golem",
+    "second": "Blizzard Oni",
+    "front": 0.6977,
+    "side": 0.7107,
+    "mean": 0.7042
+  },
+  {
+    "first": "Treant Guardian",
+    "second": "Clockwork Titan",
+    "front": 0.6549,
+    "side": 0.7496,
+    "mean": 0.7022
+  },
+  {
+    "first": "Clockwork Titan",
+    "second": "Void Horror",
+    "front": 0.6025,
+    "side": 0.8007,
+    "mean": 0.7016
+  },
+  {
+    "first": "Frost King",
+    "second": "Forge Mech",
+    "front": 0.7158,
+    "side": 0.6843,
+    "mean": 0.7001
+  },
+  {
+    "first": "Fungal Spore",
+    "second": "Clockwork Titan",
+    "front": 0.6398,
+    "side": 0.7601,
+    "mean": 0.6999
+  },
+  {
+    "first": "Bloom Golem",
+    "second": "Dune Wraith",
+    "front": 0.6745,
+    "side": 0.7227,
+    "mean": 0.6986
+  },
+  {
+    "first": "Pyramid Sentinel",
+    "second": "Ice Crystal",
+    "front": 0.6057,
+    "side": 0.7874,
+    "mean": 0.6966
+  },
+  {
+    "first": "Fungal Spore",
+    "second": "Tread Tanker",
+    "front": 0.6721,
+    "side": 0.7193,
+    "mean": 0.6957
+  },
+  {
+    "first": "Pyramid Sentinel",
+    "second": "Cyber Sentry",
+    "front": 0.7034,
+    "side": 0.6871,
+    "mean": 0.6952
+  },
+  {
+    "first": "Treant Guardian",
+    "second": "Tread Tanker",
+    "front": 0.6689,
+    "side": 0.7212,
+    "mean": 0.6951
+  },
+  {
+    "first": "Bloom Golem",
+    "second": "Blizzard Oni",
+    "front": 0.6871,
+    "side": 0.7014,
+    "mean": 0.6943
+  },
+  {
+    "first": "Cactus Brute",
+    "second": "Xeno Behemoth",
+    "front": 0.6345,
+    "side": 0.7535,
+    "mean": 0.694
+  },
+  {
+    "first": "Fungal Spore",
+    "second": "Forge Mech",
+    "front": 0.6298,
+    "side": 0.7581,
+    "mean": 0.6939
+  },
+  {
+    "first": "Frost King",
+    "second": "Clockwork Titan",
+    "front": 0.7197,
+    "side": 0.6659,
+    "mean": 0.6928
+  },
+  {
+    "first": "Dune Wraith",
+    "second": "Ice Crystal",
+    "front": 0.6273,
+    "side": 0.7542,
+    "mean": 0.6908
+  },
+  {
+    "first": "Snow Yeti",
+    "second": "Void Horror",
+    "front": 0.6061,
+    "side": 0.7756,
+    "mean": 0.6908
+  },
+  {
+    "first": "Dune Wraith",
+    "second": "Forge Mech",
+    "front": 0.6368,
+    "side": 0.7426,
+    "mean": 0.6897
+  },
+  {
+    "first": "Fungal Spore",
+    "second": "Dune Wraith",
+    "front": 0.6202,
+    "side": 0.7574,
+    "mean": 0.6888
+  },
+  {
+    "first": "Dune Wraith",
+    "second": "Avalanche Golem",
+    "front": 0.6415,
+    "side": 0.7343,
+    "mean": 0.6879
+  },
+  {
+    "first": "Forge Mech",
+    "second": "Void Horror",
+    "front": 0.5985,
+    "side": 0.7772,
+    "mean": 0.6878
+  },
+  {
+    "first": "Ice Crystal",
+    "second": "Tread Tanker",
+    "front": 0.5947,
+    "side": 0.7797,
+    "mean": 0.6872
+  },
+  {
+    "first": "Ice Crystal",
+    "second": "Scrap Juggernaut",
+    "front": 0.565,
+    "side": 0.8094,
+    "mean": 0.6872
+  },
+  {
+    "first": "Root Colossus",
+    "second": "Avalanche Golem",
+    "front": 0.6488,
+    "side": 0.7247,
+    "mean": 0.6868
+  },
+  {
+    "first": "Bloom Golem",
+    "second": "Void Horror",
+    "front": 0.6033,
+    "side": 0.77,
+    "mean": 0.6867
+  },
+  {
+    "first": "Leaf Wyrm",
+    "second": "Nebula Archon",
+    "front": 0.6368,
+    "side": 0.7352,
+    "mean": 0.686
+  },
+  {
+    "first": "Fungal Spore",
+    "second": "Blizzard Oni",
+    "front": 0.568,
+    "side": 0.803,
+    "mean": 0.6855
+  },
+  {
+    "first": "Bloom Golem",
+    "second": "Ice Crystal",
+    "front": 0.6002,
+    "side": 0.7698,
+    "mean": 0.685
+  },
+  {
+    "first": "Bone-Dust Titan",
+    "second": "Tread Tanker",
+    "front": 0.6763,
+    "side": 0.6938,
+    "mean": 0.685
+  },
+  {
+    "first": "Frost King",
+    "second": "Cyber Sentry",
+    "front": 0.7205,
+    "side": 0.6474,
+    "mean": 0.684
+  },
+  {
+    "first": "Dune Wraith",
+    "second": "Bone-Dust Titan",
+    "front": 0.665,
+    "side": 0.7023,
+    "mean": 0.6837
+  },
+  {
+    "first": "Avalanche Golem",
+    "second": "Tread Tanker",
+    "front": 0.7459,
+    "side": 0.6213,
+    "mean": 0.6836
+  },
+  {
+    "first": "Tread Tanker",
+    "second": "Meteorite Golem",
+    "front": 0.7581,
+    "side": 0.6088,
+    "mean": 0.6834
+  },
+  {
+    "first": "Dune Wraith",
+    "second": "Clockwork Titan",
+    "front": 0.6049,
+    "side": 0.7609,
+    "mean": 0.6829
+  },
+  {
+    "first": "Root Colossus",
+    "second": "Clockwork Titan",
+    "front": 0.6472,
+    "side": 0.7163,
+    "mean": 0.6818
+  },
+  {
+    "first": "Treant Guardian",
+    "second": "Avalanche Golem",
+    "front": 0.6557,
+    "side": 0.7073,
+    "mean": 0.6815
+  },
+  {
+    "first": "Frost King",
+    "second": "Avalanche Golem",
+    "front": 0.7265,
+    "side": 0.636,
+    "mean": 0.6813
+  },
+  {
+    "first": "Bloom Golem",
+    "second": "Xeno Behemoth",
+    "front": 0.6048,
+    "side": 0.7572,
+    "mean": 0.681
+  },
+  {
+    "first": "Treant Guardian",
+    "second": "Meteorite Golem",
+    "front": 0.6528,
+    "side": 0.7085,
+    "mean": 0.6807
+  },
+  {
+    "first": "Frost King",
+    "second": "Tread Tanker",
+    "front": 0.7147,
+    "side": 0.6456,
+    "mean": 0.6802
+  },
+  {
+    "first": "Xeno Behemoth",
+    "second": "Meteorite Golem",
+    "front": 0.5833,
+    "side": 0.7755,
+    "mean": 0.6794
+  },
+  {
+    "first": "Cyber Sentry",
+    "second": "Scrap Juggernaut",
+    "front": 0.6699,
+    "side": 0.6886,
+    "mean": 0.6793
+  },
+  {
+    "first": "Treant Guardian",
+    "second": "Pyramid Sentinel",
+    "front": 0.6062,
+    "side": 0.752,
+    "mean": 0.6791
+  },
+  {
+    "first": "Fungal Spore",
+    "second": "Void Horror",
+    "front": 0.6035,
+    "side": 0.7539,
+    "mean": 0.6787
+  },
+  {
+    "first": "Avalanche Golem",
+    "second": "Xeno Behemoth",
+    "front": 0.5642,
+    "side": 0.7924,
+    "mean": 0.6783
+  },
+  {
+    "first": "Bone-Dust Titan",
+    "second": "Forge Mech",
+    "front": 0.6667,
+    "side": 0.6892,
+    "mean": 0.678
+  },
+  {
+    "first": "Cactus Brute",
+    "second": "Blizzard Oni",
+    "front": 0.6362,
+    "side": 0.7196,
+    "mean": 0.6779
+  },
+  {
+    "first": "Fungal Spore",
+    "second": "Meteorite Golem",
+    "front": 0.6325,
+    "side": 0.7232,
+    "mean": 0.6778
+  },
+  {
+    "first": "Pyramid Sentinel",
+    "second": "Tread Tanker",
+    "front": 0.6356,
+    "side": 0.7175,
+    "mean": 0.6765
+  },
+  {
+    "first": "Scrap Juggernaut",
+    "second": "Void Horror",
+    "front": 0.5943,
+    "side": 0.7588,
+    "mean": 0.6765
+  },
+  {
+    "first": "Treant Guardian",
+    "second": "Void Horror",
+    "front": 0.606,
+    "side": 0.745,
+    "mean": 0.6755
+  },
+  {
+    "first": "Dune Wraith",
+    "second": "Abyssal Lord",
+    "front": 0.6316,
+    "side": 0.7185,
+    "mean": 0.675
+  },
+  {
+    "first": "Meteorite Golem",
+    "second": "Bio-Parasite",
+    "front": 0.6065,
+    "side": 0.7421,
+    "mean": 0.6743
+  },
+  {
+    "first": "Cactus Brute",
+    "second": "Bone-Dust Titan",
+    "front": 0.7094,
+    "side": 0.6367,
+    "mean": 0.673
+  },
+  {
+    "first": "Pyramid Sentinel",
+    "second": "Forge Mech",
+    "front": 0.6217,
+    "side": 0.7229,
+    "mean": 0.6723
+  },
+  {
+    "first": "Void Horror",
+    "second": "Meteorite Golem",
+    "front": 0.5837,
+    "side": 0.7591,
+    "mean": 0.6714
+  },
+  {
+    "first": "Dune Wraith",
+    "second": "Void Horror",
+    "front": 0.5877,
+    "side": 0.7528,
+    "mean": 0.6702
+  },
+  {
+    "first": "Root Colossus",
+    "second": "Fungal Spore",
+    "front": 0.6156,
+    "side": 0.7244,
+    "mean": 0.67
+  },
+  {
+    "first": "Cactus Brute",
+    "second": "Cyber Sentry",
+    "front": 0.7332,
+    "side": 0.6018,
+    "mean": 0.6675
+  },
+  {
+    "first": "Treant Guardian",
+    "second": "Ice Crystal",
+    "front": 0.5785,
+    "side": 0.7561,
+    "mean": 0.6673
+  },
+  {
+    "first": "Frost King",
+    "second": "Blizzard Oni",
+    "front": 0.6291,
+    "side": 0.7044,
+    "mean": 0.6667
+  },
+  {
+    "first": "Dune Wraith",
+    "second": "Tread Tanker",
+    "front": 0.6656,
+    "side": 0.6676,
+    "mean": 0.6666
+  },
+  {
+    "first": "Treant Guardian",
+    "second": "Bone-Dust Titan",
+    "front": 0.6526,
+    "side": 0.6787,
+    "mean": 0.6657
+  },
+  {
+    "first": "Fungal Spore",
+    "second": "Pyramid Sentinel",
+    "front": 0.5694,
+    "side": 0.7605,
+    "mean": 0.6649
+  },
+  {
+    "first": "Void Horror",
+    "second": "Xeno Behemoth",
+    "front": 0.558,
+    "side": 0.7707,
+    "mean": 0.6643
+  },
+  {
+    "first": "Root Colossus",
+    "second": "Snow Yeti",
+    "front": 0.6661,
+    "side": 0.6597,
+    "mean": 0.6629
+  },
+  {
+    "first": "Frost King",
+    "second": "Abyssal Lord",
+    "front": 0.6094,
+    "side": 0.7162,
+    "mean": 0.6628
+  },
+  {
+    "first": "Bone-Dust Titan",
+    "second": "Cyber Sentry",
+    "front": 0.6958,
+    "side": 0.6291,
+    "mean": 0.6624
+  },
+  {
+    "first": "Bone-Dust Titan",
+    "second": "Abyssal Lord",
+    "front": 0.6009,
+    "side": 0.7222,
+    "mean": 0.6616
+  },
+  {
+    "first": "Treant Guardian",
+    "second": "Frost King",
+    "front": 0.6304,
+    "side": 0.6912,
+    "mean": 0.6608
+  },
+  {
+    "first": "Pyramid Sentinel",
+    "second": "Clockwork Titan",
+    "front": 0.6199,
+    "side": 0.7002,
+    "mean": 0.66
+  },
+  {
+    "first": "Snow Yeti",
+    "second": "Cyber Sentry",
+    "front": 0.6558,
+    "side": 0.6641,
+    "mean": 0.66
+  },
+  {
+    "first": "Treant Guardian",
+    "second": "Xeno Behemoth",
+    "front": 0.6195,
+    "side": 0.7002,
+    "mean": 0.6598
+  },
+  {
+    "first": "Frost King",
+    "second": "Ice Crystal",
+    "front": 0.622,
+    "side": 0.6973,
+    "mean": 0.6597
+  },
+  {
+    "first": "Bone-Dust Titan",
+    "second": "Wendigo Frost",
+    "front": 0.6643,
+    "side": 0.6545,
+    "mean": 0.6594
+  },
+  {
+    "first": "Leaf Wyrm",
+    "second": "Aurora Oracle",
+    "front": 0.5873,
+    "side": 0.7297,
+    "mean": 0.6585
+  },
+  {
+    "first": "Ice Crystal",
+    "second": "Forge Mech",
+    "front": 0.5647,
+    "side": 0.75,
+    "mean": 0.6574
+  },
+  {
+    "first": "Fungal Spore",
+    "second": "Frost King",
+    "front": 0.5933,
+    "side": 0.7182,
+    "mean": 0.6557
+  },
+  {
+    "first": "Snow Yeti",
+    "second": "Xeno Behemoth",
+    "front": 0.608,
+    "side": 0.7014,
+    "mean": 0.6547
+  },
+  {
+    "first": "Fungal Spore",
+    "second": "Glacier Wyrm",
+    "front": 0.5447,
+    "side": 0.7643,
+    "mean": 0.6545
+  },
+  {
+    "first": "Pyramid Sentinel",
+    "second": "Avalanche Golem",
+    "front": 0.6201,
+    "side": 0.6878,
+    "mean": 0.6539
+  },
+  {
+    "first": "Root Colossus",
+    "second": "Blizzard Oni",
+    "front": 0.6242,
+    "side": 0.6815,
+    "mean": 0.6529
+  },
+  {
+    "first": "Fungal Spore",
+    "second": "Bio-Parasite",
+    "front": 0.6659,
+    "side": 0.6385,
+    "mean": 0.6522
+  },
+  {
+    "first": "Fungal Spore",
+    "second": "Ice Crystal",
+    "front": 0.5742,
+    "side": 0.7282,
+    "mean": 0.6512
+  },
+  {
+    "first": "Glacier Wyrm",
+    "second": "Void Horror",
+    "front": 0.5272,
+    "side": 0.7752,
+    "mean": 0.6512
+  },
+  {
+    "first": "Bloom Golem",
+    "second": "Bone-Dust Titan",
+    "front": 0.6873,
+    "side": 0.6132,
+    "mean": 0.6503
+  },
+  {
+    "first": "Avalanche Golem",
+    "second": "Bio-Parasite",
+    "front": 0.619,
+    "side": 0.6816,
+    "mean": 0.6503
+  },
+  {
+    "first": "Glacier Wyrm",
+    "second": "Forge Mech",
+    "front": 0.5035,
+    "side": 0.7971,
+    "mean": 0.6503
+  },
+  {
+    "first": "Wendigo Frost",
+    "second": "Cyber Sentry",
+    "front": 0.6008,
+    "side": 0.697,
+    "mean": 0.6489
+  },
+  {
+    "first": "Dune Wraith",
+    "second": "Meteorite Golem",
+    "front": 0.6292,
+    "side": 0.6676,
+    "mean": 0.6484
+  },
+  {
+    "first": "Ice Crystal",
+    "second": "Clockwork Titan",
+    "front": 0.5572,
+    "side": 0.7372,
+    "mean": 0.6472
+  },
+  {
+    "first": "Pyramid Sentinel",
+    "second": "Abyssal Lord",
+    "front": 0.6372,
+    "side": 0.6562,
+    "mean": 0.6467
+  },
+  {
+    "first": "Root Colossus",
+    "second": "Bloom Golem",
+    "front": 0.6361,
+    "side": 0.6572,
+    "mean": 0.6466
+  },
+  {
+    "first": "Bone-Dust Titan",
+    "second": "Ice Crystal",
+    "front": 0.6055,
+    "side": 0.6874,
+    "mean": 0.6464
+  },
+  {
+    "first": "Root Colossus",
+    "second": "Scrap Juggernaut",
+    "front": 0.5967,
+    "side": 0.6941,
+    "mean": 0.6454
+  },
+  {
+    "first": "Pyramid Sentinel",
+    "second": "Xeno Behemoth",
+    "front": 0.6032,
+    "side": 0.6869,
+    "mean": 0.645
+  },
+  {
+    "first": "Wendigo Frost",
+    "second": "Scrap Juggernaut",
+    "front": 0.6272,
+    "side": 0.6617,
+    "mean": 0.6445
+  },
+  {
+    "first": "Root Colossus",
+    "second": "Forge Mech",
+    "front": 0.6098,
+    "side": 0.6777,
+    "mean": 0.6438
+  },
+  {
+    "first": "Glacier Wyrm",
+    "second": "Meteorite Golem",
+    "front": 0.5045,
+    "side": 0.7827,
+    "mean": 0.6436
+  },
+  {
+    "first": "Treant Guardian",
+    "second": "Cyber Sentry",
+    "front": 0.6494,
+    "side": 0.6355,
+    "mean": 0.6424
+  },
+  {
+    "first": "Forge Mech",
+    "second": "Xeno Behemoth",
+    "front": 0.6039,
+    "side": 0.6795,
+    "mean": 0.6417
+  },
+  {
+    "first": "Root Colossus",
+    "second": "Cactus Brute",
+    "front": 0.6279,
+    "side": 0.6553,
+    "mean": 0.6416
+  },
+  {
+    "first": "Treant Guardian",
+    "second": "Blizzard Oni",
+    "front": 0.5283,
+    "side": 0.7541,
+    "mean": 0.6412
+  },
+  {
+    "first": "Ice Crystal",
+    "second": "Avalanche Golem",
+    "front": 0.5733,
+    "side": 0.7072,
+    "mean": 0.6402
+  },
+  {
+    "first": "Cactus Brute",
+    "second": "Abyssal Lord",
+    "front": 0.653,
+    "side": 0.6256,
+    "mean": 0.6393
+  },
+  {
+    "first": "Avalanche Golem",
+    "second": "Glacier Wyrm",
+    "front": 0.493,
+    "side": 0.7844,
+    "mean": 0.6387
+  },
+  {
+    "first": "Fungal Spore",
+    "second": "Aurora Oracle",
+    "front": 0.6105,
+    "side": 0.6665,
+    "mean": 0.6385
+  },
+  {
+    "first": "Scrap Juggernaut",
+    "second": "Xeno Behemoth",
+    "front": 0.6006,
+    "side": 0.6764,
+    "mean": 0.6385
+  },
+  {
+    "first": "Leaf Wyrm",
+    "second": "Meteorite Golem",
+    "front": 0.5234,
+    "side": 0.7517,
+    "mean": 0.6376
+  },
+  {
+    "first": "Root Colossus",
+    "second": "Meteorite Golem",
+    "front": 0.6191,
+    "side": 0.6552,
+    "mean": 0.6372
+  },
+  {
+    "first": "Dune Wraith",
+    "second": "Cyber Sentry",
+    "front": 0.7209,
+    "side": 0.5514,
+    "mean": 0.6362
+  },
+  {
+    "first": "Bone-Dust Titan",
+    "second": "Clockwork Titan",
+    "front": 0.6238,
+    "side": 0.6482,
+    "mean": 0.636
+  },
+  {
+    "first": "Pyramid Sentinel",
+    "second": "Void Horror",
+    "front": 0.5633,
+    "side": 0.708,
+    "mean": 0.6357
+  },
+  {
+    "first": "Pyramid Sentinel",
+    "second": "Meteorite Golem",
+    "front": 0.5971,
+    "side": 0.6715,
+    "mean": 0.6343
+  },
+  {
+    "first": "Pyramid Sentinel",
+    "second": "Wendigo Frost",
+    "front": 0.6134,
+    "side": 0.655,
+    "mean": 0.6342
+  },
+  {
+    "first": "Frost King",
+    "second": "Wendigo Frost",
+    "front": 0.6082,
+    "side": 0.6603,
+    "mean": 0.6342
+  },
+  {
+    "first": "Cyber Sentry",
+    "second": "Xeno Behemoth",
+    "front": 0.647,
+    "side": 0.6194,
+    "mean": 0.6332
+  },
+  {
+    "first": "Ice Crystal",
+    "second": "Void Horror",
+    "front": 0.5422,
+    "side": 0.7233,
+    "mean": 0.6328
+  },
+  {
+    "first": "Forge Mech",
+    "second": "Cyber Sentry",
+    "front": 0.6374,
+    "side": 0.628,
+    "mean": 0.6327
+  },
+  {
+    "first": "Tread Tanker",
+    "second": "Void Horror",
+    "front": 0.6181,
+    "side": 0.6473,
+    "mean": 0.6327
+  },
+  {
+    "first": "Dune Wraith",
+    "second": "Xeno Behemoth",
+    "front": 0.6209,
+    "side": 0.643,
+    "mean": 0.632
+  },
+  {
+    "first": "Fungal Spore",
+    "second": "Leaf Wyrm",
+    "front": 0.589,
+    "side": 0.6736,
+    "mean": 0.6313
+  },
+  {
+    "first": "Frost King",
+    "second": "Meteorite Golem",
+    "front": 0.6881,
+    "side": 0.5733,
+    "mean": 0.6307
+  },
+  {
+    "first": "Cyber Sentry",
+    "second": "Drone Overlord",
+    "front": 0.5733,
+    "side": 0.687,
+    "mean": 0.6302
+  },
+  {
+    "first": "Wendigo Frost",
+    "second": "Snow Yeti",
+    "front": 0.6325,
+    "side": 0.6273,
+    "mean": 0.6299
+  },
+  {
+    "first": "Treant Guardian",
+    "second": "Wendigo Frost",
+    "front": 0.6584,
+    "side": 0.6006,
+    "mean": 0.6295
+  },
+  {
+    "first": "Bloom Golem",
+    "second": "Bio-Parasite",
+    "front": 0.6314,
+    "side": 0.627,
+    "mean": 0.6292
+  },
+  {
+    "first": "Nebula Archon",
+    "second": "Aurora Oracle",
+    "front": 0.5444,
+    "side": 0.7119,
+    "mean": 0.6281
+  },
+  {
+    "first": "Cyber Sentry",
+    "second": "Tread Tanker",
+    "front": 0.6289,
+    "side": 0.6265,
+    "mean": 0.6277
+  },
+  {
+    "first": "Tread Tanker",
+    "second": "Abyssal Lord",
+    "front": 0.5962,
+    "side": 0.656,
+    "mean": 0.6261
+  },
+  {
+    "first": "Bloom Golem",
+    "second": "Leaf Wyrm",
+    "front": 0.5293,
+    "side": 0.7223,
+    "mean": 0.6258
+  },
+  {
+    "first": "Bloom Golem",
+    "second": "Cyber Sentry",
+    "front": 0.6639,
+    "side": 0.5864,
+    "mean": 0.6252
+  },
+  {
+    "first": "Fungal Spore",
+    "second": "Bone-Dust Titan",
+    "front": 0.5692,
+    "side": 0.6807,
+    "mean": 0.6249
+  },
+  {
+    "first": "Cactus Brute",
+    "second": "Bio-Parasite",
+    "front": 0.6182,
+    "side": 0.6298,
+    "mean": 0.624
+  },
+  {
+    "first": "Glacier Wyrm",
+    "second": "Scrap Juggernaut",
+    "front": 0.5176,
+    "side": 0.7296,
+    "mean": 0.6236
+  },
+  {
+    "first": "Root Colossus",
+    "second": "Frost King",
+    "front": 0.5918,
+    "side": 0.6552,
+    "mean": 0.6235
+  },
+  {
+    "first": "Dune Wraith",
+    "second": "Blizzard Oni",
+    "front": 0.5058,
+    "side": 0.7399,
+    "mean": 0.6228
+  },
+  {
+    "first": "Bloom Golem",
+    "second": "Glacier Wyrm",
+    "front": 0.4706,
+    "side": 0.7745,
+    "mean": 0.6226
+  },
+  {
+    "first": "Leaf Wyrm",
+    "second": "Cactus Brute",
+    "front": 0.5181,
+    "side": 0.7267,
+    "mean": 0.6224
+  },
+  {
+    "first": "Frost King",
+    "second": "Void Horror",
+    "front": 0.603,
+    "side": 0.6412,
+    "mean": 0.6221
+  },
+  {
+    "first": "Void Horror",
+    "second": "Bio-Parasite",
+    "front": 0.5844,
+    "side": 0.6594,
+    "mean": 0.6219
+  },
+  {
+    "first": "Bone-Dust Titan",
+    "second": "Blizzard Oni",
+    "front": 0.5279,
+    "side": 0.7157,
+    "mean": 0.6218
+  },
+  {
+    "first": "Drone Overlord",
+    "second": "Scrap Juggernaut",
+    "front": 0.5689,
+    "side": 0.6744,
+    "mean": 0.6217
+  },
+  {
+    "first": "Ice Crystal",
+    "second": "Meteorite Golem",
+    "front": 0.5735,
+    "side": 0.6677,
+    "mean": 0.6206
+  },
+  {
+    "first": "Glacier Wyrm",
+    "second": "Clockwork Titan",
+    "front": 0.5091,
+    "side": 0.7316,
+    "mean": 0.6203
+  },
+  {
+    "first": "Fungal Spore",
+    "second": "Treant Guardian",
+    "front": 0.5132,
+    "side": 0.7271,
+    "mean": 0.6201
+  },
+  {
+    "first": "Leaf Wyrm",
+    "second": "Scrap Juggernaut",
+    "front": 0.5458,
+    "side": 0.6938,
+    "mean": 0.6198
+  },
+  {
+    "first": "Leaf Wyrm",
+    "second": "Drone Overlord",
+    "front": 0.5523,
+    "side": 0.6846,
+    "mean": 0.6185
+  },
+  {
+    "first": "Root Colossus",
+    "second": "Tread Tanker",
+    "front": 0.6384,
+    "side": 0.5985,
+    "mean": 0.6184
+  },
+  {
+    "first": "Bone-Dust Titan",
+    "second": "Xeno Behemoth",
+    "front": 0.6869,
+    "side": 0.5492,
+    "mean": 0.6181
+  },
+  {
+    "first": "Clockwork Titan",
+    "second": "Xeno Behemoth",
+    "front": 0.5462,
+    "side": 0.6886,
+    "mean": 0.6174
+  },
+  {
+    "first": "Bloom Golem",
+    "second": "Wendigo Frost",
+    "front": 0.6465,
+    "side": 0.5868,
+    "mean": 0.6167
+  },
+  {
+    "first": "Scrap Juggernaut",
+    "second": "Abyssal Lord",
+    "front": 0.5944,
+    "side": 0.6385,
+    "mean": 0.6165
+  },
+  {
+    "first": "Wendigo Frost",
+    "second": "Tread Tanker",
+    "front": 0.6299,
+    "side": 0.6028,
+    "mean": 0.6163
+  },
+  {
+    "first": "Cactus Brute",
+    "second": "Wendigo Frost",
+    "front": 0.6505,
+    "side": 0.5817,
+    "mean": 0.6161
+  },
+  {
+    "first": "Ice Crystal",
+    "second": "Blizzard Oni",
+    "front": 0.5153,
+    "side": 0.7139,
+    "mean": 0.6146
+  },
+  {
+    "first": "Leaf Wyrm",
+    "second": "Forge Mech",
+    "front": 0.538,
+    "side": 0.6898,
+    "mean": 0.6139
+  },
+  {
+    "first": "Treant Guardian",
+    "second": "Abyssal Lord",
+    "front": 0.5723,
+    "side": 0.6542,
+    "mean": 0.6132
+  },
+  {
+    "first": "Snow Yeti",
+    "second": "Abyssal Lord",
+    "front": 0.5884,
+    "side": 0.6361,
+    "mean": 0.6123
+  },
+  {
+    "first": "Pyramid Sentinel",
+    "second": "Drone Overlord",
+    "front": 0.5542,
+    "side": 0.6702,
+    "mean": 0.6122
+  },
+  {
+    "first": "Sprite Druid",
+    "second": "Treant Guardian",
+    "front": 0.542,
+    "side": 0.6817,
+    "mean": 0.6119
+  },
+  {
+    "first": "Sand Sphinx",
+    "second": "Tread Tanker",
+    "front": 0.7361,
+    "side": 0.4867,
+    "mean": 0.6114
+  },
+  {
+    "first": "Void Horror",
+    "second": "Blizzard Oni",
+    "front": 0.4691,
+    "side": 0.7536,
+    "mean": 0.6114
+  },
+  {
+    "first": "Wendigo Frost",
+    "second": "Forge Mech",
+    "front": 0.6248,
+    "side": 0.5968,
+    "mean": 0.6108
+  },
+  {
+    "first": "Tread Tanker",
+    "second": "Xeno Behemoth",
+    "front": 0.5931,
+    "side": 0.6286,
+    "mean": 0.6108
+  },
+  {
+    "first": "Bone-Dust Titan",
+    "second": "Avalanche Golem",
+    "front": 0.6311,
+    "side": 0.5904,
+    "mean": 0.6107
+  },
+  {
+    "first": "Root Colossus",
+    "second": "Void Horror",
+    "front": 0.5221,
+    "side": 0.6982,
+    "mean": 0.6101
+  },
+  {
+    "first": "Scrap Juggernaut",
+    "second": "Aurora Oracle",
+    "front": 0.488,
+    "side": 0.7323,
+    "mean": 0.6101
+  },
+  {
+    "first": "Drone Overlord",
+    "second": "Nebula Archon",
+    "front": 0.5449,
+    "side": 0.6711,
+    "mean": 0.608
+  },
+  {
+    "first": "Snow Yeti",
+    "second": "Glacier Wyrm",
+    "front": 0.4676,
+    "side": 0.7481,
+    "mean": 0.6078
+  },
+  {
+    "first": "Snow Yeti",
+    "second": "Aurora Oracle",
+    "front": 0.511,
+    "side": 0.7044,
+    "mean": 0.6077
+  },
+  {
+    "first": "Glacier Wyrm",
+    "second": "Aurora Oracle",
+    "front": 0.541,
+    "side": 0.674,
+    "mean": 0.6075
+  },
+  {
+    "first": "Clockwork Titan",
+    "second": "Bio-Parasite",
+    "front": 0.6268,
+    "side": 0.5872,
+    "mean": 0.607
+  },
+  {
+    "first": "Leaf Wyrm",
+    "second": "Snow Yeti",
+    "front": 0.5169,
+    "side": 0.6969,
+    "mean": 0.6069
+  },
+  {
+    "first": "Cactus Brute",
+    "second": "Glacier Wyrm",
+    "front": 0.4492,
+    "side": 0.7612,
+    "mean": 0.6052
+  },
+  {
+    "first": "Sprite Druid",
+    "second": "Tread Tanker",
+    "front": 0.5469,
+    "side": 0.6632,
+    "mean": 0.6051
+  },
+  {
+    "first": "Fungal Spore",
+    "second": "Xeno Behemoth",
+    "front": 0.5063,
+    "side": 0.7028,
+    "mean": 0.6046
+  },
+  {
+    "first": "Tread Tanker",
+    "second": "Aurora Oracle",
+    "front": 0.5445,
+    "side": 0.6645,
+    "mean": 0.6045
+  },
+  {
+    "first": "Blizzard Oni",
+    "second": "Aurora Oracle",
+    "front": 0.5222,
+    "side": 0.6852,
+    "mean": 0.6037
+  },
+  {
+    "first": "Bloom Golem",
+    "second": "Abyssal Lord",
+    "front": 0.5904,
+    "side": 0.6155,
+    "mean": 0.603
+  },
+  {
+    "first": "Sprite Druid",
+    "second": "Void Horror",
+    "front": 0.5775,
+    "side": 0.6283,
+    "mean": 0.6029
+  },
+  {
+    "first": "Cyber Sentry",
+    "second": "Nebula Archon",
+    "front": 0.4764,
+    "side": 0.7269,
+    "mean": 0.6017
+  },
+  {
+    "first": "Forge Mech",
+    "second": "Bio-Parasite",
+    "front": 0.6103,
+    "side": 0.5927,
+    "mean": 0.6015
+  },
+  {
+    "first": "Leaf Wyrm",
+    "second": "Void Horror",
+    "front": 0.5544,
+    "side": 0.6474,
+    "mean": 0.6009
+  },
+  {
+    "first": "Frost King",
+    "second": "Xeno Behemoth",
+    "front": 0.6166,
+    "side": 0.5849,
+    "mean": 0.6007
+  },
+  {
+    "first": "Leaf Wyrm",
+    "second": "Avalanche Golem",
+    "front": 0.5316,
+    "side": 0.6691,
+    "mean": 0.6003
+  },
+  {
+    "first": "Treant Guardian",
+    "second": "Drone Overlord",
+    "front": 0.5623,
+    "side": 0.6357,
+    "mean": 0.599
+  },
+  {
+    "first": "Xeno Behemoth",
+    "second": "Bio-Parasite",
+    "front": 0.5192,
+    "side": 0.6751,
+    "mean": 0.5971
+  },
+  {
+    "first": "Pyramid Sentinel",
+    "second": "Blizzard Oni",
+    "front": 0.4891,
+    "side": 0.7043,
+    "mean": 0.5967
+  },
+  {
+    "first": "Void Horror",
+    "second": "Abyssal Lord",
+    "front": 0.5985,
+    "side": 0.5941,
+    "mean": 0.5963
+  },
+  {
+    "first": "Forge Mech",
+    "second": "Drone Overlord",
+    "front": 0.5488,
+    "side": 0.6434,
+    "mean": 0.5961
+  },
+  {
+    "first": "Sprite Druid",
+    "second": "Forge Mech",
+    "front": 0.4923,
+    "side": 0.6987,
+    "mean": 0.5955
+  },
+  {
+    "first": "Cyber Sentry",
+    "second": "Clockwork Titan",
+    "front": 0.6249,
+    "side": 0.5646,
+    "mean": 0.5947
+  },
+  {
+    "first": "Snow Yeti",
+    "second": "Drone Overlord",
+    "front": 0.5141,
+    "side": 0.6745,
+    "mean": 0.5943
+  },
+  {
+    "first": "Root Colossus",
+    "second": "Pyramid Sentinel",
+    "front": 0.5267,
+    "side": 0.6617,
+    "mean": 0.5942
+  },
+  {
+    "first": "Dune Wraith",
+    "second": "Wendigo Frost",
+    "front": 0.6295,
+    "side": 0.5588,
+    "mean": 0.5942
+  },
+  {
+    "first": "Glacier Wyrm",
+    "second": "Bio-Parasite",
+    "front": 0.517,
+    "side": 0.6708,
+    "mean": 0.5939
+  },
+  {
+    "first": "Bone-Dust Titan",
+    "second": "Meteorite Golem",
+    "front": 0.6414,
+    "side": 0.5462,
+    "mean": 0.5938
+  },
+  {
+    "first": "Leaf Wyrm",
+    "second": "Tread Tanker",
+    "front": 0.5314,
+    "side": 0.654,
+    "mean": 0.5927
+  },
+  {
+    "first": "Clockwork Titan",
+    "second": "Abyssal Lord",
+    "front": 0.5489,
+    "side": 0.6354,
+    "mean": 0.5922
+  },
+  {
+    "first": "Root Colossus",
+    "second": "Bone-Dust Titan",
+    "front": 0.5529,
+    "side": 0.6302,
+    "mean": 0.5915
+  },
+  {
+    "first": "Sand Sphinx",
+    "second": "Wendigo Frost",
+    "front": 0.6204,
+    "side": 0.561,
+    "mean": 0.5907
+  },
+  {
+    "first": "Cactus Brute",
+    "second": "Drone Overlord",
+    "front": 0.5392,
+    "side": 0.642,
+    "mean": 0.5906
+  },
+  {
+    "first": "Ice Crystal",
+    "second": "Abyssal Lord",
+    "front": 0.5237,
+    "side": 0.6574,
+    "mean": 0.5905
+  },
+  {
+    "first": "Bloom Golem",
+    "second": "Aurora Oracle",
+    "front": 0.507,
+    "side": 0.6738,
+    "mean": 0.5904
+  },
+  {
+    "first": "Leaf Wyrm",
+    "second": "Clockwork Titan",
+    "front": 0.5572,
+    "side": 0.6233,
+    "mean": 0.5902
+  },
+  {
+    "first": "Glacier Wyrm",
+    "second": "Blizzard Oni",
+    "front": 0.4163,
+    "side": 0.7635,
+    "mean": 0.5899
+  },
+  {
+    "first": "Cyber Sentry",
+    "second": "Void Horror",
+    "front": 0.6104,
+    "side": 0.5691,
+    "mean": 0.5898
+  },
+  {
+    "first": "Snow Yeti",
+    "second": "Bio-Parasite",
+    "front": 0.6076,
+    "side": 0.5717,
+    "mean": 0.5897
+  },
+  {
+    "first": "Leaf Wyrm",
+    "second": "Bio-Parasite",
+    "front": 0.5593,
+    "side": 0.6194,
+    "mean": 0.5894
+  },
+  {
+    "first": "Glacier Wyrm",
+    "second": "Tread Tanker",
+    "front": 0.4893,
+    "side": 0.6872,
+    "mean": 0.5883
+  },
+  {
+    "first": "Wendigo Frost",
+    "second": "Ice Crystal",
+    "front": 0.5659,
+    "side": 0.61,
+    "mean": 0.588
+  },
+  {
+    "first": "Scrap Juggernaut",
+    "second": "Bio-Parasite",
+    "front": 0.6201,
+    "side": 0.5541,
+    "mean": 0.5871
+  },
+  {
+    "first": "Meteorite Golem",
+    "second": "Aurora Oracle",
+    "front": 0.5193,
+    "side": 0.6548,
+    "mean": 0.587
+  },
+  {
+    "first": "Leaf Wyrm",
+    "second": "Treant Guardian",
+    "front": 0.4575,
+    "side": 0.7157,
+    "mean": 0.5866
+  },
+  {
+    "first": "Ice Crystal",
+    "second": "Xeno Behemoth",
+    "front": 0.5251,
+    "side": 0.6479,
+    "mean": 0.5865
+  },
+  {
+    "first": "Dune Wraith",
+    "second": "Drone Overlord",
+    "front": 0.5535,
+    "side": 0.6193,
+    "mean": 0.5864
+  },
+  {
+    "first": "Cyber Sentry",
+    "second": "Abyssal Lord",
+    "front": 0.6754,
+    "side": 0.4975,
+    "mean": 0.5864
+  },
+  {
+    "first": "Leaf Wyrm",
+    "second": "Pyramid Sentinel",
+    "front": 0.4923,
+    "side": 0.6803,
+    "mean": 0.5863
+  },
+  {
+    "first": "Avalanche Golem",
+    "second": "Cyber Sentry",
+    "front": 0.6194,
+    "side": 0.5524,
+    "mean": 0.5859
+  },
+  {
+    "first": "Pyramid Sentinel",
+    "second": "Aurora Oracle",
+    "front": 0.4626,
+    "side": 0.7086,
+    "mean": 0.5856
+  },
+  {
+    "first": "Forge Mech",
+    "second": "Abyssal Lord",
+    "front": 0.5472,
+    "side": 0.6239,
+    "mean": 0.5856
+  },
+  {
+    "first": "Sprite Druid",
+    "second": "Cyber Sentry",
+    "front": 0.5027,
+    "side": 0.6678,
+    "mean": 0.5853
+  },
+  {
+    "first": "Bloom Golem",
+    "second": "Drone Overlord",
+    "front": 0.5396,
+    "side": 0.6308,
+    "mean": 0.5852
+  },
+  {
+    "first": "Bone-Dust Titan",
+    "second": "Void Horror",
+    "front": 0.5852,
+    "side": 0.5819,
+    "mean": 0.5835
+  },
+  {
+    "first": "Forge Mech",
+    "second": "Aurora Oracle",
+    "front": 0.503,
+    "side": 0.6637,
+    "mean": 0.5833
+  },
+  {
+    "first": "Root Colossus",
+    "second": "Treant Guardian",
+    "front": 0.5244,
+    "side": 0.6395,
+    "mean": 0.5819
+  },
+  {
+    "first": "Tread Tanker",
+    "second": "Drone Overlord",
+    "front": 0.5476,
+    "side": 0.6159,
+    "mean": 0.5817
+  },
+  {
+    "first": "Wendigo Frost",
+    "second": "Xeno Behemoth",
+    "front": 0.6291,
+    "side": 0.5341,
+    "mean": 0.5816
+  },
+  {
+    "first": "Sand Sphinx",
+    "second": "Snow Yeti",
+    "front": 0.6985,
+    "side": 0.4644,
+    "mean": 0.5815
+  },
+  {
+    "first": "Cactus Brute",
+    "second": "Aurora Oracle",
+    "front": 0.4942,
+    "side": 0.6682,
+    "mean": 0.5812
+  },
+  {
+    "first": "Sand Sphinx",
+    "second": "Cyber Sentry",
+    "front": 0.6047,
+    "side": 0.5573,
+    "mean": 0.581
+  },
+  {
+    "first": "Pyramid Sentinel",
+    "second": "Nebula Archon",
+    "front": 0.516,
+    "side": 0.645,
+    "mean": 0.5805
+  },
+  {
+    "first": "Root Colossus",
+    "second": "Dune Wraith",
+    "front": 0.5107,
+    "side": 0.6497,
+    "mean": 0.5802
+  },
+  {
+    "first": "Root Colossus",
+    "second": "Aurora Oracle",
+    "front": 0.5511,
+    "side": 0.6081,
+    "mean": 0.5796
+  },
+  {
+    "first": "Sand Sphinx",
+    "second": "Scrap Juggernaut",
+    "front": 0.6945,
+    "side": 0.4644,
+    "mean": 0.5795
+  },
+  {
+    "first": "Treant Guardian",
+    "second": "Glacier Wyrm",
+    "front": 0.4107,
+    "side": 0.7463,
+    "mean": 0.5785
+  },
+  {
+    "first": "Cyber Sentry",
+    "second": "Meteorite Golem",
+    "front": 0.6013,
+    "side": 0.5549,
+    "mean": 0.5781
+  },
+  {
+    "first": "Glacier Wyrm",
+    "second": "Xeno Behemoth",
+    "front": 0.4159,
+    "side": 0.7397,
+    "mean": 0.5778
+  },
+  {
+    "first": "Drone Overlord",
+    "second": "Meteorite Golem",
+    "front": 0.5249,
+    "side": 0.6295,
+    "mean": 0.5772
+  },
+  {
+    "first": "Drone Overlord",
+    "second": "Aurora Oracle",
+    "front": 0.4625,
+    "side": 0.6917,
+    "mean": 0.5771
+  },
+  {
+    "first": "Sprite Druid",
+    "second": "Abyssal Lord",
+    "front": 0.5604,
+    "side": 0.592,
+    "mean": 0.5762
+  },
+  {
+    "first": "Sprite Druid",
+    "second": "Xeno Behemoth",
+    "front": 0.4948,
+    "side": 0.6573,
+    "mean": 0.576
+  },
+  {
+    "first": "Sand Sphinx",
+    "second": "Forge Mech",
+    "front": 0.683,
+    "side": 0.469,
+    "mean": 0.576
+  },
+  {
+    "first": "Sprite Druid",
+    "second": "Sand Sphinx",
+    "front": 0.5919,
+    "side": 0.5594,
+    "mean": 0.5756
+  },
+  {
+    "first": "Fungal Spore",
+    "second": "Abyssal Lord",
+    "front": 0.5257,
+    "side": 0.6253,
+    "mean": 0.5755
+  },
+  {
+    "first": "Root Colossus",
+    "second": "Glacier Wyrm",
+    "front": 0.4692,
+    "side": 0.68,
+    "mean": 0.5746
+  },
+  {
+    "first": "Fungal Spore",
+    "second": "Nebula Archon",
+    "front": 0.5715,
+    "side": 0.5766,
+    "mean": 0.5741
+  },
+  {
+    "first": "Ice Crystal",
+    "second": "Cyber Sentry",
+    "front": 0.5467,
+    "side": 0.6009,
+    "mean": 0.5738
+  },
+  {
+    "first": "Glacier Wyrm",
+    "second": "Nebula Archon",
+    "front": 0.5558,
+    "side": 0.5914,
+    "mean": 0.5736
+  },
+  {
+    "first": "Pyramid Sentinel",
+    "second": "Glacier Wyrm",
+    "front": 0.4465,
+    "side": 0.6988,
+    "mean": 0.5727
+  },
+  {
+    "first": "Drone Overlord",
+    "second": "Xeno Behemoth",
+    "front": 0.4978,
+    "side": 0.6467,
+    "mean": 0.5723
+  },
+  {
+    "first": "Treant Guardian",
+    "second": "Sand Sphinx",
+    "front": 0.6199,
+    "side": 0.5239,
+    "mean": 0.5719
+  },
+  {
+    "first": "Glacier Wyrm",
+    "second": "Drone Overlord",
+    "front": 0.514,
+    "side": 0.6298,
+    "mean": 0.5719
+  },
+  {
+    "first": "Drone Overlord",
+    "second": "Void Horror",
+    "front": 0.5608,
+    "side": 0.5816,
+    "mean": 0.5712
+  },
+  {
+    "first": "Leaf Wyrm",
+    "second": "Blizzard Oni",
+    "front": 0.4674,
+    "side": 0.6736,
+    "mean": 0.5705
+  },
+  {
+    "first": "Wendigo Frost",
+    "second": "Avalanche Golem",
+    "front": 0.6078,
+    "side": 0.5328,
+    "mean": 0.5703
+  },
+  {
+    "first": "Avalanche Golem",
+    "second": "Abyssal Lord",
+    "front": 0.5361,
+    "side": 0.6041,
+    "mean": 0.5701
+  },
+  {
+    "first": "Ice Crystal",
+    "second": "Aurora Oracle",
+    "front": 0.4822,
+    "side": 0.6578,
+    "mean": 0.57
+  },
+  {
+    "first": "Dune Wraith",
+    "second": "Bio-Parasite",
+    "front": 0.6016,
+    "side": 0.5382,
+    "mean": 0.5699
+  },
+  {
+    "first": "Xeno Behemoth",
+    "second": "Blizzard Oni",
+    "front": 0.4758,
+    "side": 0.6632,
+    "mean": 0.5695
+  },
+  {
+    "first": "Avalanche Golem",
+    "second": "Aurora Oracle",
+    "front": 0.5092,
+    "side": 0.6297,
+    "mean": 0.5694
+  },
+  {
+    "first": "Leaf Wyrm",
+    "second": "Cyber Sentry",
+    "front": 0.4771,
+    "side": 0.6603,
+    "mean": 0.5687
+  },
+  {
+    "first": "Root Colossus",
+    "second": "Leaf Wyrm",
+    "front": 0.5055,
+    "side": 0.6294,
+    "mean": 0.5675
+  },
+  {
+    "first": "Sprite Druid",
+    "second": "Snow Yeti",
+    "front": 0.4811,
+    "side": 0.6533,
+    "mean": 0.5672
+  },
+  {
+    "first": "Sprite Druid",
+    "second": "Glacier Wyrm",
+    "front": 0.4447,
+    "side": 0.6898,
+    "mean": 0.5672
+  },
+  {
+    "first": "Scrap Juggernaut",
+    "second": "Nebula Archon",
+    "front": 0.5125,
+    "side": 0.6213,
+    "mean": 0.5669
+  },
+  {
+    "first": "Sprite Druid",
+    "second": "Pyramid Sentinel",
+    "front": 0.4706,
+    "side": 0.6624,
+    "mean": 0.5665
+  },
+  {
+    "first": "Fungal Spore",
+    "second": "Cyber Sentry",
+    "front": 0.5394,
+    "side": 0.5936,
+    "mean": 0.5665
+  },
+  {
+    "first": "Sprite Druid",
+    "second": "Scrap Juggernaut",
+    "front": 0.5019,
+    "side": 0.627,
+    "mean": 0.5645
+  },
+  {
+    "first": "Wendigo Frost",
+    "second": "Meteorite Golem",
+    "front": 0.6076,
+    "side": 0.5204,
+    "mean": 0.564
+  },
+  {
+    "first": "Sprite Druid",
+    "second": "Clockwork Titan",
+    "front": 0.4725,
+    "side": 0.6553,
+    "mean": 0.5639
+  },
+  {
+    "first": "Bloom Golem",
+    "second": "Sand Sphinx",
+    "front": 0.7047,
+    "side": 0.4229,
+    "mean": 0.5638
+  },
+  {
+    "first": "Xeno Behemoth",
+    "second": "Abyssal Lord",
+    "front": 0.5679,
+    "side": 0.5594,
+    "mean": 0.5636
+  },
+  {
+    "first": "Root Colossus",
+    "second": "Bio-Parasite",
+    "front": 0.5257,
+    "side": 0.5986,
+    "mean": 0.5622
+  },
+  {
+    "first": "Sprite Druid",
+    "second": "Cactus Brute",
+    "front": 0.5158,
+    "side": 0.6086,
+    "mean": 0.5622
+  },
+  {
+    "first": "Wendigo Frost",
+    "second": "Clockwork Titan",
+    "front": 0.5879,
+    "side": 0.5364,
+    "mean": 0.5622
+  },
+  {
+    "first": "Tread Tanker",
+    "second": "Bio-Parasite",
+    "front": 0.6278,
+    "side": 0.4966,
+    "mean": 0.5622
+  },
+  {
+    "first": "Treant Guardian",
+    "second": "Bio-Parasite",
+    "front": 0.5545,
+    "side": 0.5687,
+    "mean": 0.5616
+  },
+  {
+    "first": "Cyber Sentry",
+    "second": "Blizzard Oni",
+    "front": 0.4986,
+    "side": 0.6246,
+    "mean": 0.5616
+  },
+  {
+    "first": "Sprite Druid",
+    "second": "Fungal Spore",
+    "front": 0.4966,
+    "side": 0.6232,
+    "mean": 0.5599
+  },
+  {
+    "first": "Root Colossus",
+    "second": "Ice Crystal",
+    "front": 0.4952,
+    "side": 0.6227,
+    "mean": 0.5589
+  },
+  {
+    "first": "Cyber Sentry",
+    "second": "Aurora Oracle",
+    "front": 0.4079,
+    "side": 0.7074,
+    "mean": 0.5576
+  },
+  {
+    "first": "Wendigo Frost",
+    "second": "Aurora Oracle",
+    "front": 0.4487,
+    "side": 0.6648,
+    "mean": 0.5568
+  },
+  {
+    "first": "Frost King",
+    "second": "Drone Overlord",
+    "front": 0.5055,
+    "side": 0.6078,
+    "mean": 0.5566
+  },
+  {
+    "first": "Wendigo Frost",
+    "second": "Blizzard Oni",
+    "front": 0.5124,
+    "side": 0.5998,
+    "mean": 0.5561
+  },
+  {
+    "first": "Sand Sphinx",
+    "second": "Cactus Brute",
+    "front": 0.6844,
+    "side": 0.4276,
+    "mean": 0.556
+  },
+  {
+    "first": "Ice Crystal",
+    "second": "Glacier Wyrm",
+    "front": 0.4118,
+    "side": 0.6996,
+    "mean": 0.5557
+  },
+  {
+    "first": "Tread Tanker",
+    "second": "Nebula Archon",
+    "front": 0.5127,
+    "side": 0.5982,
+    "mean": 0.5555
+  },
+  {
+    "first": "Bio-Parasite",
+    "second": "Aurora Oracle",
+    "front": 0.5706,
+    "side": 0.5402,
+    "mean": 0.5554
+  },
+  {
+    "first": "Sprite Druid",
+    "second": "Bone-Dust Titan",
+    "front": 0.5014,
+    "side": 0.6089,
+    "mean": 0.5552
+  },
+  {
+    "first": "Wendigo Frost",
+    "second": "Nebula Archon",
+    "front": 0.4382,
+    "side": 0.6705,
+    "mean": 0.5543
+  },
+  {
+    "first": "Void Horror",
+    "second": "Aurora Oracle",
+    "front": 0.5072,
+    "side": 0.6007,
+    "mean": 0.554
+  },
+  {
+    "first": "Leaf Wyrm",
+    "second": "Ice Crystal",
+    "front": 0.4475,
+    "side": 0.6599,
+    "mean": 0.5537
+  },
+  {
+    "first": "Sprite Druid",
+    "second": "Drone Overlord",
+    "front": 0.5111,
+    "side": 0.5954,
+    "mean": 0.5532
+  },
+  {
+    "first": "Root Colossus",
+    "second": "Xeno Behemoth",
+    "front": 0.4569,
+    "side": 0.6485,
+    "mean": 0.5527
+  },
+  {
+    "first": "Bloom Golem",
+    "second": "Nebula Archon",
+    "front": 0.4921,
+    "side": 0.612,
+    "mean": 0.5521
+  },
+  {
+    "first": "Bio-Parasite",
+    "second": "Blizzard Oni",
+    "front": 0.4999,
+    "side": 0.6033,
+    "mean": 0.5516
+  },
+  {
+    "first": "Pyramid Sentinel",
+    "second": "Bio-Parasite",
+    "front": 0.5705,
+    "side": 0.5317,
+    "mean": 0.5511
+  },
+  {
+    "first": "Clockwork Titan",
+    "second": "Aurora Oracle",
+    "front": 0.4954,
+    "side": 0.6063,
+    "mean": 0.5508
+  },
+  {
+    "first": "Clockwork Titan",
+    "second": "Drone Overlord",
+    "front": 0.5171,
+    "side": 0.5842,
+    "mean": 0.5507
+  },
+  {
+    "first": "Sand Sphinx",
+    "second": "Bone-Dust Titan",
+    "front": 0.6156,
+    "side": 0.4844,
+    "mean": 0.55
+  },
+  {
+    "first": "Leaf Wyrm",
+    "second": "Xeno Behemoth",
+    "front": 0.4063,
+    "side": 0.6932,
+    "mean": 0.5497
+  },
+  {
+    "first": "Wendigo Frost",
+    "second": "Abyssal Lord",
+    "front": 0.5403,
+    "side": 0.5586,
+    "mean": 0.5495
+  },
+  {
+    "first": "Leaf Wyrm",
+    "second": "Wendigo Frost",
+    "front": 0.4858,
+    "side": 0.6118,
+    "mean": 0.5488
+  },
+  {
+    "first": "Dune Wraith",
+    "second": "Aurora Oracle",
+    "front": 0.4881,
+    "side": 0.6091,
+    "mean": 0.5486
+  },
+  {
+    "first": "Frost King",
+    "second": "Aurora Oracle",
+    "front": 0.4577,
+    "side": 0.638,
+    "mean": 0.5479
+  },
+  {
+    "first": "Cactus Brute",
+    "second": "Nebula Archon",
+    "front": 0.4965,
+    "side": 0.5986,
+    "mean": 0.5476
+  },
+  {
+    "first": "Avalanche Golem",
+    "second": "Drone Overlord",
+    "front": 0.5162,
+    "side": 0.5786,
+    "mean": 0.5474
+  },
+  {
+    "first": "Bone-Dust Titan",
+    "second": "Drone Overlord",
+    "front": 0.507,
+    "side": 0.5863,
+    "mean": 0.5467
+  },
+  {
+    "first": "Drone Overlord",
+    "second": "Bio-Parasite",
+    "front": 0.5536,
+    "side": 0.5396,
+    "mean": 0.5466
+  },
+  {
+    "first": "Bloom Golem",
+    "second": "Sprite Druid",
+    "front": 0.4907,
+    "side": 0.6019,
+    "mean": 0.5463
+  },
+  {
+    "first": "Fungal Spore",
+    "second": "Drone Overlord",
+    "front": 0.4701,
+    "side": 0.6204,
+    "mean": 0.5452
+  },
+  {
+    "first": "Sprite Druid",
+    "second": "Leaf Wyrm",
+    "front": 0.4753,
+    "side": 0.6145,
+    "mean": 0.5449
+  },
+  {
+    "first": "Treant Guardian",
+    "second": "Aurora Oracle",
+    "front": 0.4474,
+    "side": 0.6407,
+    "mean": 0.5441
+  },
+  {
+    "first": "Snow Yeti",
+    "second": "Nebula Archon",
+    "front": 0.4882,
+    "side": 0.6001,
+    "mean": 0.5441
+  },
+  {
+    "first": "Wendigo Frost",
+    "second": "Void Horror",
+    "front": 0.5448,
+    "side": 0.5402,
+    "mean": 0.5425
+  },
+  {
+    "first": "Sand Sphinx",
+    "second": "Clockwork Titan",
+    "front": 0.6596,
+    "side": 0.4228,
+    "mean": 0.5412
+  },
+  {
+    "first": "Sprite Druid",
+    "second": "Ice Crystal",
+    "front": 0.4709,
+    "side": 0.6111,
+    "mean": 0.541
+  },
+  {
+    "first": "Frost King",
+    "second": "Nebula Archon",
+    "front": 0.4831,
+    "side": 0.5964,
+    "mean": 0.5397
+  },
+  {
+    "first": "Nebula Archon",
+    "second": "Meteorite Golem",
+    "front": 0.4629,
+    "side": 0.6162,
+    "mean": 0.5395
+  },
+  {
+    "first": "Bone-Dust Titan",
+    "second": "Nebula Archon",
+    "front": 0.4568,
+    "side": 0.6213,
+    "mean": 0.5391
+  },
+  {
+    "first": "Sprite Druid",
+    "second": "Wendigo Frost",
+    "front": 0.5161,
+    "side": 0.5616,
+    "mean": 0.5388
+  },
+  {
+    "first": "Bone-Dust Titan",
+    "second": "Aurora Oracle",
+    "front": 0.4329,
+    "side": 0.6421,
+    "mean": 0.5375
+  },
+  {
+    "first": "Sprite Druid",
+    "second": "Blizzard Oni",
+    "front": 0.4132,
+    "side": 0.6598,
+    "mean": 0.5365
+  },
+  {
+    "first": "Sand Sphinx",
+    "second": "Frost King",
+    "front": 0.6337,
+    "side": 0.4387,
+    "mean": 0.5362
+  },
+  {
+    "first": "Root Colossus",
+    "second": "Abyssal Lord",
+    "front": 0.472,
+    "side": 0.5987,
+    "mean": 0.5354
+  },
+  {
+    "first": "Sand Sphinx",
+    "second": "Blizzard Oni",
+    "front": 0.6163,
+    "side": 0.4526,
+    "mean": 0.5345
+  },
+  {
+    "first": "Wendigo Frost",
+    "second": "Drone Overlord",
+    "front": 0.5387,
+    "side": 0.5282,
+    "mean": 0.5334
+  },
+  {
+    "first": "Drone Overlord",
+    "second": "Abyssal Lord",
+    "front": 0.5478,
+    "side": 0.5186,
+    "mean": 0.5332
+  },
+  {
+    "first": "Sand Sphinx",
+    "second": "Sand Scorpion",
+    "front": 0.516,
+    "side": 0.5501,
+    "mean": 0.533
+  },
+  {
+    "first": "Sand Sphinx",
+    "second": "Nebula Archon",
+    "front": 0.5337,
+    "side": 0.5287,
+    "mean": 0.5312
+  },
+  {
+    "first": "Meteorite Golem",
+    "second": "Abyssal Lord",
+    "front": 0.5294,
+    "side": 0.5321,
+    "mean": 0.5308
+  },
+  {
+    "first": "Sprite Druid",
+    "second": "Nebula Archon",
+    "front": 0.4727,
+    "side": 0.5877,
+    "mean": 0.5302
+  },
+  {
+    "first": "Nebula Archon",
+    "second": "Bio-Parasite",
+    "front": 0.537,
+    "side": 0.5216,
+    "mean": 0.5293
+  },
+  {
+    "first": "Sprite Druid",
+    "second": "Meteorite Golem",
+    "front": 0.4759,
+    "side": 0.5826,
+    "mean": 0.5292
+  },
+  {
+    "first": "Root Colossus",
+    "second": "Cyber Sentry",
+    "front": 0.4941,
+    "side": 0.5641,
+    "mean": 0.5291
+  },
+  {
+    "first": "Frost King",
+    "second": "Glacier Wyrm",
+    "front": 0.4619,
+    "side": 0.596,
+    "mean": 0.529
+  },
+  {
+    "first": "Fungal Spore",
+    "second": "Wendigo Frost",
+    "front": 0.5078,
+    "side": 0.5471,
+    "mean": 0.5274
+  },
+  {
+    "first": "Abyssal Lord",
+    "second": "Blizzard Oni",
+    "front": 0.4292,
+    "side": 0.6256,
+    "mean": 0.5274
+  },
+  {
+    "first": "Drone Overlord",
+    "second": "Blizzard Oni",
+    "front": 0.4232,
+    "side": 0.6305,
+    "mean": 0.5269
+  },
+  {
+    "first": "Sand Sphinx",
+    "second": "Avalanche Golem",
+    "front": 0.6652,
+    "side": 0.3884,
+    "mean": 0.5268
+  },
+  {
+    "first": "Leaf Wyrm",
+    "second": "Frost King",
+    "front": 0.488,
+    "side": 0.5644,
+    "mean": 0.5262
+  },
+  {
+    "first": "Sprite Druid",
+    "second": "Avalanche Golem",
+    "front": 0.4606,
+    "side": 0.5907,
+    "mean": 0.5256
+  },
+  {
+    "first": "Ice Crystal",
+    "second": "Drone Overlord",
+    "front": 0.4531,
+    "side": 0.5974,
+    "mean": 0.5253
+  },
+  {
+    "first": "Dune Wraith",
+    "second": "Glacier Wyrm",
+    "front": 0.3824,
+    "side": 0.6672,
+    "mean": 0.5248
+  },
+  {
+    "first": "Sand Sphinx",
+    "second": "Meteorite Golem",
+    "front": 0.6495,
+    "side": 0.3996,
+    "mean": 0.5245
+  },
+  {
+    "first": "Leaf Wyrm",
+    "second": "Dune Wraith",
+    "front": 0.4544,
+    "side": 0.5936,
+    "mean": 0.524
+  },
+  {
+    "first": "Leaf Wyrm",
+    "second": "Bone-Dust Titan",
+    "front": 0.4756,
+    "side": 0.5694,
+    "mean": 0.5225
+  },
+  {
+    "first": "Sprite Druid",
+    "second": "Frost King",
+    "front": 0.4478,
+    "side": 0.5955,
+    "mean": 0.5217
+  },
+  {
+    "first": "Sprite Druid",
+    "second": "Dune Wraith",
+    "front": 0.4895,
+    "side": 0.5524,
+    "mean": 0.521
+  },
+  {
+    "first": "Sand Sphinx",
+    "second": "Abyssal Lord",
+    "front": 0.6229,
+    "side": 0.4172,
+    "mean": 0.52
+  },
+  {
+    "first": "Forge Mech",
+    "second": "Nebula Archon",
+    "front": 0.4827,
+    "side": 0.5571,
+    "mean": 0.5199
+  },
+  {
+    "first": "Leaf Wyrm",
+    "second": "Sand Sphinx",
+    "front": 0.5136,
+    "side": 0.5258,
+    "mean": 0.5197
+  },
+  {
+    "first": "Sand Sphinx",
+    "second": "Pyramid Sentinel",
+    "front": 0.5787,
+    "side": 0.4601,
+    "mean": 0.5194
+  },
+  {
+    "first": "Cyber Sentry",
+    "second": "Bio-Parasite",
+    "front": 0.5539,
+    "side": 0.4838,
+    "mean": 0.5188
+  },
+  {
+    "first": "Bone-Dust Titan",
+    "second": "Glacier Wyrm",
+    "front": 0.4527,
+    "side": 0.5838,
+    "mean": 0.5183
+  },
+  {
+    "first": "Sprite Druid",
+    "second": "Aurora Oracle",
+    "front": 0.4317,
+    "side": 0.6046,
+    "mean": 0.5182
+  },
+  {
+    "first": "Xeno Behemoth",
+    "second": "Nebula Archon",
+    "front": 0.4369,
+    "side": 0.5989,
+    "mean": 0.5179
+  },
+  {
+    "first": "Wendigo Frost",
+    "second": "Glacier Wyrm",
+    "front": 0.4543,
+    "side": 0.5809,
+    "mean": 0.5176
+  },
+  {
+    "first": "Sand Sphinx",
+    "second": "Xeno Behemoth",
+    "front": 0.5747,
+    "side": 0.458,
+    "mean": 0.5163
+  },
+  {
+    "first": "Fungal Spore",
+    "second": "Sand Sphinx",
+    "front": 0.6181,
+    "side": 0.411,
+    "mean": 0.5145
+  },
+  {
+    "first": "Ice Crystal",
+    "second": "Bio-Parasite",
+    "front": 0.5092,
+    "side": 0.5169,
+    "mean": 0.5131
+  },
+  {
+    "first": "Glacier Wyrm",
+    "second": "Cyber Sentry",
+    "front": 0.4216,
+    "side": 0.6004,
+    "mean": 0.511
+  },
+  {
+    "first": "Xeno Behemoth",
+    "second": "Aurora Oracle",
+    "front": 0.3883,
+    "side": 0.6318,
+    "mean": 0.5101
+  },
+  {
+    "first": "Void Horror",
+    "second": "Nebula Archon",
+    "front": 0.5241,
+    "side": 0.494,
+    "mean": 0.509
+  },
+  {
+    "first": "Root Colossus",
+    "second": "Sprite Druid",
+    "front": 0.4323,
+    "side": 0.5838,
+    "mean": 0.5081
+  },
+  {
+    "first": "Sprite Druid",
+    "second": "Bio-Parasite",
+    "front": 0.5125,
+    "side": 0.5026,
+    "mean": 0.5075
+  },
+  {
+    "first": "Sand Sphinx",
+    "second": "Aurora Oracle",
+    "front": 0.5191,
+    "side": 0.4918,
+    "mean": 0.5054
+  },
+  {
+    "first": "Nebula Archon",
+    "second": "Blizzard Oni",
+    "front": 0.4302,
+    "side": 0.5775,
+    "mean": 0.5039
+  },
+  {
+    "first": "Root Colossus",
+    "second": "Sand Sphinx",
+    "front": 0.6002,
+    "side": 0.4071,
+    "mean": 0.5037
+  },
+  {
+    "first": "Sand Sphinx",
+    "second": "Void Horror",
+    "front": 0.5903,
+    "side": 0.4166,
+    "mean": 0.5035
+  },
+  {
+    "first": "Root Colossus",
+    "second": "Wendigo Frost",
+    "front": 0.4857,
+    "side": 0.5209,
+    "mean": 0.5033
+  },
+  {
+    "first": "Sand Scorpion",
+    "second": "Forge Mech",
+    "front": 0.5048,
+    "side": 0.4961,
+    "mean": 0.5005
+  },
+  {
+    "first": "Leaf Wyrm",
+    "second": "Abyssal Lord",
+    "front": 0.4812,
+    "side": 0.5173,
+    "mean": 0.4993
+  },
+  {
+    "first": "Treant Guardian",
+    "second": "Nebula Archon",
+    "front": 0.3961,
+    "side": 0.6012,
+    "mean": 0.4987
+  },
+  {
+    "first": "Frost King",
+    "second": "Bio-Parasite",
+    "front": 0.542,
+    "side": 0.4538,
+    "mean": 0.4979
+  },
+  {
+    "first": "Root Colossus",
+    "second": "Nebula Archon",
+    "front": 0.4533,
+    "side": 0.5419,
+    "mean": 0.4976
+  },
+  {
+    "first": "Glacier Wyrm",
+    "second": "Abyssal Lord",
+    "front": 0.4082,
+    "side": 0.5805,
+    "mean": 0.4944
+  },
+  {
+    "first": "Nebula Archon",
+    "second": "Abyssal Lord",
+    "front": 0.5116,
+    "side": 0.476,
+    "mean": 0.4938
+  },
+  {
+    "first": "Avalanche Golem",
+    "second": "Nebula Archon",
+    "front": 0.4649,
+    "side": 0.5215,
+    "mean": 0.4932
+  },
+  {
+    "first": "Sand Scorpion",
+    "second": "Bone-Dust Titan",
+    "front": 0.5135,
+    "side": 0.47,
+    "mean": 0.4918
+  },
+  {
+    "first": "Ice Crystal",
+    "second": "Nebula Archon",
+    "front": 0.418,
+    "side": 0.5654,
+    "mean": 0.4917
+  },
+  {
+    "first": "Sand Scorpion",
+    "second": "Tread Tanker",
+    "front": 0.5413,
+    "side": 0.4331,
+    "mean": 0.4872
+  },
+  {
+    "first": "Sand Sphinx",
+    "second": "Ice Crystal",
+    "front": 0.5359,
+    "side": 0.4372,
+    "mean": 0.4866
+  },
+  {
+    "first": "Sand Sphinx",
+    "second": "Dune Wraith",
+    "front": 0.5962,
+    "side": 0.3769,
+    "mean": 0.4865
+  },
+  {
+    "first": "Treant Guardian",
+    "second": "Sand Scorpion",
+    "front": 0.5139,
+    "side": 0.4576,
+    "mean": 0.4857
+  },
+  {
+    "first": "Root Colossus",
+    "second": "Drone Overlord",
+    "front": 0.4281,
+    "side": 0.5418,
+    "mean": 0.485
+  },
+  {
+    "first": "Dune Wraith",
+    "second": "Nebula Archon",
+    "front": 0.4754,
+    "side": 0.4935,
+    "mean": 0.4845
+  },
+  {
+    "first": "Sand Scorpion",
+    "second": "Cyber Sentry",
+    "front": 0.4839,
+    "side": 0.4844,
+    "mean": 0.4841
+  },
+  {
+    "first": "Sand Sphinx",
+    "second": "Glacier Wyrm",
+    "front": 0.491,
+    "side": 0.477,
+    "mean": 0.484
+  },
+  {
+    "first": "Bone-Dust Titan",
+    "second": "Bio-Parasite",
+    "front": 0.5372,
+    "side": 0.4299,
+    "mean": 0.4836
+  },
+  {
+    "first": "Clockwork Titan",
+    "second": "Nebula Archon",
+    "front": 0.4682,
+    "side": 0.4987,
+    "mean": 0.4834
+  },
+  {
+    "first": "Sand Sphinx",
+    "second": "Drone Overlord",
+    "front": 0.5325,
+    "side": 0.4339,
+    "mean": 0.4832
+  },
+  {
+    "first": "Sand Scorpion",
+    "second": "Snow Yeti",
+    "front": 0.5118,
+    "side": 0.4527,
+    "mean": 0.4823
+  },
+  {
+    "first": "Abyssal Lord",
+    "second": "Aurora Oracle",
+    "front": 0.421,
+    "side": 0.5357,
+    "mean": 0.4783
+  },
+  {
+    "first": "Bio-Parasite",
+    "second": "Abyssal Lord",
+    "front": 0.5453,
+    "side": 0.4065,
+    "mean": 0.4759
+  },
+  {
+    "first": "Sprite Druid",
+    "second": "Sand Scorpion",
+    "front": 0.4301,
+    "side": 0.5216,
+    "mean": 0.4758
+  },
+  {
+    "first": "Sand Scorpion",
+    "second": "Xeno Behemoth",
+    "front": 0.5212,
+    "side": 0.4283,
+    "mean": 0.4747
+  },
+  {
+    "first": "Sand Scorpion",
+    "second": "Clockwork Titan",
+    "front": 0.4557,
+    "side": 0.4928,
+    "mean": 0.4743
+  },
+  {
+    "first": "Sand Scorpion",
+    "second": "Scrap Juggernaut",
+    "front": 0.4825,
+    "side": 0.4548,
+    "mean": 0.4687
+  },
+  {
+    "first": "Sand Scorpion",
+    "second": "Frost King",
+    "front": 0.4902,
+    "side": 0.4463,
+    "mean": 0.4683
+  },
+  {
+    "first": "Sand Scorpion",
+    "second": "Wendigo Frost",
+    "front": 0.4896,
+    "side": 0.4191,
+    "mean": 0.4544
+  },
+  {
+    "first": "Sand Sphinx",
+    "second": "Bio-Parasite",
+    "front": 0.5746,
+    "side": 0.3329,
+    "mean": 0.4537
+  },
+  {
+    "first": "Sand Scorpion",
+    "second": "Pyramid Sentinel",
+    "front": 0.4897,
+    "side": 0.4174,
+    "mean": 0.4535
+  },
+  {
+    "first": "Wendigo Frost",
+    "second": "Bio-Parasite",
+    "front": 0.5032,
+    "side": 0.3964,
+    "mean": 0.4498
+  },
+  {
+    "first": "Cactus Brute",
+    "second": "Sand Scorpion",
+    "front": 0.5147,
+    "side": 0.3709,
+    "mean": 0.4428
+  },
+  {
+    "first": "Sand Scorpion",
+    "second": "Void Horror",
+    "front": 0.4578,
+    "side": 0.4164,
+    "mean": 0.4371
+  },
+  {
+    "first": "Sand Scorpion",
+    "second": "Blizzard Oni",
+    "front": 0.4136,
+    "side": 0.4533,
+    "mean": 0.4335
+  },
+  {
+    "first": "Sand Scorpion",
+    "second": "Dune Wraith",
+    "front": 0.4888,
+    "side": 0.3744,
+    "mean": 0.4316
+  },
+  {
+    "first": "Bloom Golem",
+    "second": "Sand Scorpion",
+    "front": 0.5053,
+    "side": 0.3373,
+    "mean": 0.4213
+  },
+  {
+    "first": "Sand Scorpion",
+    "second": "Avalanche Golem",
+    "front": 0.4733,
+    "side": 0.367,
+    "mean": 0.4202
+  },
+  {
+    "first": "Fungal Spore",
+    "second": "Sand Scorpion",
+    "front": 0.4368,
+    "side": 0.3988,
+    "mean": 0.4178
+  },
+  {
+    "first": "Sand Scorpion",
+    "second": "Abyssal Lord",
+    "front": 0.4477,
+    "side": 0.3849,
+    "mean": 0.4163
+  },
+  {
+    "first": "Root Colossus",
+    "second": "Sand Scorpion",
+    "front": 0.4034,
+    "side": 0.4232,
+    "mean": 0.4133
+  },
+  {
+    "first": "Sand Scorpion",
+    "second": "Ice Crystal",
+    "front": 0.4317,
+    "side": 0.3856,
+    "mean": 0.4087
+  },
+  {
+    "first": "Sand Scorpion",
+    "second": "Meteorite Golem",
+    "front": 0.4825,
+    "side": 0.322,
+    "mean": 0.4022
+  },
+  {
+    "first": "Sand Scorpion",
+    "second": "Nebula Archon",
+    "front": 0.4184,
+    "side": 0.3752,
+    "mean": 0.3968
+  },
+  {
+    "first": "Sand Scorpion",
+    "second": "Drone Overlord",
+    "front": 0.3934,
+    "side": 0.3748,
+    "mean": 0.3841
+  },
+  {
+    "first": "Sand Scorpion",
+    "second": "Aurora Oracle",
+    "front": 0.3548,
+    "side": 0.3841,
+    "mean": 0.3694
+  },
+  {
+    "first": "Leaf Wyrm",
+    "second": "Sand Scorpion",
+    "front": 0.3733,
+    "side": 0.3434,
+    "mean": 0.3583
+  },
+  {
+    "first": "Sand Scorpion",
+    "second": "Glacier Wyrm",
+    "front": 0.3324,
+    "side": 0.3784,
+    "mean": 0.3554
+  },
+  {
+    "first": "Sand Scorpion",
+    "second": "Bio-Parasite",
+    "front": 0.4143,
+    "side": 0.2792,
+    "mean": 0.3467
+  }
+]

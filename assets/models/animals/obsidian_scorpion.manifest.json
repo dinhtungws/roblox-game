@@ -1,0 +1,17 @@
+{
+  "id": "obsidian_scorpion",
+  "mesh_count": 7,
+  "parts": [
+    "Body",
+    "TailStem",
+    "Head",
+    "Leg_FL",
+    "Leg_FR",
+    "Leg_BL",
+    "Leg_BR"
+  ],
+  "triangles": 84,
+  "height_meters": 0.955,
+  "expected_studs_height": 3.41,
+  "fbx": "assets/models/animals/obsidian_scorpion.fbx"
+}

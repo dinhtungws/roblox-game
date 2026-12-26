@@ -1,0 +1,12 @@
+{
+  "id": "frost_greatsword",
+  "mesh_count": 4,
+  "triangles": 82,
+  "extents_meters": {
+    "x": 0.396,
+    "y": 0.061,
+    "z": 1.914
+  },
+  "expected_studs_length": 6.84,
+  "fbx": "assets/models/swords/frost_greatsword.fbx"
+}

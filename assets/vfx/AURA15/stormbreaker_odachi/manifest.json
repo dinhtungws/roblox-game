@@ -1,0 +1,61 @@
+{
+  "task_id": "AURA15",
+  "version": "v3_pure_smoke_and_rising_dust",
+  "blade_pair_id": 131,
+  "weapon_id": "stormbreaker_odachi",
+  "tier": 9,
+  "effect": "Bolt",
+  "config_source": "src/replicated/Config/WeaponAuras.luau",
+  "speed_cps": 1.24,
+  "radius": 0.52,
+  "orbit": null,
+  "style_note": "Charged storm-cloud smoke & golden static light dust",
+  "palette": {
+    "shadow": "#131278",
+    "lower": "#2185FF",
+    "middle": "#FFB009",
+    "upper": "#FFEA10",
+    "hot": "#FFFFCF"
+  },
+  "recommended_fps": 22,
+  "previews": {
+    "idle_run": "assets/vfx/AURA15/stormbreaker_odachi/stormbreaker_odachi_Preview_IdleRun.png",
+    "contact_sheet": "assets/vfx/AURA15/stormbreaker_odachi/stormbreaker_odachi_Preview_Sheet.png"
+  },
+  "layers": [
+    {
+      "layer": "smoke_aura",
+      "z_order": 0,
+      "file": "assets/vfx/AURA15/stormbreaker_odachi/VFX_stormbreaker_odachi_SmokeAura.png",
+      "blend": "Alpha/Additive",
+      "size": "1024x1024",
+      "mode": "RGBA",
+      "role": "Ambient billowing elemental smoke radiating around character body"
+    },
+    {
+      "layer": "rising_dust_sparks",
+      "z_order": 1,
+      "file": "assets/vfx/AURA15/stormbreaker_odachi/VFX_stormbreaker_odachi_RisingDustSparks.png",
+      "blend": "Additive",
+      "size": "1024x1024",
+      "mode": "RGBA",
+      "role": "Delicate rising dust-like light motes & slender ascending light streaks"
+    },
+    {
+      "layer": "flipbook_loop",
+      "z_order": 2,
+      "file": "assets/vfx/AURA15/stormbreaker_odachi/FB_stormbreaker_odachi_SmokeAuraLoop_4x4.png",
+      "grid": "4x4",
+      "frames": 16,
+      "fps": 22,
+      "loop": true,
+      "size": "1024x1024",
+      "mode": "RGBA"
+    }
+  ],
+  "origin_and_license": {
+    "author": "Antigravity (Role 06 - VFX Artist)",
+    "tools": "Blender 5.3.1 (R15 avatar previews) + Python Fluid Domain-Warped Smoke & Light-Dust Engine (NumPy, SciPy, Pillow) — 100% free local tools",
+    "license": "100% Original Project Asset (Blade Hunt / FrostbladeWilds)"
+  }
+}

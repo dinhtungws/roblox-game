@@ -1,0 +1,19 @@
+{
+  "id": "meadow_stag",
+  "mesh_count": 9,
+  "parts": [
+    "Body",
+    "Head",
+    "Leg_FL",
+    "Leg_FR",
+    "Leg_BL",
+    "Leg_BR",
+    "Tail",
+    "Antlers_L",
+    "Antlers_R"
+  ],
+  "triangles": 108,
+  "height_meters": 1.852,
+  "expected_studs_height": 6.62,
+  "fbx": "assets/models/animals/meadow_stag.fbx"
+}

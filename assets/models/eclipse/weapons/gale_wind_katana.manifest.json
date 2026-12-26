@@ -1,0 +1,12 @@
+{
+  "id": "gale_wind_katana",
+  "mesh_count": 1,
+  "triangles": 756,
+  "extents_meters": {
+    "x": 0.577,
+    "y": 0.1064,
+    "z": 1.5966
+  },
+  "expected_studs_length": 5.7,
+  "fbx": "assets/models/eclipse/weapons/gale_wind_katana.fbx"
+}

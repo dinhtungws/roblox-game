@@ -1,0 +1,17 @@
+{
+  "id": "sunfire_condor",
+  "mesh_count": 7,
+  "parts": [
+    "Body",
+    "Head",
+    "Wing_L",
+    "Wing_R",
+    "Tail",
+    "Leg_FL",
+    "Leg_FR"
+  ],
+  "triangles": 84,
+  "height_meters": 0.84,
+  "expected_studs_height": 3.0,
+  "fbx": "assets/models/animals/sunfire_condor.fbx"
+}

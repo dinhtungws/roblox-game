@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf-8><title>Solar Wisp · 20 FPS</title><style>body{background:#11151c;color:#ffcc85;text-align:center;font:16px system-ui;margin:10vh}canvas{width:min(75vw,60vh)}</style><canvas width="256" height="256"></canvas><p>Solar Wisp · 16 frames · 20 FPS · 0.8 s</p><script>
+let im=new Image,c=document.querySelector('canvas').getContext('2d')
+function draw(t){let n=Math.floor(t/50)%16;c.clearRect(0,0,256,256);c.drawImage(im,n%4*256,(n>>2)*256,256,256,0,0,256,256);requestAnimationFrame(draw)}
+im.onload=()=>requestAnimationFrame(draw);im.src='VFX_Solar_Wisp_01.png'
+</script>

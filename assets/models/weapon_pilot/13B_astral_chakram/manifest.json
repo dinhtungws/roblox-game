@@ -1,0 +1,58 @@
+{
+  "variant": "13B",
+  "name": "Eclipse",
+  "id": "astral_chakram",
+  "source": "assets/concepts_clean/13_astral_chakram.png",
+  "triangles": 11776,
+  "units": "meters",
+  "studs_per_meter": 3.57,
+  "blade_axis_blender": "+Z",
+  "grip_origin": [
+    0,
+    0,
+    0
+  ],
+  "tip_studs": [
+    0.0,
+    2.7247,
+    0
+  ],
+  "parts": [
+    {
+      "name": "Orbit",
+      "triangles": 4208,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.187849
+      ]
+    },
+    {
+      "name": "Carrier",
+      "triangles": 4720,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Polaris",
+      "triangles": 1824,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.187849
+      ]
+    },
+    {
+      "name": "StarTracks",
+      "triangles": 1024,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.187849
+      ]
+    }
+  ]
+}

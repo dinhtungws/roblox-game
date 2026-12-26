@@ -1,0 +1,6 @@
+file 'SmoothMeadow.jpg'
+file 'SmoothDesert.jpg'
+file 'SmoothSnow.jpg'
+file 'SmoothRobot.jpg'
+file 'SmoothAlien.jpg'
+file 'WinterNew.jpg'

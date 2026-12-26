@@ -1,0 +1,12 @@
+{
+  "id": "stormbreaker_odachi",
+  "mesh_count": 1,
+  "triangles": 736,
+  "extents_meters": {
+    "x": 0.9468,
+    "y": 0.1429,
+    "z": 1.1812
+  },
+  "expected_studs_length": 4.217,
+  "fbx": "assets/models/eclipse/weapons/stormbreaker_odachi.fbx"
+}

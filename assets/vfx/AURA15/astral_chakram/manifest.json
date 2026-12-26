@@ -1,0 +1,65 @@
+{
+  "task_id": "AURA15",
+  "version": "v3_pure_smoke_and_rising_dust",
+  "blade_pair_id": 131,
+  "weapon_id": "astral_chakram",
+  "tier": 13,
+  "effect": "Astral",
+  "config_source": "src/replicated/Config/WeaponAuras.luau",
+  "speed_cps": 0.61,
+  "radius": 0.44,
+  "orbit": [
+    0,
+    0.63,
+    1.7
+  ],
+  "style_note": "Ethereal cosmic nebula smoke & rising stardust rays",
+  "palette": {
+    "shadow": "#160C6B",
+    "lower": "#622AFF",
+    "middle": "#00AAFF",
+    "upper": "#FFC534",
+    "hot": "#DEFFF6"
+  },
+  "recommended_fps": 16,
+  "previews": {
+    "idle_run": "assets/vfx/AURA15/astral_chakram/astral_chakram_Preview_IdleRun.png",
+    "contact_sheet": "assets/vfx/AURA15/astral_chakram/astral_chakram_Preview_Sheet.png"
+  },
+  "layers": [
+    {
+      "layer": "smoke_aura",
+      "z_order": 0,
+      "file": "assets/vfx/AURA15/astral_chakram/VFX_astral_chakram_SmokeAura.png",
+      "blend": "Alpha/Additive",
+      "size": "1024x1024",
+      "mode": "RGBA",
+      "role": "Ambient billowing elemental smoke radiating around character body"
+    },
+    {
+      "layer": "rising_dust_sparks",
+      "z_order": 1,
+      "file": "assets/vfx/AURA15/astral_chakram/VFX_astral_chakram_RisingDustSparks.png",
+      "blend": "Additive",
+      "size": "1024x1024",
+      "mode": "RGBA",
+      "role": "Delicate rising dust-like light motes & slender ascending light streaks"
+    },
+    {
+      "layer": "flipbook_loop",
+      "z_order": 2,
+      "file": "assets/vfx/AURA15/astral_chakram/FB_astral_chakram_SmokeAuraLoop_4x4.png",
+      "grid": "4x4",
+      "frames": 16,
+      "fps": 16,
+      "loop": true,
+      "size": "1024x1024",
+      "mode": "RGBA"
+    }
+  ],
+  "origin_and_license": {
+    "author": "Antigravity (Role 06 - VFX Artist)",
+    "tools": "Blender 5.3.1 (R15 avatar previews) + Python Fluid Domain-Warped Smoke & Light-Dust Engine (NumPy, SciPy, Pillow) — 100% free local tools",
+    "license": "100% Original Project Asset (Blade Hunt / FrostbladeWilds)"
+  }
+}

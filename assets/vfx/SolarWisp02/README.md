@@ -1,0 +1,3 @@
+# Solar Wisp 02 · VFX 06
+Original procedural animation by Codex for Blade Hunt, based on user GIF 6fa3614bca72e18e. No copied pixels, external dependencies or uploads. Node 24 runs build.cjs. Sample.png is the peak on a proxy blade, Preview.gif shows the cycle. Only import Solar64.png (Grid8x8, Loop, 20 FPS) or Solar16.png (Grid4x4, Loop, 20 FPS, faster cycle). Each cell is 256 square with at least five clear pixels on every edge. Center on blade, size about 1.16 times blade length. Preview follows a curved proxy, actual billboard alignment needs Studio testing.
+Windows PASS for edge assertions and 64-frame GIF decode. Studio and mobile untested. No runtime changes. Remove this folder to roll back.

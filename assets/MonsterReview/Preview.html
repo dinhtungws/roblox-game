@@ -1,0 +1,11 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slash for Monster | 02–32</title>
+<style>body{margin:auto;max-width:1150px;background:#12171f;color:#f8fafc;font:16px system-ui;padding:2vw}nav{position:sticky;top:0;background:#12171ffa;padding:14px 0;display:flex;flex-wrap:wrap;gap:10px}button,a{font:inherit;color:#bdebf1;border:1px solid #365464;padding:7px 12px;background:none;border-radius:10px;text-decoration:none;cursor:pointer}button[aria-pressed=true]{background:#bdebf1;color:#12171f}section{scroll-margin-top:125px}img{display:block;width:100%;border-radius:14px}p{color:#c1cfda;line-height:1.5}</style>
+<h1>Slash for Monster · 02–32</h1><p>31 bản dựng thử từ TripoSR và Blender. Ảnh mẫu chỉ có một góc nhìn nên một số chi tiết bên hông còn bị kéo giãn. Hai mẫu sự kiện dựa trên tạo hình cũ của dự án. Chưa đưa vào game.</p>
+<nav><button aria-pressed="true" onclick="showView(0)">Mặt trước</button><button aria-pressed="false" onclick="showView(1)">Góc nghiêng</button></nav><main></main>
+<script>
+const groups=['MEADOW','DESERT','SNOW','ROBOT','ALIEN','WINTER EVENT'];
+groups.forEach((group,i)=>{document.querySelector('nav').insertAdjacentHTML('beforeend','<a href="#g'+i+'">'+group+'</a>');document.querySelector('main').insertAdjacentHTML('beforeend','<section id="g'+i+'"><h2>'+group+'</h2><img alt="'+group+'"></section>')})
+function showView(v){document.querySelectorAll('img').forEach((img,i)=>img.src='renders/'+groups[i]+(v?'_side':'')+'.png');document.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===v))}
+showView(0)
+</script></html>

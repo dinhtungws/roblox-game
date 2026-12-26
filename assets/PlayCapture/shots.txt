@@ -1,0 +1,6 @@
+file 'Meadow.jpg'
+file 'Desert.jpg'
+file 'Snow.jpg'
+file 'Robot.jpg'
+file 'Alien.jpg'
+file 'Winter.jpg'

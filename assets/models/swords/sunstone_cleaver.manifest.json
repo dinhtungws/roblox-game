@@ -1,0 +1,12 @@
+{
+  "id": "sunstone_cleaver",
+  "mesh_count": 1,
+  "triangles": 600,
+  "extents_meters": {
+    "x": 0.4902,
+    "y": 0.0913,
+    "z": 1.4857
+  },
+  "expected_studs_length": 5.304,
+  "fbx": "assets/models/swords/sunstone_cleaver.fbx"
+}

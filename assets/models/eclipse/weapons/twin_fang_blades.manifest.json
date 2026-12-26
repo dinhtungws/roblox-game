@@ -1,0 +1,12 @@
+{
+  "id": "twin_fang_blades",
+  "mesh_count": 1,
+  "triangles": 940,
+  "extents_meters": {
+    "x": 0.5647,
+    "y": 0.1064,
+    "z": 1.507
+  },
+  "expected_studs_length": 5.38,
+  "fbx": "assets/models/eclipse/weapons/twin_fang_blades.fbx"
+}

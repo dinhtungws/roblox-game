@@ -1,0 +1,559 @@
+{
+  "mys_astral_seraph": {
+    "index": 1,
+    "name": "Astral Seraph",
+    "rarity": "Mystery",
+    "archetype": "Tall",
+    "tris": 1996,
+    "sections": [
+      "Body",
+      "Light_Body",
+      "Head",
+      "Light_Head",
+      "Wing_L",
+      "Arm_L",
+      "Light_Arm_L",
+      "Wing_R",
+      "Arm_R",
+      "Light_Arm_R"
+    ]
+  },
+  "mys_chronos_owl": {
+    "index": 2,
+    "name": "Chronos Owl",
+    "rarity": "Mystery",
+    "archetype": "Bird",
+    "tris": 2450,
+    "sections": [
+      "Body",
+      "Head",
+      "Light_Head",
+      "Light_Body",
+      "Wing_L",
+      "Tail1",
+      "Leg_L",
+      "Wing_R",
+      "Leg_R"
+    ]
+  },
+  "mys_nebula_jelly": {
+    "index": 3,
+    "name": "Nebula Drifter",
+    "rarity": "Mystery",
+    "archetype": "Alien",
+    "tris": 912,
+    "sections": [
+      "Head",
+      "Light_Head",
+      "Light_Body",
+      "Body",
+      "Arm_L",
+      "Leg_L",
+      "Tail1",
+      "Light_Tail1",
+      "Arm_R",
+      "Leg_R"
+    ]
+  },
+  "mys_solaris_griffin": {
+    "index": 4,
+    "name": "Solaris Griffin",
+    "rarity": "Mystery",
+    "archetype": "Quadruped",
+    "tris": 1532,
+    "sections": [
+      "Body",
+      "Head",
+      "Arm_L",
+      "Leg_L",
+      "Light_Head",
+      "Arm_R",
+      "Leg_R",
+      "Light_Body",
+      "Wing_L",
+      "Wing_R",
+      "Tail1",
+      "Light_Tail1"
+    ]
+  },
+  "mys_comet_fox": {
+    "index": 5,
+    "name": "Comet Kitsune",
+    "rarity": "Mystery",
+    "archetype": "Quadruped",
+    "tris": 1412,
+    "sections": [
+      "Body",
+      "Head",
+      "Arm_L",
+      "Leg_L",
+      "Light_Head",
+      "Arm_R",
+      "Leg_R",
+      "Tail1",
+      "Tail2",
+      "Light_TailTip",
+      "TailTip"
+    ]
+  },
+  "mys_eclipse_sphinx": {
+    "index": 6,
+    "name": "Eclipse Oracle",
+    "rarity": "Mystery",
+    "archetype": "Tall",
+    "tris": 1938,
+    "sections": [
+      "Body",
+      "Tail1",
+      "Head",
+      "Light_Head",
+      "Leg_L",
+      "Arm_L",
+      "Leg_R",
+      "Arm_R"
+    ]
+  },
+  "mys_rift_stalker": {
+    "index": 7,
+    "name": "Rift Stalker",
+    "rarity": "Mystery",
+    "archetype": "Quadruped",
+    "tris": 758,
+    "sections": [
+      "Body",
+      "Light_Body",
+      "Head",
+      "Light_Head",
+      "Arm_L",
+      "Light_Arm_L",
+      "Leg_L",
+      "Arm_R",
+      "Light_Arm_R",
+      "Leg_R",
+      "Tail1",
+      "Light_Tail1"
+    ]
+  },
+  "mys_prism_mantis": {
+    "index": 8,
+    "name": "Prism Mantis",
+    "rarity": "Mystery",
+    "archetype": "Mecha",
+    "tris": 702,
+    "sections": [
+      "Body",
+      "Head",
+      "Light_Head",
+      "Arm_L",
+      "Light_Arm_L",
+      "Leg_L",
+      "Wing_L",
+      "Arm_R",
+      "Light_Arm_R",
+      "Leg_R",
+      "Wing_R",
+      "Tail1",
+      "Light_Body"
+    ]
+  },
+  "mys_void_lantern": {
+    "index": 9,
+    "name": "Void Lantern",
+    "rarity": "Mystery",
+    "archetype": "Tall",
+    "tris": 558,
+    "sections": [
+      "Body",
+      "Head",
+      "Light_Head",
+      "Arm_L",
+      "Light_Arm_L",
+      "Arm_R",
+      "Light_Arm_R",
+      "Light_Body"
+    ]
+  },
+  "mys_shatter_knight": {
+    "index": 10,
+    "name": "Shatter Knight",
+    "rarity": "Mystery",
+    "archetype": "Heavy",
+    "tris": 512,
+    "sections": [
+      "Body",
+      "Light_Body",
+      "Head",
+      "Light_Head",
+      "Arm_L",
+      "Leg_L",
+      "Arm_R",
+      "Leg_R",
+      "Light_Arm_R"
+    ]
+  },
+  "mys_mirror_hydra": {
+    "index": 11,
+    "name": "Mirror Hydra",
+    "rarity": "Mystery",
+    "archetype": "Reptile",
+    "tris": 720,
+    "sections": [
+      "Body",
+      "Head",
+      "Light_Head",
+      "Arm_L",
+      "Light_Arm_L",
+      "Arm_R",
+      "Light_Arm_R",
+      "Tail1",
+      "Light_Body"
+    ]
+  },
+  "mys_paradox_cube": {
+    "index": 12,
+    "name": "Paradox Monolith",
+    "rarity": "Mystery",
+    "archetype": "Alien",
+    "tris": 830,
+    "sections": [
+      "Body",
+      "Light_Body",
+      "Head",
+      "Light_Head",
+      "Arm_L",
+      "Light_Arm_L",
+      "Leg_L",
+      "Arm_R",
+      "Light_Arm_R",
+      "Leg_R"
+    ]
+  },
+  "mys_abyss_nautilus": {
+    "index": 13,
+    "name": "Abyss Nautilus",
+    "rarity": "Mystery",
+    "archetype": "Heavy",
+    "tris": 1506,
+    "sections": [
+      "Body",
+      "Head",
+      "Light_Head",
+      "Arm_L",
+      "Leg_L",
+      "Light_Leg_L",
+      "Arm_R",
+      "Leg_R",
+      "Light_Leg_R",
+      "Light_Body"
+    ]
+  },
+  "mys_tide_seraphim": {
+    "index": 14,
+    "name": "Tide Seraphim",
+    "rarity": "Mystery",
+    "archetype": "Reptile",
+    "tris": 498,
+    "sections": [
+      "Body",
+      "Head",
+      "Light_Head",
+      "Wing_L",
+      "Light_Wing_L",
+      "Wing_R",
+      "Light_Wing_R",
+      "Tail1",
+      "Light_Tail1",
+      "Light_Body"
+    ]
+  },
+  "mys_sunken_bell": {
+    "index": 15,
+    "name": "Sunken Chime",
+    "rarity": "Mystery",
+    "archetype": "Heavy",
+    "tris": 712,
+    "sections": [
+      "Body",
+      "Head",
+      "Light_Head",
+      "Arm_L",
+      "Leg_L",
+      "Arm_R",
+      "Leg_R"
+    ]
+  },
+  "mys_pearl_siren": {
+    "index": 16,
+    "name": "Pearl Sovereign",
+    "rarity": "Mystery",
+    "archetype": "Tall",
+    "tris": 614,
+    "sections": [
+      "Body",
+      "Light_Body",
+      "Head",
+      "Light_Head",
+      "Arm_L",
+      "Arm_R",
+      "Light_Arm_R"
+    ]
+  },
+  "mys_trench_angler": {
+    "index": 17,
+    "name": "Trench Phantom",
+    "rarity": "Mystery",
+    "archetype": "Heavy",
+    "tris": 650,
+    "sections": [
+      "Body",
+      "Head",
+      "Light_Head",
+      "Wing_L",
+      "Wing_R",
+      "Tail1",
+      "Light_Body"
+    ]
+  },
+  "mys_vortex_crab": {
+    "index": 18,
+    "name": "Vortex Hermit",
+    "rarity": "Mystery",
+    "archetype": "Heavy",
+    "tris": 1216,
+    "sections": [
+      "Body",
+      "Light_Body",
+      "Head",
+      "Light_Head",
+      "Arm_L",
+      "Light_Arm_L",
+      "Leg_L",
+      "Arm_R",
+      "Light_Arm_R",
+      "Leg_R"
+    ]
+  },
+  "mys_jade_kirin": {
+    "index": 19,
+    "name": "Jade Kirin",
+    "rarity": "Mystery",
+    "archetype": "Quadruped",
+    "tris": 868,
+    "sections": [
+      "Body",
+      "Head",
+      "Light_Head",
+      "Arm_L",
+      "Light_Arm_L",
+      "Leg_L",
+      "Arm_R",
+      "Light_Arm_R",
+      "Leg_R",
+      "Tail1",
+      "Light_Body"
+    ]
+  },
+  "mys_obsidian_shogun": {
+    "index": 20,
+    "name": "Obsidian Shogun",
+    "rarity": "Mystery",
+    "archetype": "Boss",
+    "tris": 738,
+    "sections": [
+      "Body",
+      "Head",
+      "Light_Head",
+      "Arm_L",
+      "Light_Arm_L",
+      "Leg_L",
+      "Arm_R",
+      "Light_Arm_R",
+      "Leg_R",
+      "Light_Body"
+    ]
+  },
+  "mys_gilded_scarab": {
+    "index": 21,
+    "name": "Gilded Scarab",
+    "rarity": "Mystery",
+    "archetype": "Mecha",
+    "tris": 802,
+    "sections": [
+      "Body",
+      "Head",
+      "Light_Head",
+      "Wing_L",
+      "Light_Wing_L",
+      "Leg_L",
+      "Wing_R",
+      "Light_Wing_R",
+      "Leg_R",
+      "Light_Body"
+    ]
+  },
+  "mys_rune_gargoyle": {
+    "index": 22,
+    "name": "Rune Gargoyle",
+    "rarity": "Mystery",
+    "archetype": "Heavy",
+    "tris": 796,
+    "sections": [
+      "Body",
+      "Light_Body",
+      "Head",
+      "Light_Head",
+      "Wing_L",
+      "Arm_L",
+      "Leg_L",
+      "Wing_R",
+      "Arm_R",
+      "Leg_R"
+    ]
+  },
+  "mys_origami_crane": {
+    "index": 23,
+    "name": "Origami Phoenix",
+    "rarity": "Mystery",
+    "archetype": "Bird",
+    "tris": 354,
+    "sections": [
+      "Body",
+      "Head",
+      "Light_Head",
+      "Wing_L",
+      "Light_Wing_L",
+      "Wing_R",
+      "Light_Wing_R",
+      "Tail1",
+      "Light_Body"
+    ]
+  },
+  "mys_amber_colossus": {
+    "index": 24,
+    "name": "Amber Colossus",
+    "rarity": "Mystery",
+    "archetype": "Heavy",
+    "tris": 666,
+    "sections": [
+      "Body",
+      "Light_Body",
+      "Head",
+      "Light_Head",
+      "Arm_L",
+      "Leg_L",
+      "Arm_R",
+      "Leg_R"
+    ]
+  },
+  "mys_tempest_djinn": {
+    "index": 25,
+    "name": "Tempest Djinn",
+    "rarity": "Mystery",
+    "archetype": "Tall",
+    "tris": 1170,
+    "sections": [
+      "Tail1",
+      "Light_Tail1",
+      "Body",
+      "Head",
+      "Light_Head",
+      "Arm_L",
+      "Light_Arm_L",
+      "Arm_R",
+      "Light_Arm_R"
+    ]
+  },
+  "mys_cinder_moth": {
+    "index": 26,
+    "name": "Cinder Moth",
+    "rarity": "Mystery",
+    "archetype": "Bird",
+    "tris": 678,
+    "sections": [
+      "Body",
+      "Head",
+      "Light_Head",
+      "Wing_L",
+      "Light_Wing_L",
+      "Leg_L",
+      "Wing_R",
+      "Light_Wing_R",
+      "Leg_R",
+      "Light_Body"
+    ]
+  },
+  "mys_frost_valkyrie": {
+    "index": 27,
+    "name": "Frost Valkyrie",
+    "rarity": "Mystery",
+    "archetype": "Tall",
+    "tris": 774,
+    "sections": [
+      "Body",
+      "Head",
+      "Light_Head",
+      "Light_Wing_L",
+      "Wing_L",
+      "Arm_L",
+      "Leg_L",
+      "Light_Wing_R",
+      "Wing_R",
+      "Arm_R",
+      "Leg_R",
+      "Light_Arm_R",
+      "Light_Body"
+    ]
+  },
+  "mys_sakura_dryad": {
+    "index": 28,
+    "name": "Sakura Dryad",
+    "rarity": "Mystery",
+    "archetype": "Tall",
+    "tris": 1066,
+    "sections": [
+      "Body",
+      "Head",
+      "Light_Head",
+      "Arm_L",
+      "Arm_R",
+      "Light_Body"
+    ]
+  },
+  "mys_thunder_raiju": {
+    "index": 29,
+    "name": "Thunder Raiju",
+    "rarity": "Mystery",
+    "archetype": "Quadruped",
+    "tris": 1008,
+    "sections": [
+      "Body",
+      "Light_Body",
+      "Head",
+      "Light_Head",
+      "Arm_L",
+      "Leg_L",
+      "Arm_R",
+      "Leg_R",
+      "Light_Tail1"
+    ]
+  },
+  "mys_dream_weaver": {
+    "index": 30,
+    "name": "Dream Weaver",
+    "rarity": "Mystery",
+    "archetype": "Boss",
+    "tris": 956,
+    "sections": [
+      "Body",
+      "Light_Body",
+      "Head",
+      "Light_Head",
+      "Arm_L",
+      "Light_Arm_L",
+      "Wing_L",
+      "Arm_R",
+      "Light_Arm_R",
+      "Wing_R"
+    ]
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "task_id": "SECRET10",
+  "blade_pair_id": 132,
+  "scene": "S04",
+  "title": "Act 2 Triple Combo — Vertical, Horizontal, Rising & Speed Streaks",
+  "timing_source": "src/client/Modules/SecretDuel.luau",
+  "start_s": 2.85,
+  "end_s": 5.65,
+  "beat_timestamps_s": [
+    3.55,
+    4.2,
+    4.85
+  ],
+  "center_safe_zone": "45% clear center preserved for Hero & Monster silhouette readability",
+  "reduced_flash_supported": true,
+  "palette": {
+    "arena": [
+      "#0D061A",
+      "#26104A",
+      "#9148EB",
+      "#DABCFF",
+      "#F5BC66"
+    ],
+    "attacks": [
+      "#050007",
+      "#820416",
+      "#FF1630",
+      "#FF3A4C",
+      "#FFF4F6",
+      "#FFFFFF"
+    ]
+  },
+  "origin_and_license": {
+    "author": "Antigravity (Role 06 - VFX Artist)",
+    "tools": "Blender 5.3.1 (BLENDER_EEVEE) + Python (NumPy, SciPy, Pillow) — 100% free local tools; optional AI concept refs in S02/S04 from built-in free image-generator",
+    "particlefx_mcp_note": "MCP particlefx unavailable in active MCP servers; generated via free local procedural/Blender pipeline per AGENTS.md",
+    "license": "100% Original Project Asset (Blade Hunt / FrostbladeWilds) — No third-party copyrighted content"
+  },
+  "preview_sheet": "assets/vfx/SECRET10/S04/S04_Preview_Sheet.png",
+  "assets": [
+    {
+      "file": "assets/vfx/SECRET10/S04/FB_S04_SpeedStreaks_Slash_4x4.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "size_bytes": 247561,
+      "role": "flipbook_4x4",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_ratio": 0.8884,
+      "center45_mean_alpha": 9.94,
+      "grid": "4x4",
+      "frames": 16,
+      "fps": 24,
+      "loop": false
+    },
+    {
+      "file": "assets/vfx/SECRET10/S04/S04_ConceptRef_AI_16x9.png",
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGB",
+      "size_bytes": 2628856,
+      "role": "concept_ref_ai"
+    },
+    {
+      "file": "assets/vfx/SECRET10/S04/S04_Keyframe_TripleCombo_16x9.png",
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGB",
+      "size_bytes": 2060956,
+      "role": "keyframe_16x9"
+    },
+    {
+      "file": "assets/vfx/SECRET10/S04/VFX_S04_ForceSpeedStreaks.png",
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGBA",
+      "size_bytes": 591000,
+      "role": "vfx_overlay_rgba",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_ratio": 0.5556,
+      "center45_mean_alpha": 0.13
+    },
+    {
+      "file": "assets/vfx/SECRET10/S04/VFX_S04_SlashArc_Horizontal_420.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "size_bytes": 181875,
+      "role": "vfx_overlay_rgba",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_ratio": 0.748
+    },
+    {
+      "file": "assets/vfx/SECRET10/S04/VFX_S04_SlashArc_Rising_485.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "size_bytes": 176274,
+      "role": "vfx_overlay_rgba",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_ratio": 0.737
+    },
+    {
+      "file": "assets/vfx/SECRET10/S04/VFX_S04_SlashArc_Vertical_355.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "size_bytes": 190992,
+      "role": "vfx_overlay_rgba",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_ratio": 0.7663
+    }
+  ]
+}

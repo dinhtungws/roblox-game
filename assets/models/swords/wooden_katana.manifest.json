@@ -1,0 +1,12 @@
+{
+  "id": "wooden_katana",
+  "mesh_count": 1,
+  "triangles": 420,
+  "extents_meters": {
+    "x": 0.3277,
+    "y": 0.0913,
+    "z": 1.3847
+  },
+  "expected_studs_length": 4.944,
+  "fbx": "assets/models/swords/wooden_katana.fbx"
+}

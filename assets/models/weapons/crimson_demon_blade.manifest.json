@@ -1,0 +1,12 @@
+{
+  "id": "crimson_demon_blade",
+  "mesh_count": 1,
+  "triangles": 1356,
+  "extents_meters": {
+    "x": 0.9244,
+    "y": 0.1014,
+    "z": 1.6134
+  },
+  "expected_studs_length": 5.76,
+  "fbx": "assets/models/weapons/crimson_demon_blade.fbx"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "wind_katana",
+  "mesh_count": 4,
+  "triangles": 82,
+  "extents_meters": {
+    "x": 0.18,
+    "y": 0.061,
+    "z": 1.444
+  },
+  "expected_studs_length": 5.16,
+  "fbx": "assets/models/swords/wind_katana.fbx"
+}

@@ -1,0 +1,15 @@
+ if 13<=i<=18:
+    y,x=np.indices(mask.shape)
+    if i==16:
+        mask |= ((x-101)/32)**2+((y-29)/26)**2<1
+    if i==15:mask[161:]=False
+    seeds={13:[(130,142),(46,137)],14:[(42,121),(132,124)],15:[],16:[(47,136),(151,137),(99,157)],17:[(108,159)],18:[(190,151)]}
+    for xx,yy in seeds[i]:
+        available=(rgb.min(2)>164)&(np.ptp(rgb,2)<35)
+        start=np.zeros_like(mask);start[yy,xx]=True
+        region=nd.binary_propagation(start,mask=available)
+        if region.sum()<4800:mask &= ~region
+    mask=nd.binary_closing(np.pad(mask,2),iterations=1)[2:-2,2:-2]
+    lab,_=nd.label(mask)
+    mask &= np.bincount(lab.ravel())[lab]>42
+

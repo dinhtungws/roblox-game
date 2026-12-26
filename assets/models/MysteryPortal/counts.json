@@ -1,0 +1,49 @@
+{
+  "Prop_Mystery_SkyPortal_01": {
+    "name": "Prop_Mystery_SkyPortal_01",
+    "tris": 1906,
+    "parts": {
+      "SkyPortal_Chassis": 1416,
+      "SkyPortal_GyroRingA": 288,
+      "SkyPortal_GyroRingB": 200,
+      "SkyPortal_VortexCore": 2
+    },
+    "size_studs": [
+      22.66,
+      22.66,
+      7.14
+    ],
+    "fbx": "assets/models/MysteryPortal/FBX/Prop_Mystery_SkyPortal_01.fbx",
+    "glb": "assets/models/MysteryPortal/GLB/Prop_Mystery_SkyPortal_01.glb"
+  },
+  "Prop_Mystery_SummonGate_01": {
+    "name": "Prop_Mystery_SummonGate_01",
+    "tris": 1362,
+    "parts": {
+      "SummonGate_Architecture": 1360,
+      "SummonGate_VortexCore": 2
+    },
+    "size_studs": [
+      20.35,
+      5.2,
+      23.13
+    ],
+    "fbx": "assets/models/MysteryPortal/FBX/Prop_Mystery_SummonGate_01.fbx",
+    "glb": "assets/models/MysteryPortal/GLB/Prop_Mystery_SummonGate_01.glb"
+  },
+  "Prop_Mystery_AltarRing_01": {
+    "name": "Prop_Mystery_AltarRing_01",
+    "tris": 1282,
+    "parts": {
+      "AltarRing_Frame": 1280,
+      "AltarRing_MagicCircle": 2
+    },
+    "size_studs": [
+      19.86,
+      19.86,
+      2.92
+    ],
+    "fbx": "assets/models/MysteryPortal/FBX/Prop_Mystery_AltarRing_01.fbx",
+    "glb": "assets/models/MysteryPortal/GLB/Prop_Mystery_AltarRing_01.glb"
+  }
+}

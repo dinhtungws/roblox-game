@@ -1,0 +1,19 @@
+{
+  "id": "frost_mammoth",
+  "mesh_count": 9,
+  "parts": [
+    "Body",
+    "Head",
+    "Leg_FL",
+    "Leg_FR",
+    "Leg_BL",
+    "Leg_BR",
+    "Tail",
+    "Tusk_L",
+    "Tusk_R"
+  ],
+  "triangles": 108,
+  "height_meters": 2.86,
+  "expected_studs_height": 10.21,
+  "fbx": "assets/models/animals/frost_mammoth.fbx"
+}

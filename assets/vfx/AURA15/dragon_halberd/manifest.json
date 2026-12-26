@@ -1,0 +1,61 @@
+{
+  "task_id": "AURA15",
+  "version": "v3_pure_smoke_and_rising_dust",
+  "blade_pair_id": 131,
+  "weapon_id": "dragon_halberd",
+  "tier": 11,
+  "effect": "Dragon",
+  "config_source": "src/replicated/Config/WeaponAuras.luau",
+  "speed_cps": 0.67,
+  "radius": 0.56,
+  "orbit": null,
+  "style_note": "Rich crimson-amber dragon smoke & rising fire dust",
+  "palette": {
+    "shadow": "#4B0612",
+    "lower": "#FF1405",
+    "middle": "#FF3C0D",
+    "upper": "#FF8A04",
+    "hot": "#FFE986"
+  },
+  "recommended_fps": 18,
+  "previews": {
+    "idle_run": "assets/vfx/AURA15/dragon_halberd/dragon_halberd_Preview_IdleRun.png",
+    "contact_sheet": "assets/vfx/AURA15/dragon_halberd/dragon_halberd_Preview_Sheet.png"
+  },
+  "layers": [
+    {
+      "layer": "smoke_aura",
+      "z_order": 0,
+      "file": "assets/vfx/AURA15/dragon_halberd/VFX_dragon_halberd_SmokeAura.png",
+      "blend": "Alpha/Additive",
+      "size": "1024x1024",
+      "mode": "RGBA",
+      "role": "Ambient billowing elemental smoke radiating around character body"
+    },
+    {
+      "layer": "rising_dust_sparks",
+      "z_order": 1,
+      "file": "assets/vfx/AURA15/dragon_halberd/VFX_dragon_halberd_RisingDustSparks.png",
+      "blend": "Additive",
+      "size": "1024x1024",
+      "mode": "RGBA",
+      "role": "Delicate rising dust-like light motes & slender ascending light streaks"
+    },
+    {
+      "layer": "flipbook_loop",
+      "z_order": 2,
+      "file": "assets/vfx/AURA15/dragon_halberd/FB_dragon_halberd_SmokeAuraLoop_4x4.png",
+      "grid": "4x4",
+      "frames": 16,
+      "fps": 18,
+      "loop": true,
+      "size": "1024x1024",
+      "mode": "RGBA"
+    }
+  ],
+  "origin_and_license": {
+    "author": "Antigravity (Role 06 - VFX Artist)",
+    "tools": "Blender 5.3.1 (R15 avatar previews) + Python Fluid Domain-Warped Smoke & Light-Dust Engine (NumPy, SciPy, Pillow) — 100% free local tools",
+    "license": "100% Original Project Asset (Blade Hunt / FrostbladeWilds)"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "gale_wind_katana",
+  "mesh_count": 1,
+  "triangles": 544,
+  "extents_meters": {
+    "x": 0.549,
+    "y": 0.0913,
+    "z": 1.4727
+  },
+  "expected_studs_length": 5.258,
+  "fbx": "assets/models/swords/gale_wind_katana.fbx"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "frostbite_greatsword",
+  "mesh_count": 1,
+  "triangles": 680,
+  "extents_meters": {
+    "x": 0.5378,
+    "y": 0.0913,
+    "z": 1.5726
+  },
+  "expected_studs_length": 5.614,
+  "fbx": "assets/models/swords/frostbite_greatsword.fbx"
+}

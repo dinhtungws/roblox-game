@@ -1,0 +1,12 @@
+{
+  "id": "astral_chakram",
+  "mesh_count": 1,
+  "triangles": 1056,
+  "extents_meters": {
+    "x": 1.1469,
+    "y": 0.1014,
+    "z": 1.0971
+  },
+  "expected_studs_length": 3.917,
+  "fbx": "assets/models/weapons/astral_chakram.fbx"
+}

@@ -1,0 +1,58 @@
+{
+  "variant": "01B",
+  "name": "Solar Crown",
+  "id": "wooden_katana",
+  "source": "assets/concepts_clean/01_dawn_katana.png",
+  "triangles": 10248,
+  "units": "meters",
+  "studs_per_meter": 3.57,
+  "blade_axis_blender": "+Z",
+  "grip_origin": [
+    0,
+    0,
+    0
+  ],
+  "tip_studs": [
+    0.3914,
+    4.6176,
+    0
+  ],
+  "parts": [
+    {
+      "name": "Edge",
+      "triangles": 1008,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Hilt",
+      "triangles": 7512,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Sunstone",
+      "triangles": 1296,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "DawnFilament",
+      "triangles": 432,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

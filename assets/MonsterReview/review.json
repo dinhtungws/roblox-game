@@ -1,0 +1,357 @@
+{
+  "models": [
+    {
+      "name": "Bloom Golem",
+      "triangles": 222640,
+      "bounds": [
+        3.067997694015503,
+        2.3512206077575684,
+        3.0
+      ],
+      "hash": "89cff19e505cf8198c1d89e19425c33e89b3e34e2e298afb096036cefc8582b4"
+    },
+    {
+      "name": "Sprite Druid",
+      "triangles": 130304,
+      "bounds": [
+        2.303579330444336,
+        1.3954477310180664,
+        3.0
+      ],
+      "hash": "0dd21e0e40e6df11b8eab4a6d36ab15860d9d5bd14fc42f45a7cfb2af8c07e4b"
+    },
+    {
+      "name": "Fungal Spore",
+      "triangles": 259588,
+      "bounds": [
+        3.0746357440948486,
+        2.4418325424194336,
+        3.0
+      ],
+      "hash": "18ef9f6639d719136262a6fc41be8501e850df123ccd82dc6c152f260e26c78e"
+    },
+    {
+      "name": "Leaf Wyrm",
+      "triangles": 143220,
+      "bounds": [
+        3.6499996185302734,
+        1.509379267692566,
+        2.792264699935913
+      ],
+      "hash": "d2683ce5e480d7c9596183b08893f973b5a3a58b1511a076bc2bbea2f5fea797"
+    },
+    {
+      "name": "Treant Guardian",
+      "triangles": 243200,
+      "bounds": [
+        2.758584976196289,
+        1.952844500541687,
+        3.0
+      ],
+      "hash": "6b0decf6a35d345e15417668eea54c0379f89901ea4257f68e998dce89cc2eef"
+    },
+    {
+      "name": "Sand Sphinx",
+      "triangles": 178338,
+      "bounds": [
+        3.225663661956787,
+        2.166891574859619,
+        3.0
+      ],
+      "hash": "69cf3f4be79390f247b7a842139ba90558be8db04c62c05a8a4ee188c585d09e"
+    },
+    {
+      "name": "Cactus Brute",
+      "triangles": 200140,
+      "bounds": [
+        3.419137716293335,
+        2.2532835006713867,
+        3.0
+      ],
+      "hash": "5a36311785243067e5cd28a12e02a68df978bcc0beeb8c48b3486f8e9354aa2f"
+    },
+    {
+      "name": "Sand Scorpion",
+      "triangles": 190108,
+      "bounds": [
+        3.4721198081970215,
+        2.638791561126709,
+        3.0
+      ],
+      "hash": "7c8bcdd34703135f9b0b8d66ccf4c0c2235002857933b1806386a51101ee0228"
+    },
+    {
+      "name": "Dune Wraith",
+      "triangles": 186696,
+      "bounds": [
+        2.6335771083831787,
+        1.9674158096313477,
+        2.999999761581421
+      ],
+      "hash": "349f384b375fefc49f0cd8f8974c62db5be8328d6fbf54e97c712f538c7f2459"
+    },
+    {
+      "name": "Pyramid Sentinel",
+      "triangles": 148408,
+      "bounds": [
+        3.6500003337860107,
+        2.0671768188476562,
+        2.7737276554107666
+      ],
+      "hash": "56886d82081f71e47193976d7a675ef6ddd79aec17818470f91fb089f27125cf"
+    },
+    {
+      "name": "Bone-Dust Titan",
+      "triangles": 201132,
+      "bounds": [
+        2.8447396755218506,
+        1.9039124250411987,
+        3.0
+      ],
+      "hash": "d5548bf62a564050ae9ebe07c22dafa49a0234adf6a02a49c9b4ae8f1cf6e660"
+    },
+    {
+      "name": "Frost King",
+      "triangles": 219516,
+      "bounds": [
+        2.70013689994812,
+        2.0759048461914062,
+        2.999999761581421
+      ],
+      "hash": "474cff90da31fac4fb215df72820f08a8c0cece88a5b7bbc3eadbd15a8bdedf7"
+    },
+    {
+      "name": "Wendigo Frost",
+      "triangles": 188734,
+      "bounds": [
+        2.4577858448028564,
+        1.866601824760437,
+        2.999999761581421
+      ],
+      "hash": "8f9787e4f30bc482d76764f0b7986e6ab24738e5f3237ac91aa5d0947afe34a5"
+    },
+    {
+      "name": "Ice Crystal",
+      "triangles": 161368,
+      "bounds": [
+        3.0831656455993652,
+        2.120182514190674,
+        3.0
+      ],
+      "hash": "31ce47632b6f5f6f9007ad8a9c5b0eaa9593adb2995a681ae6bbb0df8029bc6b"
+    },
+    {
+      "name": "Snow Yeti",
+      "triangles": 257864,
+      "bounds": [
+        3.0781493186950684,
+        2.151671886444092,
+        3.0
+      ],
+      "hash": "a96632b6cae177327f5180d87225993db500c678db10047022ad13e217a504bc"
+    },
+    {
+      "name": "Avalanche Golem",
+      "triangles": 250752,
+      "bounds": [
+        3.339586019515991,
+        2.3662447929382324,
+        2.999999761581421
+      ],
+      "hash": "99796ded50e08122998e1303954dea2c12dd895632e09453b93929fee6e7cbdb"
+    },
+    {
+      "name": "Glacier Wyrm",
+      "triangles": 108468,
+      "bounds": [
+        3.6499998569488525,
+        1.2638115882873535,
+        2.4125165939331055
+      ],
+      "hash": "c2b47bf18ffd9725310d633c5ad4c80be0479d56855d64afc4c0bcf5c9d9b709"
+    },
+    {
+      "name": "Forge Mech",
+      "triangles": 273636,
+      "bounds": [
+        3.55558705329895,
+        2.563021183013916,
+        3.0
+      ],
+      "hash": "2dd6642067d596439a2a238480fe638223a21eace6337759678aa3dd00fa7ef8"
+    },
+    {
+      "name": "Cyber Sentry",
+      "triangles": 227546,
+      "bounds": [
+        2.6258535385131836,
+        1.9253044128417969,
+        2.999999761581421
+      ],
+      "hash": "567247e109c8d895695b82dff36db8919002898e76e51219016b0bb11b81b7c3"
+    },
+    {
+      "name": "Clockwork Titan",
+      "triangles": 249402,
+      "bounds": [
+        3.222567558288574,
+        2.1348676681518555,
+        3.0
+      ],
+      "hash": "df80ab68ecdbea1f9220d1dbdb156d283c045c977b0098b347ea5ee2116df2a8"
+    },
+    {
+      "name": "Tread Tanker",
+      "triangles": 240752,
+      "bounds": [
+        3.6499998569488525,
+        3.1147146224975586,
+        2.8039822578430176
+      ],
+      "hash": "26e78ece8d5e7cd25f626e837653e8b51bc1445b23c5aa08219a3aa0a0921811"
+    },
+    {
+      "name": "Drone Overlord",
+      "triangles": 128672,
+      "bounds": [
+        3.6500000953674316,
+        1.8440252542495728,
+        2.438490152359009
+      ],
+      "hash": "4f981cddf36dc4b2f3a30f7432e0fc091552ecae090be1d6257f4aa661c7d635"
+    },
+    {
+      "name": "Scrap Juggernaut",
+      "triangles": 263836,
+      "bounds": [
+        3.389251232147217,
+        2.3452506065368652,
+        2.999999761581421
+      ],
+      "hash": "32af7632ae11fbc2f82ec8db6fad6d7d8a1ae686577d7dac5c9f42924173b77e"
+    },
+    {
+      "name": "Void Horror",
+      "triangles": 165380,
+      "bounds": [
+        3.469513177871704,
+        1.920886516571045,
+        3.0
+      ],
+      "hash": "e0dc3e7e753e7e7e05dddbd6b52b6bc5bd12dfbfa4e227861412dfb4d509d428"
+    },
+    {
+      "name": "Xeno Behemoth",
+      "triangles": 210176,
+      "bounds": [
+        2.9543142318725586,
+        1.7599189281463623,
+        3.0
+      ],
+      "hash": "740251f5bf061aa4254ac9b46c4be7032806976ec6a60f04d2405235a761461d"
+    },
+    {
+      "name": "Nebula Archon",
+      "triangles": 124528,
+      "bounds": [
+        3.6500000953674316,
+        1.2761516571044922,
+        2.6740520000457764
+      ],
+      "hash": "e348011232c564659ca941f149cbf805f6c35360a0b5131c23b57a4f285e145d"
+    },
+    {
+      "name": "Meteorite Golem",
+      "triangles": 227844,
+      "bounds": [
+        3.511781692504883,
+        2.5141053199768066,
+        3.0
+      ],
+      "hash": "1b20634faca66eb11f06c0f1f90b4daa47793ffef04bfd90cc98c44d93232022"
+    },
+    {
+      "name": "Bio-Parasite",
+      "triangles": 180680,
+      "bounds": [
+        2.475234031677246,
+        2.0026803016662598,
+        3.0
+      ],
+      "hash": "66f4dc6f52cd5954986fff694a1e12a375d051f50a25b40976c547811a4a1623"
+    },
+    {
+      "name": "Abyssal Lord",
+      "triangles": 171630,
+      "bounds": [
+        2.9143624305725098,
+        1.7629244327545166,
+        3.0
+      ],
+      "hash": "d29be395b15c09a3623aac0a04522a3aa0b886c329cd951623704f8df2af4964"
+    },
+    {
+      "name": "Blizzard Oni",
+      "triangles": 250304,
+      "bounds": [
+        2.730001449584961,
+        2.0399558544158936,
+        3.000000238418579
+      ],
+      "hash": "6c58fbfd3434e9393f7c92bb2faf16c10ff6d620d546713002a4403b80df1f76"
+    },
+    {
+      "name": "Aurora Oracle",
+      "triangles": 150602,
+      "bounds": [
+        2.713810443878174,
+        1.3441100120544434,
+        3.0829999446868896
+      ],
+      "hash": "ca44e28a1bffdb044ac8c70b3b16d3094562c9219c7008525dbba2520e36fc9d"
+    }
+  ],
+  "pairs": 465,
+  "most_similar": [
+    [
+      0.8339749759384023,
+      "Forge Mech",
+      "Scrap Juggernaut"
+    ],
+    [
+      0.8271741128883986,
+      "Snow Yeti",
+      "Avalanche Golem"
+    ],
+    [
+      0.8127670707246882,
+      "Bloom Golem",
+      "Snow Yeti"
+    ],
+    [
+      0.8102659822678488,
+      "Bloom Golem",
+      "Avalanche Golem"
+    ],
+    [
+      0.8097526784820266,
+      "Avalanche Golem",
+      "Meteorite Golem"
+    ],
+    [
+      0.806541683286797,
+      "Forge Mech",
+      "Meteorite Golem"
+    ],
+    [
+      0.8050959922144564,
+      "Snow Yeti",
+      "Scrap Juggernaut"
+    ],
+    [
+      0.795965934558494,
+      "Snow Yeti",
+      "Clockwork Titan"
+    ]
+  ]
+}

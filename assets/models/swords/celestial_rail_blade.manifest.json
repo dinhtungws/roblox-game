@@ -1,0 +1,12 @@
+{
+  "id": "celestial_rail_blade",
+  "mesh_count": 1,
+  "triangles": 784,
+  "extents_meters": {
+    "x": 0.5535,
+    "y": 0.0913,
+    "z": 1.6485
+  },
+  "expected_studs_length": 5.885,
+  "fbx": "assets/models/swords/celestial_rail_blade.fbx"
+}

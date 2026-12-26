@@ -1,0 +1,78 @@
+Extensions: writing cache failed ([WinError 183] Cannot create a file when that file already exists: 'C:\\Users\\ADMIN\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\extensions\\.cache').
+13:48:39 | INFO: Data are loaded, start creating Blender stuff
+13:48:39 | INFO: Blender create Mesh node meshes[0]
+13:48:39 | INFO: glTF import finished in 0.04s
+GRIP 1 1595 [-0.42 -0.82 -0.37] [0.82 4.62 0.38]
+Extensions: writing cache failed ([WinError 183] Cannot create a file when that file already exists: 'C:\\Users\\ADMIN\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\extensions\\.cache').
+13:48:40 | INFO: Data are loaded, start creating Blender stuff
+13:48:40 | INFO: Blender create Mesh node 02_moonfang_dagger
+13:48:40 | INFO: glTF import finished in 0.01s
+GRIP 2 1594 [-0.62 -0.77 -0.14] [0.62 3.42 0.14]
+Extensions: writing cache failed ([WinError 183] Cannot create a file when that file already exists: 'C:\\Users\\ADMIN\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\extensions\\.cache').
+13:48:40 | INFO: Data are loaded, start creating Blender stuff
+13:48:40 | INFO: Blender create Mesh node 03_gale_rapier
+13:48:40 | INFO: glTF import finished in 0.01s
+GRIP 3 1594 [-0.8  -0.96 -0.14] [0.8  4.86 0.14]
+Extensions: writing cache failed ([WinError 183] Cannot create a file when that file already exists: 'C:\\Users\\ADMIN\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\extensions\\.cache').
+13:48:40 | INFO: Data are loaded, start creating Blender stuff
+13:48:40 | INFO: Blender create Mesh node 04_dusk_claymore
+13:48:40 | INFO: glTF import finished in 0.01s
+GRIP 4 1594 [-1.07 -1.22 -0.2 ] [1.06 5.25 0.2 ]
+Extensions: writing cache failed ([WinError 183] Cannot create a file when that file already exists: 'C:\\Users\\ADMIN\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\extensions\\.cache').
+13:48:41 | INFO: Data are loaded, start creating Blender stuff
+13:48:41 | INFO: Blender create Mesh node meshes[0]
+13:48:41 | INFO: glTF import finished in 0.02s
+GRIP 5 1595 [-1.21 -1.05 -0.27] [1.26 3.88 0.28]
+Extensions: writing cache failed ([WinError 183] Cannot create a file when that file already exists: 'C:\\Users\\ADMIN\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\extensions\\.cache').
+13:48:41 | INFO: Data are loaded, start creating Blender stuff
+13:48:41 | INFO: Blender create Mesh node 06_tidal_cutlass
+13:48:41 | INFO: glTF import finished in 0.01s
+GRIP 6 1594 [-0.77 -0.81 -0.18] [1.25 4.22 0.18]
+Extensions: writing cache failed ([WinError 183] Cannot create a file when that file already exists: 'C:\\Users\\ADMIN\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\extensions\\.cache').
+13:48:42 | INFO: Data are loaded, start creating Blender stuff
+13:48:42 | INFO: Blender create Mesh node 07_frostfang
+13:48:42 | INFO: glTF import finished in 0.01s
+GRIP 7 1594 [-0.75 -1.23 -0.21] [0.77 5.36 0.21]
+Extensions: writing cache failed ([WinError 183] Cannot create a file when that file already exists: 'C:\\Users\\ADMIN\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\extensions\\.cache').
+13:48:42 | INFO: Data are loaded, start creating Blender stuff
+13:48:42 | INFO: Blender create Mesh node Fang.001
+13:48:42 | INFO: glTF import finished in 0.02s
+GRIP 8 1127 [-0.59 -1.1  -0.37] [0.66 4.36 0.37]
+Extensions: writing cache failed ([WinError 183] Cannot create a file when that file already exists: 'C:\\Users\\ADMIN\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\extensions\\.cache').
+13:48:42 | INFO: Data are loaded, start creating Blender stuff
+13:48:42 | INFO: Blender create Mesh node 09_storm_maul
+13:48:42 | INFO: glTF import finished in 0.02s
+GRIP 9 1594 [-1.41 -1.38 -0.71] [1.4  3.38 0.71]
+Extensions: writing cache failed ([WinError 183] Cannot create a file when that file already exists: 'C:\\Users\\ADMIN\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\extensions\\.cache').
+13:48:43 | INFO: Data are loaded, start creating Blender stuff
+13:48:43 | INFO: Blender create Mesh node 10_rift_reaver
+13:48:43 | INFO: glTF import finished in 0.02s
+GRIP 10 1594 [-0.71 -1.1  -0.19] [0.72 4.92 0.19]
+Extensions: writing cache failed ([WinError 183] Cannot create a file when that file already exists: 'C:\\Users\\ADMIN\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\extensions\\.cache').
+13:48:43 | INFO: Data are loaded, start creating Blender stuff
+13:48:43 | INFO: Blender create Mesh node 11_dragon_cleaver
+13:48:43 | INFO: glTF import finished in 0.02s
+GRIP 11 1594 [-0.62 -1.07 -0.25] [1.71 4.63 0.25]
+Extensions: writing cache failed ([WinError 183] Cannot create a file when that file already exists: 'C:\\Users\\ADMIN\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\extensions\\.cache').
+13:48:44 | INFO: Data are loaded, start creating Blender stuff
+13:48:44 | INFO: Blender create Mesh node 12_phoenix_flamberge
+13:48:44 | INFO: glTF import finished in 0.02s
+GRIP 12 1594 [-1.62 -1.28 -0.15] [0.81 4.92 0.15]
+Extensions: writing cache failed ([WinError 183] Cannot create a file when that file already exists: 'C:\\Users\\ADMIN\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\extensions\\.cache').
+13:48:45 | INFO: Data are loaded, start creating Blender stuff
+13:48:45 | INFO: Blender create Mesh node meshes[0]
+13:48:45 | INFO: glTF import finished in 0.04s
+GRIP 13 1595 [-2.07 -1.45 -0.13] [2.08 2.72 0.14]
+Extensions: writing cache failed ([WinError 183] Cannot create a file when that file already exists: 'C:\\Users\\ADMIN\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\extensions\\.cache').
+13:48:46 | INFO: Data are loaded, start creating Blender stuff
+13:48:46 | INFO: Blender create Mesh node 14_emerald_seraph
+13:48:46 | INFO: glTF import finished in 0.01s
+GRIP 14 1594 [-2.08 -1.07 -0.21] [2.08 5.54 0.21]
+Extensions: writing cache failed ([WinError 183] Cannot create a file when that file already exists: 'C:\\Users\\ADMIN\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\extensions\\.cache').
+13:48:46 | INFO: Data are loaded, start creating Blender stuff
+13:48:46 | INFO: Blender create Mesh node meshes[0]
+13:48:46 | INFO: glTF import finished in 0.02s
+GRIP 15 1594 [-0.91 -1.09 -0.3 ] [0.88 5.78 0.3 ]
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

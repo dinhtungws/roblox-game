@@ -1,0 +1,12 @@
+{
+  "id": "void_rift_katana",
+  "mesh_count": 1,
+  "triangles": 856,
+  "extents_meters": {
+    "x": 0.6835,
+    "y": 0.1064,
+    "z": 1.6134
+  },
+  "expected_studs_length": 5.76,
+  "fbx": "assets/models/eclipse/weapons/void_rift_katana.fbx"
+}

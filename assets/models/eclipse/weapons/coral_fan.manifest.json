@@ -1,0 +1,12 @@
+{
+  "id": "coral_fan",
+  "mesh_count": 1,
+  "triangles": 988,
+  "extents_meters": {
+    "x": 0.6319,
+    "y": 0.1064,
+    "z": 1.4174
+  },
+  "expected_studs_length": 5.06,
+  "fbx": "assets/models/eclipse/weapons/coral_fan.fbx"
+}

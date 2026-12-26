@@ -1,0 +1,368 @@
+{
+  "wild_rabbit": {
+    "name": "Bloom Golem",
+    "source": 5486,
+    "before": 1588,
+    "runtime": 2552
+  },
+  "red_fox": {
+    "name": "Sprite Druid",
+    "source": 5452,
+    "before": 2126,
+    "runtime": 2704
+  },
+  "meadow_boar": {
+    "name": "Fungal Spore",
+    "source": 4160,
+    "before": 1184,
+    "runtime": 2314
+  },
+  "forest_stag": {
+    "name": "Leaf Wyrm",
+    "source": 3738,
+    "before": 1394,
+    "runtime": 1912
+  },
+  "emerald_drake": {
+    "name": "Treant Guardian",
+    "source": 3468,
+    "before": 1762,
+    "runtime": 1724
+  },
+  "sand_viper": {
+    "name": "Sand Sphinx",
+    "source": 4498,
+    "before": 1406,
+    "runtime": 2222
+  },
+  "dune_coyote": {
+    "name": "Cactus Brute",
+    "source": 5190,
+    "before": 1486,
+    "runtime": 2504
+  },
+  "canyon_ram": {
+    "name": "Sand Scorpion",
+    "source": 3570,
+    "before": 1016,
+    "runtime": 1738
+  },
+  "obsidian_scorpion": {
+    "name": "Dune Wraith",
+    "source": 4256,
+    "before": 1256,
+    "runtime": 2016
+  },
+  "sunfire_condor": {
+    "name": "Pyramid Sentinel",
+    "source": 2385,
+    "before": 688,
+    "runtime": 1313
+  },
+  "pharaoh_sphinx": {
+    "name": "Bone-Dust Titan",
+    "source": 4250,
+    "before": 1456,
+    "runtime": 2086
+  },
+  "frost_penguin": {
+    "name": "Frost King",
+    "source": 5370,
+    "before": 1926,
+    "runtime": 2592
+  },
+  "arctic_wolf": {
+    "name": "Wendigo Frost",
+    "source": 4488,
+    "before": 1598,
+    "runtime": 2192
+  },
+  "ice_grizzly": {
+    "name": "Ice Crystal",
+    "source": 3134,
+    "before": 596,
+    "runtime": 1576
+  },
+  "frost_mammoth": {
+    "name": "Snow Yeti",
+    "source": 4318,
+    "before": 1110,
+    "runtime": 2042
+  },
+  "celestial_kitsune": {
+    "name": "Avalanche Golem",
+    "source": 4164,
+    "before": 1156,
+    "runtime": 1980
+  },
+  "crystal_wyrm": {
+    "name": "Glacier Wyrm",
+    "source": 4302,
+    "before": 1678,
+    "runtime": 2206
+  },
+  "robo_pup": {
+    "name": "Forge Mech",
+    "source": 4034,
+    "before": 1220,
+    "runtime": 1916
+  },
+  "drill_mole": {
+    "name": "Cyber Sentry",
+    "source": 4428,
+    "before": 1656,
+    "runtime": 2162
+  },
+  "neon_mantis": {
+    "name": "Clockwork Titan",
+    "source": 4880,
+    "before": 1424,
+    "runtime": 2356
+  },
+  "mecha_gorilla": {
+    "name": "Tread Tanker",
+    "source": 3610,
+    "before": 1084,
+    "runtime": 1874
+  },
+  "mecha_rex": {
+    "name": "Drone Overlord",
+    "source": 3258,
+    "before": 972,
+    "runtime": 1634
+  },
+  "overclock_dragon": {
+    "name": "Scrap Juggernaut",
+    "source": 4734,
+    "before": 1684,
+    "runtime": 2300
+  },
+  "star_hopper": {
+    "name": "Void Horror",
+    "source": 4304,
+    "before": 1280,
+    "runtime": 2104
+  },
+  "void_panther": {
+    "name": "Xeno Behemoth",
+    "source": 2434,
+    "before": 1452,
+    "runtime": 1204
+  },
+  "cosmos_stag": {
+    "name": "Nebula Archon",
+    "source": 5124,
+    "before": 1896,
+    "runtime": 2520
+  },
+  "crystal_golem": {
+    "name": "Meteorite Golem",
+    "source": 4036,
+    "before": 1272,
+    "runtime": 1984
+  },
+  "cosmic_drake": {
+    "name": "Bio-Parasite",
+    "source": 4162,
+    "before": 1250,
+    "runtime": 2310
+  },
+  "nebula_leviathan": {
+    "name": "Abyssal Lord",
+    "source": 5114,
+    "before": 1844,
+    "runtime": 2500
+  },
+  "blizzard_yeti": {
+    "name": "Blizzard Oni",
+    "source": 4500,
+    "before": 1555,
+    "runtime": 2150
+  },
+  "aurora_stag": {
+    "name": "Aurora Oracle",
+    "source": 4832,
+    "before": 1896,
+    "runtime": 2384
+  },
+  "coral_crawler": {
+    "name": "Coral Crawler",
+    "source": 2224,
+    "before": 454,
+    "runtime": 1072
+  },
+  "drowned_husk": {
+    "name": "Drowned Husk",
+    "source": 2256,
+    "before": 442,
+    "runtime": 1070
+  },
+  "abyss_watcher": {
+    "name": "Abyss Watcher",
+    "source": 1286,
+    "before": 338,
+    "runtime": 766
+  },
+  "tidebreaker": {
+    "name": "Tidebreaker",
+    "source": 2626,
+    "before": 534,
+    "runtime": 1206
+  },
+  "leviathan_warden": {
+    "name": "Leviathan Warden",
+    "source": 3028,
+    "before": 734,
+    "runtime": 1394
+  },
+  "abyssal_devourer": {
+    "name": "Abyssal Devourer",
+    "source": 2588,
+    "before": 646,
+    "runtime": 1446
+  },
+  "magma_spawn": {
+    "name": "Magma Spawn",
+    "source": 2350,
+    "before": 674,
+    "runtime": 1134
+  },
+  "furnace_maw": {
+    "name": "Furnace Maw",
+    "source": 2552,
+    "before": 530,
+    "runtime": 1152
+  },
+  "chain_reaper": {
+    "name": "Chain Reaper",
+    "source": 2592,
+    "before": 626,
+    "runtime": 1192
+  },
+  "molten_juggernaut": {
+    "name": "Molten Juggernaut",
+    "source": 2776,
+    "before": 590,
+    "runtime": 1240
+  },
+  "bell_tyrant": {
+    "name": "Bell Tyrant",
+    "source": 2986,
+    "before": 652,
+    "runtime": 1360
+  },
+  "ragnarok_inferno": {
+    "name": "Ragnarok Inferno",
+    "source": 3950,
+    "before": 866,
+    "runtime": 1802
+  },
+  "spore_imp": {
+    "name": "Spore Imp",
+    "source": 2152,
+    "before": 640,
+    "runtime": 1118
+  },
+  "root_stalker": {
+    "name": "Root Stalker",
+    "source": 2612,
+    "before": 800,
+    "runtime": 1210
+  },
+  "bloom_maw": {
+    "name": "Bloom Maw",
+    "source": 2128,
+    "before": 662,
+    "runtime": 1188
+  },
+  "fungal_abomination": {
+    "name": "Fungal Abomination",
+    "source": 4084,
+    "before": 786,
+    "runtime": 1990
+  },
+  "moonlit_reaper": {
+    "name": "Moonlit Reaper",
+    "source": 2876,
+    "before": 614,
+    "runtime": 1426
+  },
+  "the_hollow_sovereign": {
+    "name": "The Hollow Sovereign",
+    "source": 3586,
+    "before": 944,
+    "runtime": 1624
+  },
+  "paper_fiend": {
+    "name": "Paper Fiend",
+    "source": 2020,
+    "before": 620,
+    "runtime": 948
+  },
+  "masked_ronin": {
+    "name": "Masked Ronin",
+    "source": 2608,
+    "before": 618,
+    "runtime": 1218
+  },
+  "wind_puppeteer": {
+    "name": "Wind Puppeteer",
+    "source": 2328,
+    "before": 500,
+    "runtime": 1090
+  },
+  "crimson_oni": {
+    "name": "Crimson Oni",
+    "source": 2728,
+    "before": 806,
+    "runtime": 1302
+  },
+  "tempest_shogun": {
+    "name": "Tempest Shogun",
+    "source": 3154,
+    "before": 754,
+    "runtime": 1464
+  },
+  "celestial_calamity": {
+    "name": "Celestial Calamity",
+    "source": 2656,
+    "before": 688,
+    "runtime": 1196
+  },
+  "voidling": {
+    "name": "Voidling",
+    "source": 2378,
+    "before": 494,
+    "runtime": 1076
+  },
+  "obsidian_sentinel": {
+    "name": "Obsidian Sentinel",
+    "source": 2706,
+    "before": 618,
+    "runtime": 1230
+  },
+  "eye_of_judgment": {
+    "name": "Eye of Judgment",
+    "source": 1668,
+    "before": 434,
+    "runtime": 862
+  },
+  "abyss_executioner": {
+    "name": "Abyss Executioner",
+    "source": 2704,
+    "before": 638,
+    "runtime": 1238
+  },
+  "fallen_seraph": {
+    "name": "Fallen Seraph",
+    "source": 3712,
+    "before": 962,
+    "runtime": 1624
+  },
+  "the_eclipse_monarch": {
+    "name": "The Eclipse Monarch",
+    "source": 3858,
+    "before": 978,
+    "runtime": 1986
+  }
+}

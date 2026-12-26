@@ -1,0 +1,94 @@
+{
+  "variant": "08B",
+  "name": "Winter Hunt",
+  "id": "twin_fang_blades",
+  "source": "assets/concepts_clean/08_rime_fangs.png",
+  "triangles": 10912,
+  "units": "meters",
+  "studs_per_meter": 3.57,
+  "blade_axis_blender": "+Z",
+  "grip_origin": [
+    0,
+    0,
+    0
+  ],
+  "tip_studs": [
+    -0.447,
+    4.36,
+    0
+  ],
+  "parts": [
+    {
+      "name": "Right_Fang",
+      "triangles": 1120,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Right_WolfGuard",
+      "triangles": 1256,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Right_Hilt",
+      "triangles": 2672,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Right_WolfEyes",
+      "triangles": 408,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Left_Fang",
+      "triangles": 1120,
+      "origin_m": [
+        0.514588,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Left_WolfGuard",
+      "triangles": 1256,
+      "origin_m": [
+        0.514588,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Left_Hilt",
+      "triangles": 2672,
+      "origin_m": [
+        0.514588,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Left_WolfEyes",
+      "triangles": 408,
+      "origin_m": [
+        0.514588,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

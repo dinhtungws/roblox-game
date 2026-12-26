@@ -1,0 +1,17 @@
+{
+  "id": "sand_coyote",
+  "mesh_count": 7,
+  "parts": [
+    "Body",
+    "Head",
+    "Leg_FL",
+    "Leg_FR",
+    "Leg_BL",
+    "Leg_BR",
+    "Tail"
+  ],
+  "triangles": 84,
+  "height_meters": 0.688,
+  "expected_studs_height": 2.46,
+  "fbx": "assets/models/animals/sand_coyote.fbx"
+}

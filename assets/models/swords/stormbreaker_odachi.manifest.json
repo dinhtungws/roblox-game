@@ -1,0 +1,12 @@
+{
+  "id": "stormbreaker_odachi",
+  "mesh_count": 1,
+  "triangles": 544,
+  "extents_meters": {
+    "x": 0.5434,
+    "y": 0.0913,
+    "z": 1.6074
+  },
+  "expected_studs_length": 5.738,
+  "fbx": "assets/models/swords/stormbreaker_odachi.fbx"
+}

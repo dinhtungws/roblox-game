@@ -1,0 +1,61 @@
+{
+  "task_id": "AURA15",
+  "version": "v3_pure_smoke_and_rising_dust",
+  "blade_pair_id": 131,
+  "weapon_id": "crimson_demon_blade",
+  "tier": 12,
+  "effect": "Phoenix",
+  "config_source": "src/replicated/Config/WeaponAuras.luau",
+  "speed_cps": 0.78,
+  "radius": 0.65,
+  "orbit": null,
+  "style_note": "Deep dark-crimson demon smoke & blazing cinder rays",
+  "palette": {
+    "shadow": "#330513",
+    "lower": "#B9001D",
+    "middle": "#FF031C",
+    "upper": "#FF2002",
+    "hot": "#FFCA96"
+  },
+  "recommended_fps": 18,
+  "previews": {
+    "idle_run": "assets/vfx/AURA15/crimson_demon_blade/crimson_demon_blade_Preview_IdleRun.png",
+    "contact_sheet": "assets/vfx/AURA15/crimson_demon_blade/crimson_demon_blade_Preview_Sheet.png"
+  },
+  "layers": [
+    {
+      "layer": "smoke_aura",
+      "z_order": 0,
+      "file": "assets/vfx/AURA15/crimson_demon_blade/VFX_crimson_demon_blade_SmokeAura.png",
+      "blend": "Alpha/Additive",
+      "size": "1024x1024",
+      "mode": "RGBA",
+      "role": "Ambient billowing elemental smoke radiating around character body"
+    },
+    {
+      "layer": "rising_dust_sparks",
+      "z_order": 1,
+      "file": "assets/vfx/AURA15/crimson_demon_blade/VFX_crimson_demon_blade_RisingDustSparks.png",
+      "blend": "Additive",
+      "size": "1024x1024",
+      "mode": "RGBA",
+      "role": "Delicate rising dust-like light motes & slender ascending light streaks"
+    },
+    {
+      "layer": "flipbook_loop",
+      "z_order": 2,
+      "file": "assets/vfx/AURA15/crimson_demon_blade/FB_crimson_demon_blade_SmokeAuraLoop_4x4.png",
+      "grid": "4x4",
+      "frames": 16,
+      "fps": 18,
+      "loop": true,
+      "size": "1024x1024",
+      "mode": "RGBA"
+    }
+  ],
+  "origin_and_license": {
+    "author": "Antigravity (Role 06 - VFX Artist)",
+    "tools": "Blender 5.3.1 (R15 avatar previews) + Python Fluid Domain-Warped Smoke & Light-Dust Engine (NumPy, SciPy, Pillow) — 100% free local tools",
+    "license": "100% Original Project Asset (Blade Hunt / FrostbladeWilds)"
+  }
+}

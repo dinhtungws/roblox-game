@@ -1,0 +1,389 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blade Hunt · 62 quái</title>
+<style>
+body{background:#11171a;color:#faf7ed;font:16px system-ui;margin:4vw auto;padding:0 4vw;max-width:1280px}
+small,a{color:#99eac8}h1{margin:8px 0}p{color:#aebcc0}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:14px}
+article{background:#1c252a;border-radius:14px;overflow:hidden;padding-bottom:16px}
+article>*{display:block;margin:8px 14px 0}figure{margin:0;aspect-ratio:1;background:url(Gallery.png) no-repeat;background-size:600% 1100%}
+input{width:min(100%,350px);box-sizing:border-box;border:1px solid #486259;background:#172020;padding:12px;color:white;font:inherit;border-radius:10px;margin:8px 0 20px}
+</style>
+<small>BLADE HUNT &nbsp; / &nbsp; VIS40-MON</small><h1>Sổ tay 62 loài</h1>
+<p>Ảnh Blender của mẫu nguồn. Số tam giác bên dưới tính theo mesh trong game. Mặt quái trong Studio có thể khác do texture và giảm lưới.</p>
+<input type=search placeholder="Tìm tên quái…" aria-label="Tìm tên quái"><main></main>
+<script>
+const data={chick:{name:"Root Colossus",runtime:null},...{
+  "wild_rabbit": {
+    "name": "Bloom Golem",
+    "source": 4966,
+    "before": 1588,
+    "runtime": 2756
+  },
+  "red_fox": {
+    "name": "Sprite Druid",
+    "source": 5452,
+    "before": 2126,
+    "runtime": 3162
+  },
+  "meadow_boar": {
+    "name": "Fungal Spore",
+    "source": 3552,
+    "before": 1184,
+    "runtime": 2208
+  },
+  "forest_stag": {
+    "name": "Leaf Wyrm",
+    "source": 3738,
+    "before": 1394,
+    "runtime": 2218
+  },
+  "emerald_drake": {
+    "name": "Treant Guardian",
+    "source": 4826,
+    "before": 1762,
+    "runtime": 2806
+  },
+  "sand_viper": {
+    "name": "Sand Sphinx",
+    "source": 4030,
+    "before": 1406,
+    "runtime": 2326
+  },
+  "dune_coyote": {
+    "name": "Cactus Brute",
+    "source": 4722,
+    "before": 1486,
+    "runtime": 2702
+  },
+  "canyon_ram": {
+    "name": "Sand Scorpion",
+    "source": 3310,
+    "before": 1016,
+    "runtime": 1912
+  },
+  "obsidian_scorpion": {
+    "name": "Dune Wraith",
+    "source": 3764,
+    "before": 1256,
+    "runtime": 2126
+  },
+  "sunfire_condor": {
+    "name": "Pyramid Sentinel",
+    "source": 2660,
+    "before": 688,
+    "runtime": 1518
+  },
+  "pharaoh_sphinx": {
+    "name": "Bone-Dust Titan",
+    "source": 4250,
+    "before": 1456,
+    "runtime": 2440
+  },
+  "frost_penguin": {
+    "name": "Frost King",
+    "source": 5370,
+    "before": 1926,
+    "runtime": 3054
+  },
+  "arctic_wolf": {
+    "name": "Wendigo Frost",
+    "source": 4488,
+    "before": 1598,
+    "runtime": 2566
+  },
+  "ice_grizzly": {
+    "name": "Ice Crystal",
+    "source": 2310,
+    "before": 596,
+    "runtime": 1390
+  },
+  "frost_mammoth": {
+    "name": "Snow Yeti",
+    "source": 4006,
+    "before": 1110,
+    "runtime": 2254
+  },
+  "celestial_kitsune": {
+    "name": "Avalanche Golem",
+    "source": 3852,
+    "before": 1156,
+    "runtime": 2176
+  },
+  "crystal_wyrm": {
+    "name": "Glacier Wyrm",
+    "source": 4302,
+    "before": 1678,
+    "runtime": 2558
+  },
+  "robo_pup": {
+    "name": "Forge Mech",
+    "source": 4034,
+    "before": 1220,
+    "runtime": 2264
+  },
+  "drill_mole": {
+    "name": "Cyber Sentry",
+    "source": 4428,
+    "before": 1656,
+    "runtime": 2536
+  },
+  "neon_mantis": {
+    "name": "Clockwork Titan",
+    "source": 4880,
+    "before": 1424,
+    "runtime": 2772
+  },
+  "mecha_gorilla": {
+    "name": "Tread Tanker",
+    "source": 3298,
+    "before": 1084,
+    "runtime": 2004
+  },
+  "mecha_rex": {
+    "name": "Drone Overlord",
+    "source": 3258,
+    "before": 972,
+    "runtime": 1900
+  },
+  "overclock_dragon": {
+    "name": "Scrap Juggernaut",
+    "source": 4734,
+    "before": 1684,
+    "runtime": 2698
+  },
+  "star_hopper": {
+    "name": "Void Horror",
+    "source": 4304,
+    "before": 1280,
+    "runtime": 2480
+  },
+  "void_panther": {
+    "name": "Xeno Behemoth",
+    "source": 4050,
+    "before": 1452,
+    "runtime": 2400
+  },
+  "cosmos_stag": {
+    "name": "Nebula Archon",
+    "source": 5124,
+    "before": 1896,
+    "runtime": 2952
+  },
+  "crystal_golem": {
+    "name": "Meteorite Golem",
+    "source": 4036,
+    "before": 1272,
+    "runtime": 2322
+  },
+  "cosmic_drake": {
+    "name": "Bio-Parasite",
+    "source": 3554,
+    "before": 1250,
+    "runtime": 2194
+  },
+  "nebula_leviathan": {
+    "name": "Abyssal Lord",
+    "source": 5114,
+    "before": 1844,
+    "runtime": 2932
+  },
+  "blizzard_yeti": {
+    "name": "Blizzard Oni",
+    "source": 4500,
+    "before": 1555,
+    "runtime": 2536
+  },
+  "aurora_stag": {
+    "name": "Aurora Oracle",
+    "source": 4832,
+    "before": 1896,
+    "runtime": 2796
+  },
+  "coral_crawler": {
+    "name": "Coral Crawler",
+    "source": 3154,
+    "before": 454,
+    "runtime": 1730
+  },
+  "drowned_husk": {
+    "name": "Drowned Husk",
+    "source": 3220,
+    "before": 442,
+    "runtime": 1756
+  },
+  "abyss_watcher": {
+    "name": "Abyss Watcher",
+    "source": 2924,
+    "before": 338,
+    "runtime": 1648
+  },
+  "tidebreaker": {
+    "name": "Tidebreaker",
+    "source": 3708,
+    "before": 534,
+    "runtime": 2008
+  },
+  "leviathan_warden": {
+    "name": "Leviathan Warden",
+    "source": 4352,
+    "before": 734,
+    "runtime": 2394
+  },
+  "abyssal_devourer": {
+    "name": "Abyssal Devourer",
+    "source": 3664,
+    "before": 646,
+    "runtime": 2092
+  },
+  "magma_spawn": {
+    "name": "Magma Spawn",
+    "source": 3716,
+    "before": 674,
+    "runtime": 2108
+  },
+  "furnace_maw": {
+    "name": "Furnace Maw",
+    "source": 3538,
+    "before": 530,
+    "runtime": 1922
+  },
+  "chain_reaper": {
+    "name": "Chain Reaper",
+    "source": 4004,
+    "before": 626,
+    "runtime": 2202
+  },
+  "molten_juggernaut": {
+    "name": "Molten Juggernaut",
+    "source": 3814,
+    "before": 590,
+    "runtime": 2078
+  },
+  "bell_tyrant": {
+    "name": "Bell Tyrant",
+    "source": 4158,
+    "before": 652,
+    "runtime": 2286
+  },
+  "ragnarok_inferno": {
+    "name": "Ragnarok Inferno",
+    "source": 5112,
+    "before": 866,
+    "runtime": 2766
+  },
+  "spore_imp": {
+    "name": "Spore Imp",
+    "source": 3520,
+    "before": 640,
+    "runtime": 2026
+  },
+  "root_stalker": {
+    "name": "Root Stalker",
+    "source": 4088,
+    "before": 800,
+    "runtime": 2322
+  },
+  "bloom_maw": {
+    "name": "Bloom Maw",
+    "source": 3740,
+    "before": 662,
+    "runtime": 2160
+  },
+  "fungal_abomination": {
+    "name": "Fungal Abomination",
+    "source": 5122,
+    "before": 786,
+    "runtime": 2756
+  },
+  "moonlit_reaper": {
+    "name": "Moonlit Reaper",
+    "source": 3656,
+    "before": 614,
+    "runtime": 2018
+  },
+  "the_hollow_sovereign": {
+    "name": "The Hollow Sovereign",
+    "source": 5176,
+    "before": 944,
+    "runtime": 2848
+  },
+  "paper_fiend": {
+    "name": "Paper Fiend",
+    "source": 3400,
+    "before": 620,
+    "runtime": 1930
+  },
+  "masked_ronin": {
+    "name": "Masked Ronin",
+    "source": 3704,
+    "before": 618,
+    "runtime": 2046
+  },
+  "wind_puppeteer": {
+    "name": "Wind Puppeteer",
+    "source": 3334,
+    "before": 500,
+    "runtime": 1816
+  },
+  "crimson_oni": {
+    "name": "Crimson Oni",
+    "source": 4114,
+    "before": 806,
+    "runtime": 2338
+  },
+  "tempest_shogun": {
+    "name": "Tempest Shogun",
+    "source": 4524,
+    "before": 754,
+    "runtime": 2480
+  },
+  "celestial_calamity": {
+    "name": "Celestial Calamity",
+    "source": 3908,
+    "before": 688,
+    "runtime": 2112
+  },
+  "voidling": {
+    "name": "Voidling",
+    "source": 3584,
+    "before": 494,
+    "runtime": 1942
+  },
+  "obsidian_sentinel": {
+    "name": "Obsidian Sentinel",
+    "source": 3872,
+    "before": 618,
+    "runtime": 2114
+  },
+  "eye_of_judgment": {
+    "name": "Eye of Judgment",
+    "source": 3568,
+    "before": 434,
+    "runtime": 1972
+  },
+  "abyss_executioner": {
+    "name": "Abyss Executioner",
+    "source": 3992,
+    "before": 638,
+    "runtime": 2196
+  },
+  "fallen_seraph": {
+    "name": "Fallen Seraph",
+    "source": 5000,
+    "before": 962,
+    "runtime": 2662
+  },
+  "the_eclipse_monarch": {
+    "name": "The Eclipse Monarch",
+    "source": 4910,
+    "before": 978,
+    "runtime": 2766
+  }
+}};
+const grid=document.querySelector("main");
+Object.entries(data).forEach(([key,d],i)=>{
+const card=document.createElement("article");
+card.innerHTML='<figure style="background-position:'+((i%6)*20)+'% '+(Math.floor(i/6)*10)+'%"></figure><small>'+String(i+1).padStart(2,"0")+' · '+(d.runtime?d.runtime.toLocaleString("vi")+" tam giác":"Mẫu chuẩn")+'</small><strong>'+d.name+'</strong><a href="FBX/'+key+'.fbx">Tải FBX</a>';
+grid.append(card);
+});
+document.querySelector("input").oninput=e=>{for(const card of grid.children)card.hidden=!card.textContent.toLowerCase().includes(e.target.value.trim().toLowerCase())};
+</script></html>

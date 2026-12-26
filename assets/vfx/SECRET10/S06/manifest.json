@@ -1,0 +1,151 @@
+{
+  "task_id": "SECRET10",
+  "blade_pair_id": 132,
+  "scene": "S06",
+  "title": "Pass-Through Slice — Afterimage, Spatial Tear, Lightning & 3 Impact Frames",
+  "timing_source": "src/client/Modules/SecretDuel.luau",
+  "start_s": 6.65,
+  "end_s": 7.62,
+  "beat_timestamps_s": [
+    6.92,
+    6.953,
+    6.987
+  ],
+  "center_safe_zone": "45% clear center preserved for Hero & Monster silhouette readability",
+  "reduced_flash_supported": true,
+  "palette": {
+    "arena": [
+      "#0D061A",
+      "#26104A",
+      "#9148EB",
+      "#DABCFF",
+      "#F5BC66"
+    ],
+    "attacks": [
+      "#050007",
+      "#820416",
+      "#FF1630",
+      "#FF3A4C",
+      "#FFF4F6",
+      "#FFFFFF"
+    ]
+  },
+  "origin_and_license": {
+    "author": "Antigravity (Role 06 - VFX Artist)",
+    "tools": "Blender 5.3.1 (BLENDER_EEVEE) + Python (NumPy, SciPy, Pillow) — 100% free local tools; optional AI concept refs in S02/S04 from built-in free image-generator",
+    "particlefx_mcp_note": "MCP particlefx unavailable in active MCP servers; generated via free local procedural/Blender pipeline per AGENTS.md",
+    "license": "100% Original Project Asset (Blade Hunt / FrostbladeWilds) — No third-party copyrighted content"
+  },
+  "preview_sheet": "assets/vfx/SECRET10/S06/S06_Preview_Sheet.png",
+  "assets": [
+    {
+      "file": "assets/vfx/SECRET10/S06/FB_S06_ForkedLightning_4x4.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "size_bytes": 763023,
+      "role": "flipbook_4x4",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_ratio": 0.6693,
+      "grid": "4x4",
+      "frames": 16,
+      "fps": 24,
+      "loop": true
+    },
+    {
+      "file": "assets/vfx/SECRET10/S06/S06_Keyframe_PassThroughSlice_16x9.png",
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGB",
+      "size_bytes": 2023995,
+      "role": "keyframe_16x9"
+    },
+    {
+      "file": "assets/vfx/SECRET10/S06/S06_Keyframe_ReducedFlash_16x9.png",
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGB",
+      "size_bytes": 2163400,
+      "role": "keyframe_reduced_flash"
+    },
+    {
+      "file": "assets/vfx/SECRET10/S06/VFX_S06_ForkedLightning_BlackFlash.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "size_bytes": 339235,
+      "role": "vfx_overlay_rgba",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_ratio": 0.6197
+    },
+    {
+      "file": "assets/vfx/SECRET10/S06/VFX_S06_HeroAfterimage.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "size_bytes": 233490,
+      "role": "vfx_overlay_rgba",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_ratio": 0.6961
+    },
+    {
+      "file": "assets/vfx/SECRET10/S06/VFX_S06_ImpactFrame_01_BW.png",
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGBA",
+      "size_bytes": 263990,
+      "role": "impact_frame_overlay",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_ratio": 0.1365
+    },
+    {
+      "file": "assets/vfx/SECRET10/S06/VFX_S06_ImpactFrame_02_CrimsonInvert.png",
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGBA",
+      "size_bytes": 197279,
+      "role": "impact_frame_overlay",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_ratio": 0.1333
+    },
+    {
+      "file": "assets/vfx/SECRET10/S06/VFX_S06_ImpactFrame_03_ThinBisect.png",
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGBA",
+      "size_bytes": 63608,
+      "role": "impact_frame_overlay",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_ratio": 0.9569
+    },
+    {
+      "file": "assets/vfx/SECRET10/S06/VFX_S06_ImpactFrame_ReducedFlash.png",
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGBA",
+      "size_bytes": 237899,
+      "role": "impact_frame_reduced_flash",
+      "alpha_min": 0,
+      "alpha_max": 204,
+      "transparent_ratio": 0.1485,
+      "center45_mean_alpha": 3.75
+    },
+    {
+      "file": "assets/vfx/SECRET10/S06/VFX_S06_SpatialTear_Fissure.png",
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGBA",
+      "size_bytes": 156486,
+      "role": "vfx_overlay_rgba",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_ratio": 0.8563
+    }
+  ]
+}

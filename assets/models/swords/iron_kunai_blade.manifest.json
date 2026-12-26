@@ -1,0 +1,12 @@
+{
+  "id": "iron_kunai_blade",
+  "mesh_count": 1,
+  "triangles": 532,
+  "extents_meters": {
+    "x": 0.3994,
+    "y": 0.0913,
+    "z": 1.3403
+  },
+  "expected_studs_length": 4.785,
+  "fbx": "assets/models/swords/iron_kunai_blade.fbx"
+}

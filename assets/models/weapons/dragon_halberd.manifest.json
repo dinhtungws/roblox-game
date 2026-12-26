@@ -1,0 +1,12 @@
+{
+  "id": "dragon_halberd",
+  "mesh_count": 1,
+  "triangles": 724,
+  "extents_meters": {
+    "x": 0.6639,
+    "y": 0.1064,
+    "z": 1.5322
+  },
+  "expected_studs_length": 5.47,
+  "fbx": "assets/models/weapons/dragon_halberd.fbx"
+}

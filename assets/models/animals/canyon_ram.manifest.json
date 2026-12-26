@@ -1,0 +1,19 @@
+{
+  "id": "canyon_ram",
+  "mesh_count": 9,
+  "parts": [
+    "Body",
+    "Head",
+    "Leg_FL",
+    "Leg_FR",
+    "Leg_BL",
+    "Leg_BR",
+    "Tail",
+    "Antlers_L",
+    "Antlers_R"
+  ],
+  "triangles": 108,
+  "height_meters": 1.358,
+  "expected_studs_height": 4.85,
+  "fbx": "assets/models/animals/canyon_ram.fbx"
+}
